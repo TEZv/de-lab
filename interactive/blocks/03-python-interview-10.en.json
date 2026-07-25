@@ -6,9 +6,9 @@
     {
       "id": "P0",
       "type": "theory",
-      "tag": "PY · map",
+      "tag": "PY · syllabus 1/2",
       "title": "Pure Python vs Pandas",
-      "instruction": "Screening may ban pandas — keep both templates. First: who has order and [i], who is key-only.",
+      "instruction": "Syllabus: this map first (list/dict/set), then P0pd (pandas top), then drills. Screening without pandas — keep both templates.",
       "vizs": [
         {
           "type": "typeFamily",
@@ -268,7 +268,13 @@
         "🗝️ dict: insertion order yes; access [key] only",
         "🎯 set: no order, no index",
         "🐍 counter · 🐼 groupby"
-      ]
+      ],
+      "given": {
+        "label": "Block route",
+        "note": "Do not jump straight to fills — 2 min on the map = fewer “what is res?” later.",
+        "code": "P0 (types) → P0pd (pandas top) → P1…P10 drills",
+        "expect": "know the layer before the drill"
+      }
     },
     {
       "id": "P0b",
@@ -428,9 +434,9 @@
     {
       "id": "P0pd",
       "type": "theory",
-      "tag": "PY · pandas map",
+      "tag": "PY · syllabus 2/2",
       "title": "Pandas · top methods (cheat sheet)",
-      "instruction": "Before P5–P8 drills: what each method does on a tiny table. Library basics, not only interview tricks.",
+      "instruction": "Syllabus 2/2: pandas top methods on a tiny table. Then P5–P8 with applied tables.",
       "vizs": [
         {
           "type": "conceptCards",
@@ -522,7 +528,7 @@
       "type": "fill_blanks",
       "tag": "PY · 1/10",
       "title": "Palindrome",
-      "instruction": "Check a word from both ends.",
+      "instruction": "Map layer: str / slice [::-1]. Check a word from both ends.",
       "template": "def is_palindrome(word):\n    clean = word.____()\n    if clean == clean[____]:\n        return True\n    else:\n        return ____",
       "answers": [
         "lower",
@@ -564,6 +570,33 @@
         "note": "Read the full input and expected result first, then fill ____.",
         "code": "is_palindrome('Level')  → True   # Level / leveL after lower\nis_palindrome('Python') → False",
         "expect": "return a bool, not the string itself"
+      },
+      "recallMapRef": "📍 Map: P0 (pure Python).",
+      "sampleTable": {
+        "title": "Step-by-step for Level",
+        "headers": [
+          "step",
+          "value"
+        ],
+        "rows": [
+          [
+            "word",
+            "Level"
+          ],
+          [
+            "lower()",
+            "level"
+          ],
+          [
+            "[::-1]",
+            "level"
+          ],
+          [
+            "== ?",
+            "True"
+          ]
+        ],
+        "caption": "Compare clean to clean[::-1], not the original to something else."
       }
     },
     {
@@ -571,7 +604,7 @@
       "type": "fill_blanks",
       "tag": "PY · 2/10",
       "title": "Counter in a dict",
-      "instruction": "How many times each brand appears.",
+      "instruction": "Map layer: dict counter. How many times each brand appears.",
       "template": "counts = {}\nfor car in cars:\n    if car in counts:\n        counts[car] += ____\n    else:\n        counts[car] = ____",
       "answers": [
         "1",
@@ -610,6 +643,29 @@
         "note": "Empty {} at start is fine: no brands seen yet. The loop fills the dict.",
         "code": "cars = ['BMW', 'Audi', 'BMW']\ncounts = {}          # start\n# after a correct loop:\n# counts == {'BMW': 2, 'Audi': 1}",
         "expect": "both ____ are the number 1 (first time = 1, later += 1)"
+      },
+      "recallMapRef": "📍 Map: P0 (pure Python).",
+      "sampleTable": {
+        "title": "cars → counts",
+        "headers": [
+          "cars[i]",
+          "counts після кроку"
+        ],
+        "rows": [
+          [
+            "BMW",
+            "{'BMW': 1}"
+          ],
+          [
+            "Audi",
+            "{'BMW': 1, 'Audi': 1}"
+          ],
+          [
+            "BMW",
+            "{'BMW': 2, 'Audi': 1}"
+          ]
+        ],
+        "caption": "Empty {} at start is fine."
       }
     },
     {
@@ -617,7 +673,7 @@
       "type": "fill_blanks",
       "tag": "PY · 3/10",
       "title": "Recursion · factorial",
-      "instruction": "Base case + call yourself.",
+      "instruction": "Map layer: recursion (base + self-call). Base case + call yourself.",
       "template": "def factorial(n):\n    if n == 1:\n        return 1\n    else:\n        return n * ____(n - 1)",
       "answers": [
         "factorial"
@@ -654,6 +710,29 @@
         "note": "Without a base case (n == 1) recursion never stops.",
         "code": "factorial(1) → 1\nfactorial(3) → 3 * factorial(2) → 3 * 2 * factorial(1) → 6",
         "expect": "____ must be the function name: factorial"
+      },
+      "recallMapRef": "📍 Map: P0 (pure Python).",
+      "sampleTable": {
+        "title": "Call stack factorial(3)",
+        "headers": [
+          "call",
+          "waits for"
+        ],
+        "rows": [
+          [
+            "factorial(3)",
+            "3 * factorial(2)"
+          ],
+          [
+            "factorial(2)",
+            "2 * factorial(1)"
+          ],
+          [
+            "factorial(1)",
+            "1 (база)"
+          ]
+        ],
+        "caption": "Base stops the chain; then multiply back."
       }
     },
     {
@@ -661,7 +740,7 @@
       "type": "whats_wrong",
       "tag": "PY · 4/10 · hardcore",
       "title": "TypeError: list indices … not set",
-      "instruction": "Класична пастка live-coding.",
+      "instruction": "Map layer: list vs dict + isinstance. Класична пастка live-coding.",
       "buggyCode": "a = [[16,'A'], (5,'R'), {2:'O'}, {3,'N'}, 7, 'T']\nfor item in a:\n    if item in a:\n        a[item] += 1   # 💥",
       "prompt": "Чому падає?",
       "options": [
@@ -694,6 +773,33 @@
         ],
         "output": "counts ≈ { \"[16, 'A']\": 1, ... }",
         "note": "Don’t confuse list[i] with dict[key]."
+      },
+      "recallMapRef": "📍 Map: P0 types + isinstance (P9/P10).",
+      "sampleTable": {
+        "title": "Why a[item] blows up",
+        "headers": [
+          "item",
+          "тип",
+          "a[item]?"
+        ],
+        "rows": [
+          [
+            "[16,'A']",
+            "list",
+            "TypeError (not int)"
+          ],
+          [
+            "{2:'O'}",
+            "dict",
+            "TypeError"
+          ],
+          [
+            "7",
+            "int",
+            "ok as index, but counter logic is wrong"
+          ]
+        ],
+        "caption": "Counter = counts{}, not list indexing."
       }
     },
     {

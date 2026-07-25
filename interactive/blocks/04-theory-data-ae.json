@@ -132,7 +132,7 @@
       "viz": {
         "type": "starCompare"
       },
-      "diagram": "STAR: fact ──1 JOIN──> dim\nSNOW: fact → dim_products → dim_countries",
+      "diagram": "STAR: FACT ──1 JOIN──> dim (country_name inside dim_prod)\nSNOW: FACT → dim_prod → country  (2+ JOIN chain, never country→FACT directly)",
       "question": "Для BigQuery що краще і чому?",
       "options": [
         "Star Schema — менше JOIN, швидше і дешевше на колоночній БД",
@@ -141,7 +141,72 @@
         "Лише Data Vault"
       ],
       "correctIndex": 0,
-      "explanation": "Памʼять дешева; дорогі — скани й JOIN-и. Star = golden path для analytics DWH."
+      "explanation": "Памʼять дешева; дорогі — скани й JOIN-и. Star = golden path для analytics DWH.",
+      "diagramSummary": "Star vs Snowflake · ланцюг JOIN",
+      "mission": {
+        "emoji": "⭐",
+        "title": "Star чи Snowflake?",
+        "brief": "Star: кожен dim одним JOIN від FACT (атрибути вже «розгорнуті» в dim). Snowflake: dim нормалізований — щоб дістати country, йдеш FACT→dim_prod→country.",
+        "ask": "Подивись схеми й таблиці — потім обери, що любить BigQuery."
+      },
+      "joinTables": [
+        {
+          "title": "Star · dim_prod (denormalized)",
+          "headers": [
+            "prod_id",
+            "prod_name",
+            "country_name"
+          ],
+          "rows": [
+            [
+              "p1",
+              "Book A",
+              "UA"
+            ],
+            [
+              "p2",
+              "Book B",
+              "PL"
+            ]
+          ],
+          "caption": "country уже в dim → 1 JOIN: fact ⋈ dim_prod"
+        },
+        {
+          "title": "Snowflake · ланцюг",
+          "headers": [
+            "крок",
+            "JOIN"
+          ],
+          "rows": [
+            [
+              "1",
+              "fact ⋈ dim_prod"
+            ],
+            [
+              "2",
+              "dim_prod ⋈ country"
+            ]
+          ],
+          "caption": "country окрема таблиця → 2+ JOIN, дорожче на колоночній БД"
+        }
+      ],
+      "given": {
+        "label": "Дано · різниця одним рядком",
+        "note": "На схемі справа country НЕ зʼєднаний з FACT напряму — лише через dim_prod.",
+        "code": "-- Star (1 JOIN)\nSELECT f.*, d.country_name\nFROM fact f\nJOIN dim_prod d ON f.prod_id = d.prod_id;\n\n-- Snowflake (2 JOIN)\nSELECT f.*, c.country_name\nFROM fact f\nJOIN dim_prod d ON f.prod_id = d.prod_id\nJOIN country c ON d.country_id = c.country_id;",
+        "expect": "Star = менше JOIN = дешевше на BQ"
+      },
+      "resultTrace": {
+        "title": "Чому BigQuery любить Star",
+        "input": "analytics query: sales by country",
+        "steps": [
+          "Star: 1 JOIN → менше shuffle / слотів",
+          "Snowflake: 2+ JOIN по нормалізованих dim",
+          "Памʼять дешева; дорогі — скани й JOIN-и"
+        ],
+        "output": "Star Schema = golden path для analytics DWH",
+        "note": "Snowflake schema ≠ продукт Snowflake Inc."
+      }
     },
     {
       "id": "T3",

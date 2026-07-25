@@ -176,6 +176,133 @@
       "recallMapRef": "📍 Map: S0 SQL order."
     },
     {
+      "id": "S-cte-id",
+      "type": "multi_choice",
+      "tag": "SQL · reverse · CTE",
+      "title": "Name the concept: temporary step in a query",
+      "instruction": "Map layer: CTE. Action description → name (no WITH in the options text).",
+      "question": "First you counted requests per zip. Then from that list: rare zips (<10) became 'other', others kept as-is, then re-grouped with SUM. What is that intermediate list called in SQL?",
+      "options": [
+        "CTE (Common Table Expression) — a named intermediate result in the same query",
+        "INNER JOIN — glue columns to the right",
+        "A VIEW in the schema — a permanent DB object",
+        "PRIMARY KEY constraint"
+      ],
+      "correctIndex": 0,
+      "explanation": "That is a CTE: WITH zip_counts AS (...). Not a VIEW (lives in the catalog) or a JOIN (widens columns).",
+      "mission": {
+        "emoji": "🧩",
+        "title": "Reverse: description → name",
+        "brief": "Interviews often ask “what is this?” without the keyword. Recognize CTE from the action.",
+        "ask": "Read zip_counts → CASE → SUM. Pick the name."
+      },
+      "given": {
+        "label": "Given · action without the name",
+        "note": "The word WITH is intentionally omitted — recognize the pattern.",
+        "code": "-- step 1: intermediate list zip → n\n(zip, n) = count requests per zip\n\n-- step 2: from that list\nCASE WHEN n < 10 THEN 'other' ELSE zip END\n→ GROUP BY + SUM(n)",
+        "expect": "named intermediate result in one query = CTE"
+      },
+      "sampleTable": {
+        "title": "zip_counts (intermediate)",
+        "headers": [
+          "zip",
+          "n"
+        ],
+        "rows": [
+          [
+            "60201",
+            "120"
+          ],
+          [
+            "60202",
+            "8"
+          ],
+          [
+            "60203",
+            "3"
+          ]
+        ],
+        "caption": "Rare 60202 and 60203 later become one 'other'."
+      },
+      "resultTrace": {
+        "title": "With the real name",
+        "input": "evanston311 → rare zips → other",
+        "steps": [
+          "WITH zip_counts AS (SELECT zip, COUNT(*) AS n …)",
+          "outer SELECT reads zip_counts like a table",
+          "CASE + GROUP BY 1 merges rare → other"
+        ],
+        "output": "zip_recode | total_requests  (incl. 'other')",
+        "note": "A CTE exists only for the query; then it vanishes."
+      }
+    },
+    {
+      "id": "S-intersect-vs-join",
+      "type": "multi_choice",
+      "tag": "SQL · reverse · set",
+      "title": "Name the concept: shared rows, no new columns",
+      "instruction": "Map layer: set ops vs JOIN. Result shape → name.",
+      "question": "You took two name lists (same structure). Kept only rows present in BOTH. No columns added on the right — table width unchanged. What is this?",
+      "options": [
+        "INTERSECT — set intersection of rows",
+        "INNER JOIN — glues columns wider",
+        "UNION ALL — all rows with duplicates",
+        "CROSS JOIN — cartesian product"
+      ],
+      "correctIndex": 0,
+      "explanation": "INTERSECT filters downward (shared rows). INNER JOIN grows sideways (columns from both sides).",
+      "mission": {
+        "emoji": "⋂",
+        "title": "Reverse: INTERSECT or JOIN?",
+        "brief": "Both find “overlap”, but result shape differs.",
+        "ask": "Columns did not widen → set op, not JOIN."
+      },
+      "given": {
+        "label": "Given · two lists",
+        "note": "Result has the same columns as the left SELECT.",
+        "code": "keepers:  AB de Villiers, AC Gilchrist, …\nplayers:  A Chopra, AB de Villiers, …\n\nresult: only 'AB de Villiers'\n(no second name column on the right)",
+        "expect": "INTERSECT, not INNER JOIN"
+      },
+      "joinTables": [
+        {
+          "title": "INTERSECT → narrow",
+          "headers": [
+            "name"
+          ],
+          "rows": [
+            [
+              "AB de Villiers"
+            ]
+          ],
+          "caption": "Same columns, fewer rows"
+        },
+        {
+          "title": "INNER JOIN → wide",
+          "headers": [
+            "keeper_name",
+            "player_name"
+          ],
+          "rows": [
+            [
+              "AB de Villiers",
+              "AB de Villiers"
+            ]
+          ],
+          "caption": "Columns from both tables side by side"
+        }
+      ],
+      "resultTrace": {
+        "title": "Width vs height",
+        "input": "keepers ∩ players",
+        "steps": [
+          "INTERSECT: compares whole rows → keeps shared ones",
+          "INNER JOIN ON name: places rows side by side → more columns",
+          "INTERSECT also dedupes (like DISTINCT)"
+        ],
+        "output": "INTERSECT = down; JOIN = right"
+      }
+    },
+    {
       "id": "S1",
       "type": "fill_blanks",
       "tag": "SQL · 1/10",

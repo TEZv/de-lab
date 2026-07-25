@@ -144,6 +144,133 @@
       "recallMapRef": "📍 Карта: S0 порядок SQL."
     },
     {
+      "id": "S-cte-id",
+      "type": "multi_choice",
+      "tag": "SQL · reverse · CTE",
+      "title": "Назви концепт: тимчасовий крок у запиті",
+      "instruction": "Шар карти: CTE. Опис дії → назва (слово WITH у варіантах немає).",
+      "question": "Спочатку порахували кількість запитів на кожен zip. Потім з того списку: рідкісні zip (<10) злили в 'other', інші лишили як є, і знову згрупували з SUM. Як називається «той проміжний список» у SQL?",
+      "options": [
+        "CTE (Common Table Expression) — іменований проміжний результат у тому ж запиті",
+        "INNER JOIN — склеювання колонок справа",
+        "VIEW у схемі — постійний обʼєкт у БД",
+        "PRIMARY KEY constraint"
+      ],
+      "correctIndex": 0,
+      "explanation": "Це CTE: WITH zip_counts AS (...). Не плутай з VIEW (живе в каталозі) чи JOIN (розширює колонки).",
+      "mission": {
+        "emoji": "🧩",
+        "title": "Reverse: опис → назва",
+        "brief": "На інтервʼю часто питають «що це?» без ключового слова. Опиши дію — впізнай CTE.",
+        "ask": "Прочитай сценарій zip_counts → CASE → SUM. Обери назву."
+      },
+      "given": {
+        "label": "Дано · дія без назви",
+        "note": "Слова WITH у тексті навмисно немає — впізнай патерн.",
+        "code": "-- крок 1: проміжний список zip → n\n(zip, n) = count requests per zip\n\n-- крок 2: з того списку\nCASE WHEN n < 10 THEN 'other' ELSE zip END\n→ GROUP BY + SUM(n)",
+        "expect": "проміжний іменований результат у одному запиті = CTE"
+      },
+      "sampleTable": {
+        "title": "zip_counts (проміжний результат)",
+        "headers": [
+          "zip",
+          "n"
+        ],
+        "rows": [
+          [
+            "60201",
+            "120"
+          ],
+          [
+            "60202",
+            "8"
+          ],
+          [
+            "60203",
+            "3"
+          ]
+        ],
+        "caption": "Рідкісні 60202 і 60203 потім стануть одним 'other'."
+      },
+      "resultTrace": {
+        "title": "Як це виглядає з іменем",
+        "input": "evanston311 → rare zips → other",
+        "steps": [
+          "WITH zip_counts AS (SELECT zip, COUNT(*) AS n …)",
+          "зовнішній SELECT читає zip_counts як таблицю",
+          "CASE + GROUP BY 1 зливає rare → other"
+        ],
+        "output": "zip_recode | total_requests  (incl. 'other')",
+        "note": "CTE живе лише під час запиту; після — зникає."
+      }
+    },
+    {
+      "id": "S-intersect-vs-join",
+      "type": "multi_choice",
+      "tag": "SQL · reverse · set",
+      "title": "Назви концепт: спільні рядки без нових колонок",
+      "instruction": "Шар карти: set ops vs JOIN. Опис результату → назва.",
+      "question": "Узяли два списки імен (однакова структура). Лишили лише ті рядки, що є в ОБОХ списках. Колонки справа не додались — ширина таблиці та сама. Що це?",
+      "options": [
+        "INTERSECT — перетин множин рядків",
+        "INNER JOIN — склеїть колонки вшир",
+        "UNION ALL — усі рядки з дублікатами",
+        "CROSS JOIN — декартовий добуток"
+      ],
+      "correctIndex": 0,
+      "explanation": "INTERSECT фільтрує вниз (спільні рядки). INNER JOIN росте вшир (колонки з обох сторін).",
+      "mission": {
+        "emoji": "⋂",
+        "title": "Reverse: INTERSECT чи JOIN?",
+        "brief": "Обидва шукають «спільне», але структура результату різна.",
+        "ask": "Колонки не розширились → це set op, не JOIN."
+      },
+      "given": {
+        "label": "Дано · два списки",
+        "note": "Результат має ті самі колонки, що й SELECT зліва.",
+        "code": "keepers:  AB de Villiers, AC Gilchrist, …\nplayers:  A Chopra, AB de Villiers, …\n\nрезультат: лише 'AB de Villiers'\n(без другої колонки name справа)",
+        "expect": "INTERSECT, не INNER JOIN"
+      },
+      "joinTables": [
+        {
+          "title": "INTERSECT → вузько",
+          "headers": [
+            "name"
+          ],
+          "rows": [
+            [
+              "AB de Villiers"
+            ]
+          ],
+          "caption": "Ті самі колонки, менше рядків"
+        },
+        {
+          "title": "INNER JOIN → вшир",
+          "headers": [
+            "keeper_name",
+            "player_name"
+          ],
+          "rows": [
+            [
+              "AB de Villiers",
+              "AB de Villiers"
+            ]
+          ],
+          "caption": "Колонки з обох таблиць поруч"
+        }
+      ],
+      "resultTrace": {
+        "title": "Ширина vs висота",
+        "input": "keepers ∩ players",
+        "steps": [
+          "INTERSECT: порівнює рядки цілком → лишає спільні",
+          "INNER JOIN ON name: ставить рядки поруч → більше колонок",
+          "INTERSECT ще й прибирає дублікати (як DISTINCT)"
+        ],
+        "output": "INTERSECT = вниз; JOIN = вправо"
+      }
+    },
+    {
       "id": "S1",
       "type": "fill_blanks",
       "tag": "SQL · 1/10",

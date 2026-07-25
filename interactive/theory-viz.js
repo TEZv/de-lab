@@ -66,22 +66,24 @@
           <line x1="140" y1="34" x2="130" y2="60" stroke="#8b9cb3" stroke-width="2"/>
           <text x="100" y="125" text-anchor="middle" fill="#8b9cb3" font-size="10">1 JOIN → dim</text>
         </svg>
-        <p>Менше JOIN · BigQuery ❤️</p>
+        <p>Dims denormalized · менше JOIN · BigQuery ❤️</p>
       </div>
       <div class="pl-viz-compare-col" style="--hub:#c77dff">
         <h4>❄️ Snowflake schema</h4>
         <svg viewBox="0 0 200 140" class="pl-viz-svg" aria-hidden="true">
-          <rect x="75" y="55" width="50" height="35" rx="6" fill="#3d9a6a" opacity=".85"/>
-          <text x="100" y="77" text-anchor="middle" fill="#fff" font-size="10">FACT</text>
-          <rect x="20" y="15" width="45" height="24" rx="5" fill="#c77dff" opacity=".9"/>
-          <text x="42" y="30" text-anchor="middle" fill="#fff" font-size="8">dim_prod</text>
-          <rect x="5" y="55" width="40" height="22" rx="5" fill="#5b8def" opacity=".8"/>
-          <text x="25" y="70" text-anchor="middle" fill="#fff" font-size="7">country</text>
-          <line x1="65" y1="27" x2="75" y2="65" stroke="#8b9cb3" stroke-width="1.5"/>
-          <line x1="45" y1="66" x2="75" y2="72" stroke="#8b9cb3" stroke-width="1.5"/>
-          <text x="100" y="125" text-anchor="middle" fill="#8b9cb3" font-size="10">2+ JOIN → дорого</text>
+          <!-- chain only: FACT → dim_prod → country (no country→FACT) -->
+          <rect x="120" y="55" width="55" height="35" rx="6" fill="#3d9a6a" opacity=".85"/>
+          <text x="147" y="77" text-anchor="middle" fill="#fff" font-size="10">FACT</text>
+          <rect x="55" y="55" width="50" height="30" rx="5" fill="#c77dff" opacity=".9"/>
+          <text x="80" y="74" text-anchor="middle" fill="#fff" font-size="8">dim_prod</text>
+          <rect x="5" y="55" width="40" height="28" rx="5" fill="#5b8def" opacity=".85"/>
+          <text x="25" y="73" text-anchor="middle" fill="#fff" font-size="7">country</text>
+          <line x1="105" y1="70" x2="120" y2="72" stroke="#8b9cb3" stroke-width="2"/>
+          <line x1="45" y1="70" x2="55" y2="70" stroke="#8b9cb3" stroke-width="2"/>
+          <text x="100" y="30" text-anchor="middle" fill="#8b9cb3" font-size="9">ланцюг</text>
+          <text x="100" y="125" text-anchor="middle" fill="#8b9cb3" font-size="9">FACT→dim→subdim = 2+ JOIN</text>
         </svg>
-        <p>Нормалізація · більше JOIN</p>
+        <p>Нормалізація dim · більше JOIN · дорожче на BQ</p>
       </div>`;
     return wrap;
   }

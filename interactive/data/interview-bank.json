@@ -183,6 +183,44 @@
       }
     },
     {
+      "id": "gym-02-sql-interview-10-S-cte-id",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "02-sql-interview-10",
+      "levelId": "S-cte-id",
+      "tag": "SQL · reverse · CTE",
+      "skill": "sql",
+      "difficulty": "easy",
+      "minutes": 8,
+      "title": {
+        "ua": "Назви концепт: тимчасовий крок у запиті",
+        "en": "Name the concept: temporary step in a query"
+      },
+      "prompt": {
+        "ua": "Опис дії без WITH → впізнати CTE (zip_counts → CASE → SUM).",
+        "en": "Action description without WITH → recognize CTE (zip_counts → CASE → SUM)."
+      }
+    },
+    {
+      "id": "gym-02-sql-interview-10-S-intersect-vs-join",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "02-sql-interview-10",
+      "levelId": "S-intersect-vs-join",
+      "tag": "SQL · reverse · set",
+      "skill": "sql",
+      "difficulty": "easy",
+      "minutes": 8,
+      "title": {
+        "ua": "Назви концепт: спільні рядки без нових колонок",
+        "en": "Name the concept: shared rows, no new columns"
+      },
+      "prompt": {
+        "ua": "Спільні рядки, ширина та сама → INTERSECT, не INNER JOIN.",
+        "en": "Shared rows, same width → INTERSECT, not INNER JOIN."
+      }
+    },
+    {
       "id": "gym-02-sql-interview-10-S1",
       "archetype": "universal",
       "kind": "gym",

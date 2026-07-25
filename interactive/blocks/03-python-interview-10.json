@@ -6,9 +6,9 @@
     {
       "id": "P0",
       "type": "theory",
-      "tag": "PY · карта",
+      "tag": "PY · syllabus 1/2",
       "title": "Чистий Python vs Pandas",
-      "instruction": "Скрінінг без pandas — май обидва шаблони. Спочатку: у кого порядок і [i], у кого лише ключ.",
+      "instruction": "Syllabus: спочатку ця карта (list/dict/set), далі P0pd (pandas топ), потім drills. Скрінінг без pandas — май обидва шаблони.",
       "vizs": [
         {
           "type": "typeFamily",
@@ -268,7 +268,13 @@
         "🗝️ dict: insert order є; доступ лише [key]",
         "🎯 set: ні порядку, ні індексу",
         "🐍 counter · 🐼 groupby"
-      ]
+      ],
+      "given": {
+        "label": "Маршрут блоку",
+        "note": "Не скачи одразу на fill — 2 хв на карту = менше «що таке res?» пізніше.",
+        "code": "P0 (types) → P0pd (pandas top) → P1…P10 drills",
+        "expect": "знати шар перед drill"
+      }
     },
     {
       "id": "P0b",
@@ -428,9 +434,9 @@
     {
       "id": "P0pd",
       "type": "theory",
-      "tag": "PY · pandas map",
+      "tag": "PY · syllabus 2/2",
       "title": "Pandas · топ-методи (шпаргалка)",
-      "instruction": "Перед drill’ами P5–P8: що робить кожен метод на маленькій таблиці. Це база бібліотеки, не лише інтервʼю-трюк.",
+      "instruction": "Syllabus 2/2: топ-методи pandas на маленькій таблиці. Після цього — P5–P8 з applied таблицями.",
       "vizs": [
         {
           "type": "conceptCards",
@@ -522,7 +528,7 @@
       "type": "fill_blanks",
       "tag": "PY · 1/10",
       "title": "Паліндром",
-      "instruction": "Перевірка слова з обох боків.",
+      "instruction": "Шар карти: str / slice [::-1]. Перевірка слова з обох боків.",
       "mission": {
         "emoji": "🔁",
         "title": "Чи слово читається однаково назад?",
@@ -564,6 +570,33 @@
         ],
         "output": "True",
         "note": "Якщо слово не паліндром — гілка else → False."
+      },
+      "recallMapRef": "📍 Карта: P0 (чистий Python).",
+      "sampleTable": {
+        "title": "Крок за кроком для Level",
+        "headers": [
+          "крок",
+          "значення"
+        ],
+        "rows": [
+          [
+            "word",
+            "Level"
+          ],
+          [
+            "lower()",
+            "level"
+          ],
+          [
+            "[::-1]",
+            "level"
+          ],
+          [
+            "== ?",
+            "True"
+          ]
+        ],
+        "caption": "Порівнюєш clean з clean[::-1], не оригінал з чимось іншим."
       }
     },
     {
@@ -571,7 +604,7 @@
       "type": "fill_blanks",
       "tag": "PY · 2/10",
       "title": "Лічильник у dict",
-      "instruction": "Скільки разів зустрічається кожен бренд.",
+      "instruction": "Шар карти: dict-лічильник. Скільки разів зустрічається кожен бренд.",
       "mission": {
         "emoji": "🚗",
         "title": "Порахуй бренди в списку",
@@ -610,6 +643,29 @@
         ],
         "output": "{'BMW': 2, 'Audi': 1}",
         "note": "Порожній dict = «ще нуль ключів». Перший раз ключ створюємо (= 1), далі лише збільшуємо (+= 1)."
+      },
+      "recallMapRef": "📍 Карта: P0 (чистий Python).",
+      "sampleTable": {
+        "title": "cars → counts",
+        "headers": [
+          "cars[i]",
+          "counts після кроку"
+        ],
+        "rows": [
+          [
+            "BMW",
+            "{'BMW': 1}"
+          ],
+          [
+            "Audi",
+            "{'BMW': 1, 'Audi': 1}"
+          ],
+          [
+            "BMW",
+            "{'BMW': 2, 'Audi': 1}"
+          ]
+        ],
+        "caption": "Порожній {} на старті — нормально."
       }
     },
     {
@@ -617,7 +673,7 @@
       "type": "fill_blanks",
       "tag": "PY · 3/10",
       "title": "Рекурсія · факторіал",
-      "instruction": "Базовий випадок + виклик себе.",
+      "instruction": "Шар карти: рекурсія (база + виклик себе). Базовий випадок + виклик себе.",
       "mission": {
         "emoji": "🧮",
         "title": "Факторіал через рекурсію",
@@ -654,6 +710,29 @@
           "назад: 2*1=2, потім 3*2=6"
         ],
         "output": "6"
+      },
+      "recallMapRef": "📍 Карта: P0 (чистий Python).",
+      "sampleTable": {
+        "title": "Стек викликів factorial(3)",
+        "headers": [
+          "виклик",
+          "чекає"
+        ],
+        "rows": [
+          [
+            "factorial(3)",
+            "3 * factorial(2)"
+          ],
+          [
+            "factorial(2)",
+            "2 * factorial(1)"
+          ],
+          [
+            "factorial(1)",
+            "1 (база)"
+          ]
+        ],
+        "caption": "База зупиняє ланцюг; далі множимо назад."
       }
     },
     {
@@ -661,7 +740,7 @@
       "type": "whats_wrong",
       "tag": "PY · 4/10 · hardcore",
       "title": "TypeError: list indices … not set",
-      "instruction": "Класична пастка live-coding.",
+      "instruction": "Шар карти: list vs dict + isinstance. Класична пастка live-coding.",
       "buggyCode": "a = [[16,'A'], (5,'R'), {2:'O'}, {3,'N'}, 7, 'T']\nfor item in a:\n    if item in a:\n        a[item] += 1   # 💥",
       "prompt": "Чому падає?",
       "options": [
@@ -694,6 +773,33 @@
         ],
         "output": "counts ≈ { \"[16, 'A']\": 1, ... }",
         "note": "Не плутай list[i] і dict[key]."
+      },
+      "recallMapRef": "📍 Карта: P0 типи + isinstance (P9/P10).",
+      "sampleTable": {
+        "title": "Чому a[item] падає",
+        "headers": [
+          "item",
+          "тип",
+          "a[item]?"
+        ],
+        "rows": [
+          [
+            "[16,'A']",
+            "list",
+            "TypeError (не int)"
+          ],
+          [
+            "{2:'O'}",
+            "dict",
+            "TypeError"
+          ],
+          [
+            "7",
+            "int",
+            "ок як індекс, але логіка лічильника зламана"
+          ]
+        ],
+        "caption": "Лічильник = counts{}, не індексація list."
       }
     },
     {
