@@ -271,6 +271,69 @@
       }
     },
     {
+      "id": "S-part-id",
+      "type": "multi_choice",
+      "tag": "SQL · reverse · window",
+      "title": "Назви концепт: нумерація всередині групи",
+      "instruction": "Reverse: опис → назва. Рядки НЕ стискаються в один.",
+      "question": "У таблиці багато рядків на user_id. Хочемо лишити всі рядки, але додати колонку rn: 1 = найсвіжіший updated_at у межах цього user_id, 2 = наступний… Групи не злітають в один рядок як у GROUP BY. Що це?",
+      "options": [
+        "WINDOW: ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY updated_at DESC)",
+        "GROUP BY user_id — стискає до 1 рядка на юзера",
+        "INTERSECT — спільні рядки двох SELECT",
+        "PRIMARY KEY на user_id"
+      ],
+      "correctIndex": 0,
+      "explanation": "PARTITION BY ріже «вікно» по групі, але рядки лишаються. GROUP BY стискає. INTERSECT — set op. PK — constraint.",
+      "mission": {
+        "emoji": "🪟",
+        "title": "Reverse: PARTITION / window",
+        "brief": "«Нумеруємо всередині групи, рядки живі» = window, не GROUP BY.",
+        "ask": "Обери конструкцію."
+      },
+      "sampleTable": {
+        "title": "До / після вікна",
+        "headers": [
+          "user_id",
+          "updated_at",
+          "rn"
+        ],
+        "rows": [
+          [
+            "U-9",
+            "2026-06-10",
+            "1"
+          ],
+          [
+            "U-9",
+            "2026-06-05",
+            "2"
+          ],
+          [
+            "U-9",
+            "2026-06-01",
+            "3"
+          ]
+        ],
+        "caption": "3 рядки лишились; rn рахується всередині U-9."
+      },
+      "given": {
+        "label": "Дано · без ключових слів OVER",
+        "code": "для кожного user_id окремо:\n  відсортувати за updated_at DESC\n  присвоїти номер 1,2,3…\nрядків стільки ж, скільки було",
+        "expect": "ROW_NUMBER … PARTITION BY …"
+      },
+      "resultTrace": {
+        "title": "Типовий dedup",
+        "input": "staging.users з дублями",
+        "steps": [
+          "ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY updated_at DESC) AS rn",
+          "WHERE rn = 1 → один актуальний рядок",
+          "GROUP BY тут би втратив інші колонки без agg"
+        ],
+        "output": "window ≠ GROUP BY"
+      }
+    },
+    {
       "id": "S1",
       "type": "fill_blanks",
       "tag": "SQL · 1/10",

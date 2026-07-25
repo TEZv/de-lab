@@ -1,14 +1,14 @@
 {
   "id": "03-python-interview-10",
   "title": "Python Interview · 10 задач",
-  "subtitle": "types · counter dict · slices · recursion · pandas · TypeError trap",
+  "subtitle": "do 03a Python from zero first · then types · counter · pandas · TypeError",
   "levels": [
     {
       "id": "P0",
       "type": "theory",
       "tag": "PY · syllabus 1/2",
       "title": "Pure Python vs Pandas",
-      "instruction": "Syllabus: this map first (list/dict/set), then P0pd (pandas top), then drills. Screening without pandas — keep both templates.",
+      "instruction": "If you are new — first finish «Python from zero» (Z0–Z10). This block is screening: list/dict/set then drills.",
       "vizs": [
         {
           "type": "typeFamily",

@@ -221,6 +221,25 @@
       }
     },
     {
+      "id": "gym-02-sql-interview-10-S-part-id",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "02-sql-interview-10",
+      "levelId": "S-part-id",
+      "tag": "SQL · reverse · window",
+      "skill": "sql",
+      "difficulty": "easy",
+      "minutes": 8,
+      "title": {
+        "ua": "Назви концепт: нумерація всередині групи",
+        "en": "Name the concept: numbering inside a group"
+      },
+      "prompt": {
+        "ua": "Рядки живі, rn у групі → ROW_NUMBER + PARTITION BY.",
+        "en": "Rows stay, rn inside group → ROW_NUMBER + PARTITION BY."
+      }
+    },
+    {
       "id": "gym-02-sql-interview-10-S1",
       "archetype": "universal",
       "kind": "gym",
@@ -408,6 +427,215 @@
       "prompt": {
         "ua": "Розстав у порядку, як бачить сервер (не як ти пишеш).",
         "en": "Розстав у порядку, як бачить сервер (не як ти пишеш)."
+      }
+    },
+    {
+      "id": "gym-03a-python-from-zero-Z0",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "03a-python-from-zero",
+      "levelId": "Z0",
+      "tag": "PY0 · карта",
+      "skill": "python",
+      "difficulty": "easy",
+      "minutes": 10,
+      "title": {
+        "ua": "Що таке Python у цій лабі",
+        "en": "What Python means in this lab"
+      },
+      "prompt": {
+        "ua": "Спочатку ця драбина (Z). Потім — блок «Python drills · 10» (інтервʼю). Тут учимось читати код пальцем по таблиці.",
+        "en": "Do this staircase (Z) first. Then open «Python drills · 10» (interview). Here we read code with a finger on the table."
+      }
+    },
+    {
+      "id": "gym-03a-python-from-zero-Z1",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "03a-python-from-zero",
+      "levelId": "Z1",
+      "tag": "PY0 · 1",
+      "skill": "python",
+      "difficulty": "easy",
+      "minutes": 10,
+      "title": {
+        "ua": "Змінна = коробка з імʼям",
+        "en": "Variable = named box"
+      },
+      "prompt": {
+        "ua": "Шар: assignment. Поклади число в імʼя, потім додай.",
+        "en": "Layer: assignment. Put a number in a name, then add."
+      }
+    },
+    {
+      "id": "gym-03a-python-from-zero-Z2",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "03a-python-from-zero",
+      "levelId": "Z2",
+      "tag": "PY0 · 2",
+      "skill": "python",
+      "difficulty": "easy",
+      "minutes": 10,
+      "title": {
+        "ua": "if / else · розвилка",
+        "en": "if / else · branch"
+      },
+      "prompt": {
+        "ua": "Шар: умова. Якщо score ≥ 50 — pass, інакше fail.",
+        "en": "Layer: condition. If score ≥ 50 — pass, else fail."
+      }
+    },
+    {
+      "id": "gym-03a-python-from-zero-Z3",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "03a-python-from-zero",
+      "levelId": "Z3",
+      "tag": "PY0 · 3",
+      "skill": "python",
+      "difficulty": "easy",
+      "minutes": 10,
+      "title": {
+        "ua": "for · пройти список",
+        "en": "for · walk a list"
+      },
+      "prompt": {
+        "ua": "Шар: цикл for. Для кожного елемента — одна дія.",
+        "en": "Layer: for-loop. One action per element."
+      }
+    },
+    {
+      "id": "gym-03a-python-from-zero-Z4",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "03a-python-from-zero",
+      "levelId": "Z4",
+      "tag": "PY0 · 4",
+      "skill": "python",
+      "difficulty": "easy",
+      "minutes": 10,
+      "title": {
+        "ua": "list · індекс і довжина",
+        "en": "list · index and length"
+      },
+      "prompt": {
+        "ua": "Шар: list[i] і len. Перший елемент має індекс 0.",
+        "en": "Layer: list[i] and len. First element is index 0."
+      }
+    },
+    {
+      "id": "gym-03a-python-from-zero-Z5",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "03a-python-from-zero",
+      "levelId": "Z5",
+      "tag": "PY0 · 5",
+      "skill": "python",
+      "difficulty": "easy",
+      "minutes": 10,
+      "title": {
+        "ua": "dict · ключ → значення",
+        "en": "dict · key → value"
+      },
+      "prompt": {
+        "ua": "Шар: dict. Доступ через ключ у [], не через номер місця.",
+        "en": "Layer: dict. Access by key in [], not by position number."
+      }
+    },
+    {
+      "id": "gym-03a-python-from-zero-Z6",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "03a-python-from-zero",
+      "levelId": "Z6",
+      "tag": "PY0 · 6",
+      "skill": "python",
+      "difficulty": "easy",
+      "minutes": 10,
+      "title": {
+        "ua": "def · своя функція",
+        "en": "def · your function"
+      },
+      "prompt": {
+        "ua": "Шар: function. def імʼя(аргумент): … return результат.",
+        "en": "Layer: function. def name(arg): … return result."
+      }
+    },
+    {
+      "id": "gym-03a-python-from-zero-Z7",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "03a-python-from-zero",
+      "levelId": "Z7",
+      "tag": "PY0 · 7",
+      "skill": "python",
+      "difficulty": "easy",
+      "minutes": 10,
+      "title": {
+        "ua": "str · lower і перевірка",
+        "en": "str · lower and check"
+      },
+      "prompt": {
+        "ua": "Шар: рядок. lower() нормалізує регістр; in шукає підрядок.",
+        "en": "Layer: string. lower() normalizes case; in finds a substring."
+      }
+    },
+    {
+      "id": "gym-03a-python-from-zero-Z8",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "03a-python-from-zero",
+      "levelId": "Z8",
+      "tag": "PY0 · reverse",
+      "skill": "python",
+      "difficulty": "easy",
+      "minutes": 10,
+      "title": {
+        "ua": "Назви концепт: повторюємо дію для кожного",
+        "en": "Name the concept: repeat for each"
+      },
+      "prompt": {
+        "ua": "Reverse: опис → назва (як CTE у SQL).",
+        "en": "Reverse: description → name (like CTE in SQL)."
+      }
+    },
+    {
+      "id": "gym-03a-python-from-zero-Z9",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "03a-python-from-zero",
+      "levelId": "Z9",
+      "tag": "PY0 · порядок",
+      "skill": "python",
+      "difficulty": "easy",
+      "minutes": 10,
+      "title": {
+        "ua": "Збери міні-програму лічильника",
+        "en": "Assemble a mini counter program"
+      },
+      "prompt": {
+        "ua": "Шар: зібрати алгоритм. Порядок як у P2 interview, але простіше.",
+        "en": "Layer: algorithm order. Same pattern as interview P2, simpler."
+      }
+    },
+    {
+      "id": "gym-03a-python-from-zero-Z10",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "03a-python-from-zero",
+      "levelId": "Z10",
+      "tag": "PY0 · місток",
+      "skill": "python",
+      "difficulty": "easy",
+      "minutes": 10,
+      "title": {
+        "ua": "Далі: interview Python drills",
+        "en": "Next: interview Python drills"
+      },
+      "prompt": {
+        "ua": "База є. Наступний блок — скрінінг: паліндром, dict, рекурсія, pandas, isinstance.",
+        "en": "Basics are in place. Next block is screening: palindrome, dict, recursion, pandas, isinstance."
       }
     },
     {
@@ -750,6 +978,25 @@
       "prompt": {
         "ua": "Зберегти історію статусу юзера Free→Premium.",
         "en": "Зберегти історію статусу юзера Free→Premium."
+      }
+    },
+    {
+      "id": "gym-04-theory-data-ae-T-scd-id",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "04-theory-data-ae",
+      "levelId": "T-scd-id",
+      "tag": "AE · reverse · SCD",
+      "skill": "modeling",
+      "difficulty": "easy",
+      "minutes": 8,
+      "title": {
+        "ua": "Назви концепт: історія змін у dim",
+        "en": "Name the concept: history of changes in a dim"
+      },
+      "prompt": {
+        "ua": "Новий рядок + закриття старого → SCD Type 2.",
+        "en": "New row + close old → SCD Type 2."
       }
     },
     {

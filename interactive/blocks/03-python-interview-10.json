@@ -1,14 +1,14 @@
 {
   "id": "03-python-interview-10",
   "title": "Python Interview · 10 задач",
-  "subtitle": "types · counter dict · slices · recursion · pandas · TypeError trap",
+  "subtitle": "спочатку 03a Python з нуля · потім types · counter · pandas · TypeError",
   "levels": [
     {
       "id": "P0",
       "type": "theory",
       "tag": "PY · syllabus 1/2",
       "title": "Чистий Python vs Pandas",
-      "instruction": "Syllabus: спочатку ця карта (list/dict/set), далі P0pd (pandas топ), потім drills. Скрінінг без pandas — май обидва шаблони.",
+      "instruction": "Якщо ти новачок — спочатку блок «Python з нуля» (Z0–Z10). Тут уже скрінінг: list/dict/set і далі drills.",
       "vizs": [
         {
           "type": "typeFamily",

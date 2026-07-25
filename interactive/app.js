@@ -1,5 +1,5 @@
 const STORAGE_KEY = 'de-lab-interactive-v3';
-const BUILD = '20260725a';
+const BUILD = '20260725b';
 const GYM_URL = 'https://de-lab-interview-gym.web.app';
 const DEVOPS_GYM_URL = 'https://devops-lab-gym.web.app';
 const DE_QUEST_MD = 'https://github.com/TEZv/de-lab/blob/main/CHALLENGES.md';
@@ -35,6 +35,7 @@ const ROADS = [
       { id: '12-sku-minprice-mission', ready: true, skill: 'sql' },
       { id: '01-window-functions', ready: true, skill: 'sql' },
       { id: '02-sql-interview-10', ready: true, skill: 'sql' },
+      { id: '03a-python-from-zero', ready: true, skill: 'python' },
       { id: '03-python-interview-10', ready: true, skill: 'python' },
       { id: '20-sim-product-mobile', ready: true, skill: 'product' },
       { id: '21-sim-marketplace', ready: true, skill: 'sql' },

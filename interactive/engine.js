@@ -908,11 +908,13 @@
       feedback.textContent = ok ? ui('dragOrderOk') : ui('dragOrderFail');
       if (ok) {
         toast(root, ui('dragOrderToast'), true);
+        mountResultTrace(root, level);
         finish(onComplete, level, { order: current });
       }
     });
     root.append(list, check, feedback);
     // revisit: order restored; keep interactive
+    if (opts && opts.review && level.resultTrace) mountResultTrace(root, level);
   }
 
   function mountDragBuckets(root, level, onComplete, opts) {

@@ -1,0 +1,450 @@
+{
+  "id": "03a-python-from-zero",
+  "title": "Python з нуля · драбина",
+  "subtitle": "змінні → if → for → list → dict → def → місток до interview-блоків",
+  "levels": [
+    {
+      "id": "Z0",
+      "type": "theory",
+      "tag": "PY0 · карта",
+      "title": "Що таке Python у цій лабі",
+      "instruction": "Спочатку ця драбина (Z). Потім — блок «Python drills · 10» (інтервʼю). Тут учимось читати код пальцем по таблиці.",
+      "given": {
+        "label": "Маршрут",
+        "note": "Кожен рівень: таблиця/приклад → fill або вибір. Не треба нічого ставити на компʼютер — тренуємось у Gym.",
+        "code": "Z0 карта → Z1 змінні → Z2 if → Z3 for → Z4 list → Z5 dict → Z6 def → Z7 str → Z8–Z10 закріплення → далі 03 Python drills",
+        "expect": "після Z10 відкрий 03-python-interview-10 з P0"
+      },
+      "vizs": [
+        {
+          "type": "conceptCards",
+          "title": "Три цеглини",
+          "cards": [
+            {
+              "icon": "🏷️",
+              "title": "змінна",
+              "badge": "імʼя = значення",
+              "color": "#5b8def",
+              "rows": [
+                { "ok": true, "text": "x = 3" },
+                { "ok": false, "text": "3 = x  (не так)" }
+              ]
+            },
+            {
+              "icon": "📦",
+              "title": "типи",
+              "badge": "що лежить у змінній",
+              "color": "#3d9a6a",
+              "rows": [
+                { "ok": true, "text": "int · str · list · dict · bool" },
+                { "ok": false, "text": "усе «просто текст»" }
+              ]
+            },
+            {
+              "icon": "🔁",
+              "title": "дії",
+              "badge": "if / for / def",
+              "color": "#e8a84b",
+              "rows": [
+                { "ok": true, "text": "умова · цикл · функція" },
+                { "ok": false, "text": "лише print" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Z1",
+      "type": "fill_blanks",
+      "tag": "PY0 · 1",
+      "title": "Змінна = коробка з імʼям",
+      "instruction": "Шар: assignment. Поклади число в імʼя, потім додай.",
+      "mission": {
+        "emoji": "🏷️",
+        "title": "Створи змінну і змінити її",
+        "brief": "Спочатку price = 10. Потім збільш на 5. print покаже нове значення.",
+        "ask": "Заповни ____ — імʼя змінної і операцію += ."
+      },
+      "sampleTable": {
+        "title": "Що в памʼяті",
+        "headers": ["крок", "код", "price"],
+        "rows": [
+          ["1", "price = 10", "10"],
+          ["2", "price += 5", "15"],
+          ["3", "print(price)", "друкує 15"]
+        ],
+        "caption": "Імʼя зліва, значення справа. += означає «візьми старе і додай»."
+      },
+      "given": {
+        "label": "Дано",
+        "code": "потрібно: старт 10 → після кроку 15",
+        "expect": "price і += 5"
+      },
+      "template": "____ = 10\nprice ____ 5\nprint(price)",
+      "answers": ["price", "+="],
+      "wordBank": ["price", "Price", "+=", "=", "+", "print"],
+      "hints": ["Імʼя з маленької літери: price.", "+= це «додати до себе»."],
+      "resultTrace": {
+        "title": "Що вийде",
+        "input": "price = 10; price += 5",
+        "steps": ["price стає 10", "price += 5 → 15", "print(price) → 15"],
+        "output": "15"
+      }
+    },
+    {
+      "id": "Z2",
+      "type": "fill_blanks",
+      "tag": "PY0 · 2",
+      "title": "if / else · розвилка",
+      "instruction": "Шар: умова. Якщо score ≥ 50 — pass, інакше fail.",
+      "mission": {
+        "emoji": "🔀",
+        "title": "Прохідний бал",
+        "brief": "Порівняй score з 50. True → гілка if, False → else.",
+        "ask": "Порівняння і рядок 'pass'."
+      },
+      "sampleTable": {
+        "title": "Приклади",
+        "headers": ["score", "результат"],
+        "rows": [
+          ["72", "pass"],
+          ["50", "pass"],
+          ["49", "fail"]
+        ],
+        "caption": "≥ означає «більше або дорівнює»."
+      },
+      "given": {
+        "label": "Дано",
+        "code": "score = 72  → очікуємо print('pass')",
+        "expect": ">= і 'pass'"
+      },
+      "template": "score = 72\nif score ____ 50:\n    print('____')\nelse:\n    print('fail')",
+      "answers": [">=", "pass"],
+      "wordBank": [">=", ">", "<", "==", "pass", "fail", "50"],
+      "hints": ["50 теж pass → потрібен >=.", "Лапки в print уже є в шаблоні для fail."],
+      "resultTrace": {
+        "title": "Гілка",
+        "input": "score = 72",
+        "steps": ["72 >= 50 → True", "виконується if", "print('pass')"],
+        "output": "pass"
+      }
+    },
+    {
+      "id": "Z3",
+      "type": "fill_blanks",
+      "tag": "PY0 · 3",
+      "title": "for · пройти список",
+      "instruction": "Шар: цикл for. Для кожного елемента — одна дія.",
+      "mission": {
+        "emoji": "🔁",
+        "title": "Надрукуй кожен бренд",
+        "brief": "cars = ['BMW', 'Audi']. Цикл бере по одному елементу в змінну car.",
+        "ask": "Список і змінна циклу."
+      },
+      "sampleTable": {
+        "title": "Кроки циклу",
+        "headers": ["ітерація", "car", "що друкує"],
+        "rows": [
+          ["1", "BMW", "BMW"],
+          ["2", "Audi", "Audi"]
+        ],
+        "caption": "for не змінює список — лише читає по черзі."
+      },
+      "given": {
+        "label": "Дано",
+        "code": "cars = ['BMW', 'Audi']\n# хочемо два рядки виводу: BMW потім Audi",
+        "expect": "for car in cars"
+      },
+      "template": "cars = ['BMW', 'Audi']\nfor ____ in ____:\n    print(car)",
+      "answers": ["car", "cars"],
+      "wordBank": ["car", "cars", "i", "range", "print", "BMW"],
+      "hints": ["Спочатку імʼя однієї машини (car).", "Потім звідки беремо — cars."],
+      "resultTrace": {
+        "title": "Вивід",
+        "input": "for car in cars: print(car)",
+        "steps": ["car='BMW' → print", "car='Audi' → print"],
+        "output": "BMW\\nAudi"
+      }
+    },
+    {
+      "id": "Z4",
+      "type": "fill_blanks",
+      "tag": "PY0 · 4",
+      "title": "list · індекс і довжина",
+      "instruction": "Шар: list[i] і len. Перший елемент має індекс 0.",
+      "mission": {
+        "emoji": "📚",
+        "title": "Візьми перший і полічи",
+        "brief": "nums = [10, 20, 30]. Перший = nums[0]. Скільки елементів = len(nums).",
+        "ask": "Індекс 0 і len."
+      },
+      "sampleTable": {
+        "title": "Індекси",
+        "headers": ["індекс", "значення"],
+        "rows": [
+          ["0", "10"],
+          ["1", "20"],
+          ["2", "30"]
+        ],
+        "caption": "nums[3] → IndexError (немає четвертого)."
+      },
+      "given": {
+        "label": "Дано",
+        "code": "nums = [10, 20, 30]\n# first має бути 10, n має бути 3",
+        "expect": "[0] і len(nums)"
+      },
+      "template": "nums = [10, 20, 30]\nfirst = nums[____]\nn = ____(nums)\nprint(first, n)",
+      "answers": ["0", "len"],
+      "wordBank": ["0", "1", "len", "count", "size", "nums"],
+      "hints": ["Перший індекс завжди 0.", "len — вбудована функція."],
+      "resultTrace": {
+        "title": "Результат",
+        "input": "nums = [10, 20, 30]",
+        "steps": ["nums[0] → 10", "len(nums) → 3"],
+        "output": "10 3"
+      }
+    },
+    {
+      "id": "Z5",
+      "type": "fill_blanks",
+      "tag": "PY0 · 5",
+      "title": "dict · ключ → значення",
+      "instruction": "Шар: dict. Доступ через ключ у [], не через номер місця.",
+      "mission": {
+        "emoji": "🗝️",
+        "title": "Зарплата по імені",
+        "brief": "pay = {'Ann': 100, 'Bob': 120}. Щоб взяти Ann — pay['Ann'].",
+        "ask": "Ключ 'Ann' і новий ключ."
+      },
+      "sampleTable": {
+        "title": "Словник pay",
+        "headers": ["ключ", "значення"],
+        "rows": [
+          ["Ann", "100"],
+          ["Bob", "120"]
+        ],
+        "caption": "pay[0] не спрацює — 0 не ключ."
+      },
+      "given": {
+        "label": "Дано",
+        "code": "pay = {'Ann': 100, 'Bob': 120}\n# a → 100; потім додати 'Cat': 90",
+        "expect": "['Ann'] і pay['Cat'] = 90"
+      },
+      "template": "pay = {'Ann': 100, 'Bob': 120}\na = pay[____]\npay[____] = 90\nprint(a, pay['Cat'])",
+      "answers": ["'Ann'", "'Cat'"],
+      "wordBank": ["'Ann'", "'Bob'", "'Cat'", "0", "Ann", "Cat"],
+      "hints": ["Ключ — рядок у лапках.", "Новий ключ теж у лапках."],
+      "resultTrace": {
+        "title": "Після кроку",
+        "input": "pay після додавання Cat",
+        "steps": ["a = 100", "pay['Cat'] = 90", "словник має 3 ключі"],
+        "output": "100 90"
+      }
+    },
+    {
+      "id": "Z6",
+      "type": "fill_blanks",
+      "tag": "PY0 · 6",
+      "title": "def · своя функція",
+      "instruction": "Шар: function. def імʼя(аргумент): … return результат.",
+      "mission": {
+        "emoji": "🧩",
+        "title": "Подвоїти число",
+        "brief": "Функція приймає n, повертає n * 2. Виклик: double(5) → 10.",
+        "ask": "Імʼя функції в def і return."
+      },
+      "sampleTable": {
+        "title": "Виклики",
+        "headers": ["виклик", "результат"],
+        "rows": [
+          ["double(5)", "10"],
+          ["double(0)", "0"]
+        ],
+        "caption": "return віддає значення туди, де викликали функцію."
+      },
+      "given": {
+        "label": "Дано",
+        "code": "double(5) має повернути 10",
+        "expect": "def double … return n * 2"
+      },
+      "template": "def ____(n):\n    ____ n * 2\n\nprint(double(5))",
+      "answers": ["double", "return"],
+      "wordBank": ["double", "Double", "return", "print", "n", "def"],
+      "hints": ["Імʼя функції = double.", "Не print всередині — саме return."],
+      "resultTrace": {
+        "title": "Виклик",
+        "input": "double(5)",
+        "steps": ["n = 5", "return 10", "print друкує 10"],
+        "output": "10"
+      }
+    },
+    {
+      "id": "Z7",
+      "type": "fill_blanks",
+      "tag": "PY0 · 7",
+      "title": "str · lower і перевірка",
+      "instruction": "Шар: рядок. lower() нормалізує регістр; in шукає підрядок.",
+      "mission": {
+        "emoji": "🔤",
+        "title": "Чи є 'py' у слові?",
+        "brief": "Спочатку word.lower(), потім перевір чи 'py' in clean.",
+        "ask": "Метод lower і оператор in."
+      },
+      "sampleTable": {
+        "title": "Приклади",
+        "headers": ["word", "clean", "'py' in clean?"],
+        "rows": [
+          ["Python", "python", "True"],
+          ["JAVA", "java", "False"]
+        ],
+        "caption": "Без lower() 'Py' і 'py' — різні."
+      },
+      "given": {
+        "label": "Дано",
+        "code": "word = 'Python' → True",
+        "expect": "lower() і in"
+      },
+      "template": "word = 'Python'\nclean = word.____()\nok = 'py' ____ clean\nprint(ok)",
+      "answers": ["lower", "in"],
+      "wordBank": ["lower", "upper", "in", "on", "find", "True"],
+      "hints": ["Метод без дужок у бланку — lower.", "Оператор членства — in."],
+      "resultTrace": {
+        "title": "Ланцюжок",
+        "input": "word = 'Python'",
+        "steps": ["clean = 'python'", "'py' in 'python' → True"],
+        "output": "True",
+        "note": "Місток до P1 (паліндром) у interview-блоці."
+      }
+    },
+    {
+      "id": "Z8",
+      "type": "multi_choice",
+      "tag": "PY0 · reverse",
+      "title": "Назви концепт: повторюємо дію для кожного",
+      "instruction": "Reverse: опис → назва (як CTE у SQL).",
+      "question": "Є список імен. Для КОЖНОГО імені друкуємо рядок. Яка конструкція це робить найпряміше?",
+      "options": [
+        "for item in list: — цикл по елементах",
+        "if/else — лише розвилка так/ні",
+        "dict[key] — доступ по ключу",
+        "return — вихід з функції"
+      ],
+      "correctIndex": 0,
+      "explanation": "Повтор «для кожного» = for. if — один раз гілка; dict — сховок; return — віддати значення.",
+      "mission": {
+        "emoji": "🧩",
+        "title": "Reverse: що це за дія?",
+        "brief": "Без слова for у питанні — впізнай цикл.",
+        "ask": "Обери назву конструкції."
+      },
+      "given": {
+        "label": "Опис без ключового слова",
+        "code": "імена = [Ann, Bob]\nдля кожного імені → print(імʼя)",
+        "expect": "for … in …"
+      },
+      "sampleTable": {
+        "title": "Що відбувається",
+        "headers": ["крок", "дія"],
+        "rows": [
+          ["1", "взяти Ann → print"],
+          ["2", "взяти Bob → print"]
+        ]
+      },
+      "resultTrace": {
+        "title": "Код",
+        "input": "names = ['Ann', 'Bob']",
+        "steps": ["for name in names:", "    print(name)"],
+        "output": "Ann\\nBob"
+      }
+    },
+    {
+      "id": "Z9",
+      "type": "drag_order",
+      "tag": "PY0 · порядок",
+      "title": "Збери міні-програму лічильника",
+      "instruction": "Шар: зібрати алгоритм. Порядок як у P2 interview, але простіше.",
+      "recallIntro": "Порожній dict → цикл → +1 → результат.",
+      "recallTips": [
+        "Спочатку порожній counts = {}",
+        "Потім for по списку",
+        "Всередині: збільшити лічильник",
+        "В кінці — подивитись counts"
+      ],
+      "items": [
+        "counts = {}",
+        "for brand in cars:",
+        "counts[brand] = counts.get(brand, 0) + 1",
+        "print(counts)"
+      ],
+      "mission": {
+        "emoji": "🚗",
+        "title": "Порядок лічильника",
+        "brief": "Той самий патерн, що потім у interview P2.",
+        "ask": "Розстав 4 кроки зверху вниз."
+      },
+      "given": {
+        "label": "Дано",
+        "code": "cars = ['BMW', 'Audi', 'BMW']\n# мета: {'BMW': 2, 'Audi': 1}",
+        "expect": "{} → for → +1 → print"
+      },
+      "resultTrace": {
+        "title": "Фінал",
+        "input": "cars = ['BMW', 'Audi', 'BMW']",
+        "steps": ["{} ", "BMW→1", "Audi→1", "BMW→2"],
+        "output": "{'BMW': 2, 'Audi': 1}"
+      }
+    },
+    {
+      "id": "Z10",
+      "type": "theory",
+      "tag": "PY0 · місток",
+      "title": "Далі: interview Python drills",
+      "instruction": "База є. Наступний блок — скрінінг: паліндром, dict, рекурсія, pandas, isinstance.",
+      "given": {
+        "label": "Куди йти",
+        "note": "Не стрибай у pandas, доки list/dict/for не «сидять».",
+        "code": "відкрий блок «Python drills · 10» → P0 карта типів → P0pd pandas → P1…",
+        "expect": "ти пройшла Z0–Z9"
+      },
+      "vizs": [
+        {
+          "type": "conceptCards",
+          "title": "Що вже вмієш ↔ що буде в drills",
+          "cards": [
+            {
+              "icon": "✅",
+              "title": "Уже тут",
+              "badge": "Z",
+              "color": "#3d9a6a",
+              "rows": [
+                { "ok": true, "text": "змінні · if · for" },
+                { "ok": true, "text": "list · dict · def · str" }
+              ]
+            },
+            {
+              "icon": "🎯",
+              "title": "Далі в 03",
+              "badge": "interview",
+              "color": "#5b8def",
+              "rows": [
+                { "ok": true, "text": "паліндром · TypeError" },
+                { "ok": true, "text": "groupby · merge · isinstance" }
+              ]
+            },
+            {
+              "icon": "🐼",
+              "title": "Pandas",
+              "badge": "P0pd",
+              "color": "#c77dff",
+              "rows": [
+                { "ok": true, "text": "таблиця = DataFrame" },
+                { "ok": false, "text": "потрібно до Z" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

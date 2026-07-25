@@ -93,7 +93,7 @@
       titleEn: 'Python for data',
       skill: 'python',
       mode: 'practice',
-      blocks: ['03-python-interview-10'],
+      blocks: ['03a-python-from-zero', '03-python-interview-10'],
     },
     {
       n: 3,

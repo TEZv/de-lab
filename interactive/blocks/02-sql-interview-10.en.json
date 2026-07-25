@@ -303,6 +303,69 @@
       }
     },
     {
+      "id": "S-part-id",
+      "type": "multi_choice",
+      "tag": "SQL · reverse · window",
+      "title": "Name the concept: numbering inside a group",
+      "instruction": "Reverse: description → name. Rows do NOT collapse to one.",
+      "question": "Many rows per user_id. Keep all rows, but add rn: 1 = newest updated_at within that user_id, 2 = next… Groups do not collapse like GROUP BY. What is this?",
+      "options": [
+        "WINDOW: ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY updated_at DESC)",
+        "GROUP BY user_id — collapses to 1 row per user",
+        "INTERSECT — shared rows of two SELECTs",
+        "PRIMARY KEY on user_id"
+      ],
+      "correctIndex": 0,
+      "explanation": "PARTITION BY slices a window per group but keeps rows. GROUP BY collapses. INTERSECT is a set op. PK is a constraint.",
+      "mission": {
+        "emoji": "🪟",
+        "title": "Reverse: PARTITION / window",
+        "brief": "“Number inside a group, rows stay” = window, not GROUP BY.",
+        "ask": "Pick the construct."
+      },
+      "sampleTable": {
+        "title": "Before / after window",
+        "headers": [
+          "user_id",
+          "updated_at",
+          "rn"
+        ],
+        "rows": [
+          [
+            "U-9",
+            "2026-06-10",
+            "1"
+          ],
+          [
+            "U-9",
+            "2026-06-05",
+            "2"
+          ],
+          [
+            "U-9",
+            "2026-06-01",
+            "3"
+          ]
+        ],
+        "caption": "3 rows remain; rn is counted inside U-9."
+      },
+      "given": {
+        "label": "Given · without the word OVER",
+        "code": "for each user_id separately:\n  sort by updated_at DESC\n  assign numbers 1,2,3…\nsame row count as before",
+        "expect": "ROW_NUMBER … PARTITION BY …"
+      },
+      "resultTrace": {
+        "title": "Typical dedup",
+        "input": "staging.users with duplicates",
+        "steps": [
+          "ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY updated_at DESC) AS rn",
+          "WHERE rn = 1 → one current row",
+          "GROUP BY would drop other columns without agg"
+        ],
+        "output": "window ≠ GROUP BY"
+      }
+    },
+    {
       "id": "S1",
       "type": "fill_blanks",
       "tag": "SQL · 1/10",

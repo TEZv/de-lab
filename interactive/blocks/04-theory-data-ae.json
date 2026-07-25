@@ -255,6 +255,71 @@
       }
     },
     {
+      "id": "T-scd-id",
+      "type": "multi_choice",
+      "tag": "AE · reverse · SCD",
+      "title": "Назви концепт: історія змін у dim",
+      "instruction": "Reverse: опис дії → назва. Слово SCD у питанні немає.",
+      "question": "Юзер змінив статус Free→Premium. Старий рядок у dim не переписали: йому поставили дату кінця й is_current=false. Додали НОВИЙ рядок з Premium, valid_from=сьогодні, is_current=true. Як називається цей патерн?",
+      "options": [
+        "SCD Type 2 — історія версій (новий рядок + закриття старого)",
+        "SCD Type 1 — просто overwrite поля",
+        "Star Schema — факт і виміри",
+        "PARTITION BY — вікно в SELECT"
+      ],
+      "correctIndex": 0,
+      "explanation": "SCD2 = історія: не затираємо минуле, додаємо версію. Type 1 = overwrite без історії. Star — модель JOIN. PARTITION — SQL window.",
+      "mission": {
+        "emoji": "🧩",
+        "title": "Reverse: SCD?",
+        "brief": "Опиши поведінку dim — впізнай SCD2.",
+        "ask": "Обери назву патерну."
+      },
+      "sampleTable": {
+        "title": "dim_users після зміни",
+        "headers": [
+          "user_id",
+          "status",
+          "valid_from",
+          "valid_to",
+          "is_current"
+        ],
+        "rows": [
+          [
+            "7",
+            "Free",
+            "2024-01-01",
+            "2026-07-01",
+            "false"
+          ],
+          [
+            "7",
+            "Premium",
+            "2026-07-01",
+            "9999-12-31",
+            "true"
+          ]
+        ],
+        "caption": "Два рядки на одного user_id = історія, не баг."
+      },
+      "given": {
+        "label": "Дано · дія без назви",
+        "note": "Не «оновили status у тому ж рядку» — саме новий рядок.",
+        "code": "було: 1 рядок Free, is_current=true\nстало:\n  Free  … valid_to=2026-07-01, is_current=false\n  Premium … valid_from=2026-07-01, is_current=true",
+        "expect": "SCD Type 2"
+      },
+      "resultTrace": {
+        "title": "Чому не Type 1",
+        "input": "Free → Premium",
+        "steps": [
+          "Type 1: один рядок, status просто Premium (минуле втрачене)",
+          "Type 2: два рядки, можна відповісти «який статус був у травні?»",
+          "Колонки-маяки: valid_from / valid_to / is_current"
+        ],
+        "output": "SCD2"
+      }
+    },
+    {
       "id": "T4",
       "type": "whats_wrong",
       "tag": "AE · 4 · BigQuery",

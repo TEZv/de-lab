@@ -1,0 +1,450 @@
+{
+  "id": "03a-python-from-zero",
+  "title": "Python from zero · staircase",
+  "subtitle": "variables → if → for → list → dict → def → bridge to interview drills",
+  "levels": [
+    {
+      "id": "Z0",
+      "type": "theory",
+      "tag": "PY0 · map",
+      "title": "What Python means in this lab",
+      "instruction": "Do this staircase (Z) first. Then open «Python drills · 10» (interview). Here we read code with a finger on the table.",
+      "given": {
+        "label": "Route",
+        "note": "Each level: table/example → fill or choice. No local install — practice in the Gym.",
+        "code": "Z0 map → Z1 vars → Z2 if → Z3 for → Z4 list → Z5 dict → Z6 def → Z7 str → Z8–Z10 lock-in → then 03 Python drills",
+        "expect": "after Z10 open 03-python-interview-10 at P0"
+      },
+      "vizs": [
+        {
+          "type": "conceptCards",
+          "title": "Three bricks",
+          "cards": [
+            {
+              "icon": "🏷️",
+              "title": "variable",
+              "badge": "name = value",
+              "color": "#5b8def",
+              "rows": [
+                { "ok": true, "text": "x = 3" },
+                { "ok": false, "text": "3 = x  (wrong)" }
+              ]
+            },
+            {
+              "icon": "📦",
+              "title": "types",
+              "badge": "what lives in the variable",
+              "color": "#3d9a6a",
+              "rows": [
+                { "ok": true, "text": "int · str · list · dict · bool" },
+                { "ok": false, "text": "everything is “just text”" }
+              ]
+            },
+            {
+              "icon": "🔁",
+              "title": "actions",
+              "badge": "if / for / def",
+              "color": "#e8a84b",
+              "rows": [
+                { "ok": true, "text": "branch · loop · function" },
+                { "ok": false, "text": "print only" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Z1",
+      "type": "fill_blanks",
+      "tag": "PY0 · 1",
+      "title": "Variable = named box",
+      "instruction": "Layer: assignment. Put a number in a name, then add.",
+      "mission": {
+        "emoji": "🏷️",
+        "title": "Create and change a variable",
+        "brief": "Start with price = 10. Then add 5. print shows the new value.",
+        "ask": "Fill ____ — variable name and += ."
+      },
+      "sampleTable": {
+        "title": "Memory",
+        "headers": ["step", "code", "price"],
+        "rows": [
+          ["1", "price = 10", "10"],
+          ["2", "price += 5", "15"],
+          ["3", "print(price)", "prints 15"]
+        ],
+        "caption": "Name on the left, value on the right. += means “take old and add”."
+      },
+      "given": {
+        "label": "Given",
+        "code": "need: start 10 → after step 15",
+        "expect": "price and += 5"
+      },
+      "template": "____ = 10\nprice ____ 5\nprint(price)",
+      "answers": ["price", "+="],
+      "wordBank": ["price", "Price", "+=", "=", "+", "print"],
+      "hints": ["Lowercase name: price.", "+= means add to itself."],
+      "resultTrace": {
+        "title": "Result",
+        "input": "price = 10; price += 5",
+        "steps": ["price becomes 10", "price += 5 → 15", "print(price) → 15"],
+        "output": "15"
+      }
+    },
+    {
+      "id": "Z2",
+      "type": "fill_blanks",
+      "tag": "PY0 · 2",
+      "title": "if / else · branch",
+      "instruction": "Layer: condition. If score ≥ 50 — pass, else fail.",
+      "mission": {
+        "emoji": "🔀",
+        "title": "Passing score",
+        "brief": "Compare score to 50. True → if branch, False → else.",
+        "ask": "Comparison and the string 'pass'."
+      },
+      "sampleTable": {
+        "title": "Examples",
+        "headers": ["score", "result"],
+        "rows": [
+          ["72", "pass"],
+          ["50", "pass"],
+          ["49", "fail"]
+        ],
+        "caption": "≥ means greater than or equal."
+      },
+      "given": {
+        "label": "Given",
+        "code": "score = 72  → expect print('pass')",
+        "expect": ">= and 'pass'"
+      },
+      "template": "score = 72\nif score ____ 50:\n    print('____')\nelse:\n    print('fail')",
+      "answers": [">=", "pass"],
+      "wordBank": [">=", ">", "<", "==", "pass", "fail", "50"],
+      "hints": ["50 also passes → need >=.", "Quotes for fail are already in the template."],
+      "resultTrace": {
+        "title": "Branch",
+        "input": "score = 72",
+        "steps": ["72 >= 50 → True", "if runs", "print('pass')"],
+        "output": "pass"
+      }
+    },
+    {
+      "id": "Z3",
+      "type": "fill_blanks",
+      "tag": "PY0 · 3",
+      "title": "for · walk a list",
+      "instruction": "Layer: for-loop. One action per element.",
+      "mission": {
+        "emoji": "🔁",
+        "title": "Print each brand",
+        "brief": "cars = ['BMW', 'Audi']. The loop puts one element into car each time.",
+        "ask": "Loop variable and the list."
+      },
+      "sampleTable": {
+        "title": "Loop steps",
+        "headers": ["iter", "car", "prints"],
+        "rows": [
+          ["1", "BMW", "BMW"],
+          ["2", "Audi", "Audi"]
+        ],
+        "caption": "for does not change the list — it only reads."
+      },
+      "given": {
+        "label": "Given",
+        "code": "cars = ['BMW', 'Audi']\n# want two print lines: BMW then Audi",
+        "expect": "for car in cars"
+      },
+      "template": "cars = ['BMW', 'Audi']\nfor ____ in ____:\n    print(car)",
+      "answers": ["car", "cars"],
+      "wordBank": ["car", "cars", "i", "range", "print", "BMW"],
+      "hints": ["First the one-item name (car).", "Then where from — cars."],
+      "resultTrace": {
+        "title": "Output",
+        "input": "for car in cars: print(car)",
+        "steps": ["car='BMW' → print", "car='Audi' → print"],
+        "output": "BMW\\nAudi"
+      }
+    },
+    {
+      "id": "Z4",
+      "type": "fill_blanks",
+      "tag": "PY0 · 4",
+      "title": "list · index and length",
+      "instruction": "Layer: list[i] and len. First element is index 0.",
+      "mission": {
+        "emoji": "📚",
+        "title": "First item and count",
+        "brief": "nums = [10, 20, 30]. First = nums[0]. How many = len(nums).",
+        "ask": "Index 0 and len."
+      },
+      "sampleTable": {
+        "title": "Indexes",
+        "headers": ["index", "value"],
+        "rows": [
+          ["0", "10"],
+          ["1", "20"],
+          ["2", "30"]
+        ],
+        "caption": "nums[3] → IndexError (no fourth item)."
+      },
+      "given": {
+        "label": "Given",
+        "code": "nums = [10, 20, 30]\n# first should be 10, n should be 3",
+        "expect": "[0] and len(nums)"
+      },
+      "template": "nums = [10, 20, 30]\nfirst = nums[____]\nn = ____(nums)\nprint(first, n)",
+      "answers": ["0", "len"],
+      "wordBank": ["0", "1", "len", "count", "size", "nums"],
+      "hints": ["First index is always 0.", "len is a built-in."],
+      "resultTrace": {
+        "title": "Result",
+        "input": "nums = [10, 20, 30]",
+        "steps": ["nums[0] → 10", "len(nums) → 3"],
+        "output": "10 3"
+      }
+    },
+    {
+      "id": "Z5",
+      "type": "fill_blanks",
+      "tag": "PY0 · 5",
+      "title": "dict · key → value",
+      "instruction": "Layer: dict. Access by key in [], not by position number.",
+      "mission": {
+        "emoji": "🗝️",
+        "title": "Pay by name",
+        "brief": "pay = {'Ann': 100, 'Bob': 120}. Ann → pay['Ann'].",
+        "ask": "Key 'Ann' and a new key."
+      },
+      "sampleTable": {
+        "title": "Dict pay",
+        "headers": ["key", "value"],
+        "rows": [
+          ["Ann", "100"],
+          ["Bob", "120"]
+        ],
+        "caption": "pay[0] fails — 0 is not a key."
+      },
+      "given": {
+        "label": "Given",
+        "code": "pay = {'Ann': 100, 'Bob': 120}\n# a → 100; then add 'Cat': 90",
+        "expect": "['Ann'] and pay['Cat'] = 90"
+      },
+      "template": "pay = {'Ann': 100, 'Bob': 120}\na = pay[____]\npay[____] = 90\nprint(a, pay['Cat'])",
+      "answers": ["'Ann'", "'Cat'"],
+      "wordBank": ["'Ann'", "'Bob'", "'Cat'", "0", "Ann", "Cat"],
+      "hints": ["Key is a quoted string.", "New key also quoted."],
+      "resultTrace": {
+        "title": "After the step",
+        "input": "pay after adding Cat",
+        "steps": ["a = 100", "pay['Cat'] = 90", "dict has 3 keys"],
+        "output": "100 90"
+      }
+    },
+    {
+      "id": "Z6",
+      "type": "fill_blanks",
+      "tag": "PY0 · 6",
+      "title": "def · your function",
+      "instruction": "Layer: function. def name(arg): … return result.",
+      "mission": {
+        "emoji": "🧩",
+        "title": "Double a number",
+        "brief": "Function takes n, returns n * 2. Call: double(5) → 10.",
+        "ask": "Function name in def and return."
+      },
+      "sampleTable": {
+        "title": "Calls",
+        "headers": ["call", "result"],
+        "rows": [
+          ["double(5)", "10"],
+          ["double(0)", "0"]
+        ],
+        "caption": "return sends the value back to the caller."
+      },
+      "given": {
+        "label": "Given",
+        "code": "double(5) should return 10",
+        "expect": "def double … return n * 2"
+      },
+      "template": "def ____(n):\n    ____ n * 2\n\nprint(double(5))",
+      "answers": ["double", "return"],
+      "wordBank": ["double", "Double", "return", "print", "n", "def"],
+      "hints": ["Function name = double.", "Use return, not print inside."],
+      "resultTrace": {
+        "title": "Call",
+        "input": "double(5)",
+        "steps": ["n = 5", "return 10", "print shows 10"],
+        "output": "10"
+      }
+    },
+    {
+      "id": "Z7",
+      "type": "fill_blanks",
+      "tag": "PY0 · 7",
+      "title": "str · lower and check",
+      "instruction": "Layer: string. lower() normalizes case; in finds a substring.",
+      "mission": {
+        "emoji": "🔤",
+        "title": "Is 'py' in the word?",
+        "brief": "First word.lower(), then check 'py' in clean.",
+        "ask": "Method lower and operator in."
+      },
+      "sampleTable": {
+        "title": "Examples",
+        "headers": ["word", "clean", "'py' in clean?"],
+        "rows": [
+          ["Python", "python", "True"],
+          ["JAVA", "java", "False"]
+        ],
+        "caption": "Without lower(), 'Py' and 'py' differ."
+      },
+      "given": {
+        "label": "Given",
+        "code": "word = 'Python' → True",
+        "expect": "lower() and in"
+      },
+      "template": "word = 'Python'\nclean = word.____()\nok = 'py' ____ clean\nprint(ok)",
+      "answers": ["lower", "in"],
+      "wordBank": ["lower", "upper", "in", "on", "find", "True"],
+      "hints": ["Blank is the method name: lower.", "Membership operator: in."],
+      "resultTrace": {
+        "title": "Chain",
+        "input": "word = 'Python'",
+        "steps": ["clean = 'python'", "'py' in 'python' → True"],
+        "output": "True",
+        "note": "Bridge to interview P1 (palindrome)."
+      }
+    },
+    {
+      "id": "Z8",
+      "type": "multi_choice",
+      "tag": "PY0 · reverse",
+      "title": "Name the concept: repeat for each",
+      "instruction": "Reverse: description → name (like CTE in SQL).",
+      "question": "You have a list of names. For EACH name you print a line. Which construct does that most directly?",
+      "options": [
+        "for item in list: — loop over elements",
+        "if/else — only a yes/no branch",
+        "dict[key] — access by key",
+        "return — leave a function"
+      ],
+      "correctIndex": 0,
+      "explanation": "Repeat “for each” = for. if is one branch; dict is storage; return gives a value back.",
+      "mission": {
+        "emoji": "🧩",
+        "title": "Reverse: what is this action?",
+        "brief": "No word for in the question — recognize the loop.",
+        "ask": "Pick the construct name."
+      },
+      "given": {
+        "label": "Description without the keyword",
+        "code": "names = [Ann, Bob]\nfor each name → print(name)",
+        "expect": "for … in …"
+      },
+      "sampleTable": {
+        "title": "What happens",
+        "headers": ["step", "action"],
+        "rows": [
+          ["1", "take Ann → print"],
+          ["2", "take Bob → print"]
+        ]
+      },
+      "resultTrace": {
+        "title": "Code",
+        "input": "names = ['Ann', 'Bob']",
+        "steps": ["for name in names:", "    print(name)"],
+        "output": "Ann\\nBob"
+      }
+    },
+    {
+      "id": "Z9",
+      "type": "drag_order",
+      "tag": "PY0 · order",
+      "title": "Assemble a mini counter program",
+      "instruction": "Layer: algorithm order. Same pattern as interview P2, simpler.",
+      "recallIntro": "Empty dict → loop → +1 → result.",
+      "recallTips": [
+        "Start with empty counts = {}",
+        "Then for over the list",
+        "Inside: bump the counter",
+        "Finally look at counts"
+      ],
+      "items": [
+        "counts = {}",
+        "for brand in cars:",
+        "counts[brand] = counts.get(brand, 0) + 1",
+        "print(counts)"
+      ],
+      "mission": {
+        "emoji": "🚗",
+        "title": "Counter order",
+        "brief": "Same pattern you will see in interview P2.",
+        "ask": "Order the 4 steps top to bottom."
+      },
+      "given": {
+        "label": "Given",
+        "code": "cars = ['BMW', 'Audi', 'BMW']\n# goal: {'BMW': 2, 'Audi': 1}",
+        "expect": "{} → for → +1 → print"
+      },
+      "resultTrace": {
+        "title": "Final",
+        "input": "cars = ['BMW', 'Audi', 'BMW']",
+        "steps": ["{}", "BMW→1", "Audi→1", "BMW→2"],
+        "output": "{'BMW': 2, 'Audi': 1}"
+      }
+    },
+    {
+      "id": "Z10",
+      "type": "theory",
+      "tag": "PY0 · bridge",
+      "title": "Next: interview Python drills",
+      "instruction": "Basics are in place. Next block is screening: palindrome, dict, recursion, pandas, isinstance.",
+      "given": {
+        "label": "Where to go",
+        "note": "Do not jump to pandas until list/dict/for feel solid.",
+        "code": "open «Python drills · 10» → P0 type map → P0pd pandas → P1…",
+        "expect": "you finished Z0–Z9"
+      },
+      "vizs": [
+        {
+          "type": "conceptCards",
+          "title": "You can ↔ next in drills",
+          "cards": [
+            {
+              "icon": "✅",
+              "title": "Done here",
+              "badge": "Z",
+              "color": "#3d9a6a",
+              "rows": [
+                { "ok": true, "text": "vars · if · for" },
+                { "ok": true, "text": "list · dict · def · str" }
+              ]
+            },
+            {
+              "icon": "🎯",
+              "title": "Next in 03",
+              "badge": "interview",
+              "color": "#5b8def",
+              "rows": [
+                { "ok": true, "text": "palindrome · TypeError" },
+                { "ok": true, "text": "groupby · merge · isinstance" }
+              ]
+            },
+            {
+              "icon": "🐼",
+              "title": "Pandas",
+              "badge": "P0pd",
+              "color": "#c77dff",
+              "rows": [
+                { "ok": true, "text": "table = DataFrame" },
+                { "ok": false, "text": "required before Z" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
