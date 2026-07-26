@@ -1,5 +1,5 @@
 const STORAGE_KEY = 'de-lab-interactive-v3';
-const BUILD = '20260726c';
+const BUILD = '20260726d';
 const GYM_URL = 'https://de-lab-interview-gym.web.app';
 const DEVOPS_GYM_URL = 'https://devops-lab-gym.web.app';
 const DE_QUEST_MD = 'https://github.com/TEZv/de-lab/blob/main/CHALLENGES.md';
@@ -54,6 +54,64 @@ const BEGINNER_PATH = [
   { id: '04-theory-data-ae', metaKey: 'pathMetaTheory' },
   { id: '05-alive-ae', metaKey: 'pathMetaLiving' },
   { id: '12-sku-minprice-mission', metaKey: 'pathMetaSku' },
+];
+
+/** After ~1 month Gym — public practice only (no leaked employer tests). */
+const CONTINUE_OUTSIDE = [
+  {
+    kindKey: 'continueKindPractice',
+    title: { ua: 'DataLemur · SQL', en: 'DataLemur · SQL' },
+    blurb: {
+      ua: 'Безкоштовні SQL-задачі (патерни interview), після SQL drills / windows.',
+      en: 'Free SQL interview-style problems after SQL drills / windows.',
+    },
+    href: 'https://datalemur.com/',
+  },
+  {
+    kindKey: 'continueKindPractice',
+    title: { ua: 'LeetCode · SQL / Database', en: 'LeetCode · SQL / Database' },
+    blurb: {
+      ua: 'Додаткові віконні / join drills — не копія наших fills.',
+      en: 'Extra window/join drills — not a copy of our fills.',
+    },
+    href: 'https://leetcode.com/problemset/database/',
+  },
+  {
+    kindKey: 'continueKindDocs',
+    title: { ua: 'pandas Getting started', en: 'pandas Getting started' },
+    blurb: {
+      ua: 'Офіційні 10 хвилин pandas — після Python з нуля / P0pd.',
+      en: 'Official 10 minutes to pandas — after Python from zero / P0pd.',
+    },
+    href: 'https://pandas.pydata.org/docs/user_guide/10min.html',
+  },
+  {
+    kindKey: 'continueKindDocs',
+    title: { ua: 'dbt Learn', en: 'dbt Learn' },
+    blurb: {
+      ua: 'Моделі / тести — міст від Theory AE до реального transform.',
+      en: 'Models / tests — bridge from Theory AE to real transform work.',
+    },
+    href: 'https://docs.getdbt.com/guides',
+  },
+  {
+    kindKey: 'continueKindDocs',
+    title: { ua: 'BigQuery best practices', en: 'BigQuery best practices' },
+    blurb: {
+      ua: 'Cost / partitioning — після T4 Living Lab cost-сценаріїв.',
+      en: 'Cost / partitioning — after Living Lab cost scenarios.',
+    },
+    href: 'https://cloud.google.com/bigquery/docs/best-practices-performance-overview',
+  },
+  {
+    kindKey: 'continueKindCross',
+    title: { ua: 'DevOps Archer Gym', en: 'DevOps Archer Gym' },
+    blurb: {
+      ua: 'Shell / Docker / K8s — якщо співбесіда ближче до platform.',
+      en: 'Shell / Docker / K8s — if the interview leans platform.',
+    },
+    href: 'https://devops-lab-gym.web.app',
+  },
 ];
 function t(key, ...args) {
   return (window.DeLabI18n && DeLabI18n.t(key, ...args)) || key;
@@ -533,6 +591,13 @@ function renderAiMapStub() {
     </section>`;
 }
 
+function Lpair(obj) {
+  if (!obj) return '';
+  if (typeof obj === 'string') return obj;
+  const lang = (window.DeLabI18n && DeLabI18n.getLang && DeLabI18n.getLang()) || 'ua';
+  return obj[lang] || obj.ua || obj.en || '';
+}
+
 function renderBeginnerPath() {
   const items = BEGINNER_PATH.map((step, i) => {
     const prog = loadProgress()[step.id] || {};
@@ -541,8 +606,10 @@ function renderBeginnerPath() {
       <li>
         <button type="button" class="pl-path-link" data-block="${step.id}">
           <span class="pl-path-num">${i + 1}</span>
-          <span class="pl-path-label">${blockTitle(step.id)}</span>
-          <span class="pl-path-meta">${t(step.metaKey)} · ${t('progress', done)}</span>
+          <span>
+            <span class="pl-path-label">${blockTitle(step.id)}</span>
+            <span class="pl-path-meta">${t(step.metaKey)} · ${t('progress', done)}</span>
+          </span>
         </button>
       </li>`;
   }).join('');
@@ -551,6 +618,25 @@ function renderBeginnerPath() {
       <h2>${t('pathTitle')}</h2>
       <p style="color:var(--muted)">${t('pathLede')}</p>
       <ol class="pl-path-list">${items}</ol>
+    </section>`;
+}
+
+function renderContinueOutside() {
+  const items = CONTINUE_OUTSIDE.map((r) => `
+    <li>
+      <a class="pl-continue-link" href="${r.href}" target="_blank" rel="noopener">
+        <span class="pl-continue-kind">${t(r.kindKey)}</span>
+        <span>
+          <span class="pl-continue-title">${PrepLevelsEngine.escapeHtml(Lpair(r.title))}</span>
+          <span class="pl-continue-blurb">${PrepLevelsEngine.escapeHtml(Lpair(r.blurb))}</span>
+        </span>
+      </a>
+    </li>`).join('');
+  return `
+    <section class="pl-card pl-path-card">
+      <h2>${t('continueTitle')}</h2>
+      <p style="color:var(--muted)">${t('continueLede')}</p>
+      <ul class="pl-continue-list">${items}</ul>
     </section>`;
 }
 
@@ -564,6 +650,7 @@ function renderHome(root) {
     ${renderCareerPicker()}
     ${renderBeginnerPath()}
     ${renderStaircase()}
+    ${renderContinueOutside()}
     ${renderAiMapStub()}
     <section class="pl-card">
       <h2>${t('homeTitle')}</h2>

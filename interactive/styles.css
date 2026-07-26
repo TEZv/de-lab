@@ -1943,3 +1943,37 @@ button.marked { background: var(--good); }
   color: var(--accent2);
   font-weight: 500;
 }
+
+.pl-continue-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pl-continue-list li { margin: 0; }
+.pl-continue-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #243044;
+  color: var(--ink);
+  padding: 10px 12px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.pl-continue-link:hover { border-color: var(--accent2); }
+.pl-continue-title { flex: 1; font-weight: 600; }
+.pl-continue-blurb { color: var(--muted); font-size: 12px; display: block; margin-top: 2px; }
+.pl-continue-kind {
+  flex: 0 0 auto;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--accent2);
+}

@@ -26,8 +26,14 @@
               "badge": "мʼязи",
               "color": "#3d9a6a",
               "rows": [
-                { "ok": true, "text": "SQL / Python fill" },
-                { "ok": false, "text": "це Living Lab" }
+                {
+                  "ok": true,
+                  "text": "SQL / Python fill"
+                },
+                {
+                  "ok": false,
+                  "text": "це Living Lab"
+                }
               ]
             },
             {
@@ -36,8 +42,14 @@
               "badge": "карта",
               "color": "#e8a84b",
               "rows": [
-                { "ok": true, "text": "Star · SCD · BQ cost" },
-                { "ok": false, "text": "сценарії day-1" }
+                {
+                  "ok": true,
+                  "text": "Star · SCD · BQ cost"
+                },
+                {
+                  "ok": false,
+                  "text": "сценарії day-1"
+                }
               ]
             },
             {
@@ -46,8 +58,14 @@
               "badge": "репетиція",
               "color": "#c77dff",
               "rows": [
-                { "ok": true, "text": "flip · сценарії · стек" },
-                { "ok": true, "text": "після теорії" }
+                {
+                  "ok": true,
+                  "text": "flip · сценарії · стек"
+                },
+                {
+                  "ok": true,
+                  "text": "після теорії"
+                }
               ]
             }
           ]
@@ -67,12 +85,30 @@
         "ask": "Відкрий усі картки хоча б раз."
       },
       "cards": [
-        { "front": "📦 STAGING", "back": "Сирі копії «як прийшло». Не рахуй бізнес-метрики тут." },
-        { "front": "🧽 CORE", "back": "Dedup, COALESCE, facts+dims, SCD. Тут народжується правда." },
-        { "front": "🏪 MARTS", "back": "Вітрина під BI/ML. Tableau тягне вже звідси." },
-        { "front": "⭐ STAR", "back": "1 JOIN = швидко. Для BigQuery — улюблений патерн." },
-        { "front": "❄️ SNOWFLAKE schema", "back": "Багато JOIN. Красиво в теорії, дорого в аналітиці." },
-        { "front": "📜 SCD2", "back": "Новий рядок історії: valid_from / valid_to / is_current." }
+        {
+          "front": "📦 STAGING",
+          "back": "Сирі копії «як прийшло». Не рахуй бізнес-метрики тут."
+        },
+        {
+          "front": "🧽 CORE",
+          "back": "Dedup, COALESCE, facts+dims, SCD. Тут народжується правда."
+        },
+        {
+          "front": "🏪 MARTS",
+          "back": "Вітрина під BI/ML. Tableau тягне вже звідси."
+        },
+        {
+          "front": "⭐ STAR",
+          "back": "1 JOIN = швидко. Для BigQuery — улюблений патерн."
+        },
+        {
+          "front": "❄️ SNOWFLAKE schema",
+          "back": "Багато JOIN. Красиво в теорії, дорого в аналітиці."
+        },
+        {
+          "front": "📜 SCD2",
+          "back": "Новий рядок історії: valid_from / valid_to / is_current."
+        }
       ]
     },
     {
@@ -88,12 +124,30 @@
         "ask": "Відкрий усі; тапни ще раз, якщо забула назву."
       },
       "cards": [
-        { "front": "🌀 Orchestration", "back": "Airflow / Dagster — КОЛИ і в якому порядку." },
-        { "front": "🧹 Transform", "back": "dbt + SQL (+ pandas для бруду)." },
-        { "front": "🏔️ Warehouse", "back": "BigQuery / Snowflake / Redshift." },
-        { "front": "📡 Ingest", "back": "Fivetran / Airbyte / Python API scripts." },
-        { "front": "📊 BI", "back": "Tableau / Power BI / Looker Studio." },
-        { "front": "🩺 Quality", "back": "dbt tests / freshness / volume / duplicates." }
+        {
+          "front": "🌀 Orchestration",
+          "back": "Airflow / Dagster — КОЛИ і в якому порядку."
+        },
+        {
+          "front": "🧹 Transform",
+          "back": "dbt + SQL (+ pandas для бруду)."
+        },
+        {
+          "front": "🏔️ Warehouse",
+          "back": "BigQuery / Snowflake / Redshift."
+        },
+        {
+          "front": "📡 Ingest",
+          "back": "Fivetran / Airbyte / Python API scripts."
+        },
+        {
+          "front": "📊 BI",
+          "back": "Tableau / Power BI / Looker Studio."
+        },
+        {
+          "front": "🩺 Quality",
+          "back": "dbt tests / freshness / volume / duplicates."
+        }
       ]
     },
     {
@@ -109,12 +163,30 @@
         "ask": "Перетягни етапи з банку на слоти."
       },
       "stages": [
-        { "label": "Source API", "hint": "звідки" },
-        { "label": "Ingest", "hint": "завантажити" },
-        { "label": "Staging", "hint": "сирі" },
-        { "label": "Transform CORE", "hint": "чистка" },
-        { "label": "Mart + DQ", "hint": "вітрина+чеки" },
-        { "label": "Tableau", "hint": "споживач" }
+        {
+          "label": "Source API",
+          "hint": "звідки"
+        },
+        {
+          "label": "Ingest",
+          "hint": "завантажити"
+        },
+        {
+          "label": "Staging",
+          "hint": "сирі"
+        },
+        {
+          "label": "Transform CORE",
+          "hint": "чистка"
+        },
+        {
+          "label": "Mart + DQ",
+          "hint": "вітрина+чеки"
+        },
+        {
+          "label": "Tableau",
+          "hint": "споживач"
+        }
       ],
       "pool": [
         "Source API",
@@ -130,26 +202,58 @@
     },
     {
       "id": "A6",
-      "type": "pipeline_build",
-      "tag": "LL · SQL order",
-      "title": "SQL-порядок у голові сервера",
-      "instruction": "Не як пишеш — як виконує БД.",
-      "mission": {
-        "emoji": "🧠",
-        "title": "FWGHSO",
-        "brief": "Цей крок тренує: FROM → WHERE → GROUP → HAVING → SELECT → ORDER.",
-        "ask": "Розстав clause у порядку виконання."
+      "type": "theory",
+      "tag": "LL · без дубля",
+      "title": "SQL-порядок — уже в drills",
+      "instruction": "Не повторюємо ту саму вправу. FWGHSO уже є в SQL-блоці.",
+      "given": {
+        "label": "Антидубль",
+        "note": "Living Lab не копіює fill/drag з 02-sql. Тут — лише нагадування + куди йти.",
+        "code": "FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY\n\nТренування: #/block/02-sql-interview-10/S0  і  S0b",
+        "expect": "один раз у drills, тут — карта"
       },
-      "stages": [
-        { "label": "FROM", "hint": "1" },
-        { "label": "WHERE", "hint": "2" },
-        { "label": "GROUP BY", "hint": "3" },
-        { "label": "HAVING", "hint": "4" },
-        { "label": "SELECT", "hint": "5" },
-        { "label": "ORDER BY", "hint": "6" }
+      "pathNext": "Продовжуй сценарії нижче; SQL-мʼязи — у блоці SQL drills · 10 (S0/S0b), не тут.",
+      "vizs": [
+        {
+          "type": "conceptCards",
+          "title": "Де що живе",
+          "cards": [
+            {
+              "icon": "🏋️",
+              "title": "SQL drills",
+              "badge": "мʼязи",
+              "color": "#3d9a6a",
+              "rows": [
+                {
+                  "ok": true,
+                  "text": "S0 / S0b порядок"
+                },
+                {
+                  "ok": true,
+                  "text": "HAVING / window fills"
+                }
+              ]
+            },
+            {
+              "icon": "🎭",
+              "title": "Living Lab",
+              "badge": "репетиція",
+              "color": "#c77dff",
+              "rows": [
+                {
+                  "ok": true,
+                  "text": "сценарії day-1 / cost"
+                },
+                {
+                  "ok": false,
+                  "text": "другий SQL-order drag"
+                }
+              ]
+            }
+          ]
+        }
       ],
-      "pool": ["FROM", "WHERE", "GROUP BY", "HAVING", "SELECT", "ORDER BY", "LIMIT first"],
-      "success": "Тепер WHERE MAX(...) звучить як червона лампа."
+      "note": "Правило Gym: одна навичка — один drill-блок; Living Lab лише асоціації й soft judgment."
     },
     {
       "id": "A2",
@@ -223,12 +327,30 @@
         "ask": "Відкрий усі картки."
       },
       "cards": [
-        { "front": "H0", "back": "Різниці немає. Все може бути шумом." },
-        { "front": "H1", "back": "Різниця є — тест справді кращий/гірший." },
-        { "front": "p < 0.05", "back": "Такий шум рідко випадковий → відхиляємо H0." },
-        { "front": "Type I", "back": "False + : «побачили ефект», якого нема." },
-        { "front": "Type II", "back": "False − : проґавили реальний ефект." },
-        { "front": "Practical sig.", "back": "Стат. значуще ≠ варто rollout (мікроефект)." }
+        {
+          "front": "H0",
+          "back": "Різниці немає. Все може бути шумом."
+        },
+        {
+          "front": "H1",
+          "back": "Різниця є — тест справді кращий/гірший."
+        },
+        {
+          "front": "p < 0.05",
+          "back": "Такий шум рідко випадковий → відхиляємо H0."
+        },
+        {
+          "front": "Type I",
+          "back": "False + : «побачили ефект», якого нема."
+        },
+        {
+          "front": "Type II",
+          "back": "False − : проґавили реальний ефект."
+        },
+        {
+          "front": "Practical sig.",
+          "back": "Стат. значуще ≠ варто rollout (мікроефект)."
+        }
       ]
     },
     {
@@ -296,15 +418,31 @@
       "title": "Мінімальний чекліст до скрінінгу",
       "storyEmoji": "🎒",
       "story": "Не вчи «все під сонцем». Візьми це як рюкзак на 1.5 год.",
-      "pathNext": "Далі по маршруту: SQL drills (02) · Python drills (03) · місія SKU (12). Living Lab — репетиція, drills — мʼязи.",
+      "pathNext": "Далі: SQL/Python drills або SKU. Зовнішні ресурси — на home у блоці «Після Gym · куди далі».",
       "viz": {
         "type": "skillOrbit",
         "center": "🎒",
         "items": [
-          { "title": "SQL", "desc": "HAVING · ROW_NUMBER · LAG", "color": "#3d9a6a" },
-          { "title": "Python", "desc": "dict · [::-1] · mean", "color": "#5b8def" },
-          { "title": "Model", "desc": "STG→CORE→MARTS", "color": "#e8a84b" },
-          { "title": "Soft", "desc": "вголос · уточни умову", "color": "#c77dff" }
+          {
+            "title": "SQL",
+            "desc": "HAVING · ROW_NUMBER · LAG",
+            "color": "#3d9a6a"
+          },
+          {
+            "title": "Python",
+            "desc": "dict · [::-1] · mean",
+            "color": "#5b8def"
+          },
+          {
+            "title": "Model",
+            "desc": "STG→CORE→MARTS",
+            "color": "#e8a84b"
+          },
+          {
+            "title": "Soft",
+            "desc": "вголос · уточни умову",
+            "color": "#c77dff"
+          }
         ]
       },
       "bullets": [

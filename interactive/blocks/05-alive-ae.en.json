@@ -26,8 +26,14 @@
               "badge": "muscles",
               "color": "#3d9a6a",
               "rows": [
-                { "ok": true, "text": "SQL / Python fill" },
-                { "ok": false, "text": "this is Living Lab" }
+                {
+                  "ok": true,
+                  "text": "SQL / Python fill"
+                },
+                {
+                  "ok": false,
+                  "text": "this is Living Lab"
+                }
               ]
             },
             {
@@ -36,8 +42,14 @@
               "badge": "map",
               "color": "#e8a84b",
               "rows": [
-                { "ok": true, "text": "Star · SCD · BQ cost" },
-                { "ok": false, "text": "day-1 scenarios" }
+                {
+                  "ok": true,
+                  "text": "Star · SCD · BQ cost"
+                },
+                {
+                  "ok": false,
+                  "text": "day-1 scenarios"
+                }
               ]
             },
             {
@@ -46,8 +58,14 @@
               "badge": "rehearsal",
               "color": "#c77dff",
               "rows": [
-                { "ok": true, "text": "flip · scenarios · stack" },
-                { "ok": true, "text": "after theory" }
+                {
+                  "ok": true,
+                  "text": "flip · scenarios · stack"
+                },
+                {
+                  "ok": true,
+                  "text": "after theory"
+                }
               ]
             }
           ]
@@ -67,12 +85,30 @@
         "ask": "Open every card at least once."
       },
       "cards": [
-        { "front": "📦 STAGING", "back": "Raw copies “as arrived”. Do not compute business metrics here." },
-        { "front": "🧽 CORE", "back": "Dedup, COALESCE, facts+dims, SCD. Truth is born here." },
-        { "front": "🏪 MARTS", "back": "BI/ML mart. Tableau already reads from here." },
-        { "front": "⭐ STAR", "back": "1 JOIN = fast. BigQuery’s favorite pattern." },
-        { "front": "❄️ SNOWFLAKE schema", "back": "Many JOINs. Pretty in theory, costly in analytics." },
-        { "front": "📜 SCD2", "back": "New history row: valid_from / valid_to / is_current." }
+        {
+          "front": "📦 STAGING",
+          "back": "Raw copies “as arrived”. Do not compute business metrics here."
+        },
+        {
+          "front": "🧽 CORE",
+          "back": "Dedup, COALESCE, facts+dims, SCD. Truth is born here."
+        },
+        {
+          "front": "🏪 MARTS",
+          "back": "BI/ML mart. Tableau already reads from here."
+        },
+        {
+          "front": "⭐ STAR",
+          "back": "1 JOIN = fast. BigQuery’s favorite pattern."
+        },
+        {
+          "front": "❄️ SNOWFLAKE schema",
+          "back": "Many JOINs. Pretty in theory, costly in analytics."
+        },
+        {
+          "front": "📜 SCD2",
+          "back": "New history row: valid_from / valid_to / is_current."
+        }
       ]
     },
     {
@@ -88,12 +124,30 @@
         "ask": "Open all; tap again if you forgot the name."
       },
       "cards": [
-        { "front": "🌀 Orchestration", "back": "Airflow / Dagster — WHEN and in what order." },
-        { "front": "🧹 Transform", "back": "dbt + SQL (+ pandas for messy bits)." },
-        { "front": "🏔️ Warehouse", "back": "BigQuery / Snowflake / Redshift." },
-        { "front": "📡 Ingest", "back": "Fivetran / Airbyte / Python API scripts." },
-        { "front": "📊 BI", "back": "Tableau / Power BI / Looker Studio." },
-        { "front": "🩺 Quality", "back": "dbt tests / freshness / volume / duplicates." }
+        {
+          "front": "🌀 Orchestration",
+          "back": "Airflow / Dagster — WHEN and in what order."
+        },
+        {
+          "front": "🧹 Transform",
+          "back": "dbt + SQL (+ pandas for messy bits)."
+        },
+        {
+          "front": "🏔️ Warehouse",
+          "back": "BigQuery / Snowflake / Redshift."
+        },
+        {
+          "front": "📡 Ingest",
+          "back": "Fivetran / Airbyte / Python API scripts."
+        },
+        {
+          "front": "📊 BI",
+          "back": "Tableau / Power BI / Looker Studio."
+        },
+        {
+          "front": "🩺 Quality",
+          "back": "dbt tests / freshness / volume / duplicates."
+        }
       ]
     },
     {
@@ -109,12 +163,30 @@
         "ask": "Drag stages from the bank onto slots."
       },
       "stages": [
-        { "label": "Source API", "hint": "from where" },
-        { "label": "Ingest", "hint": "load" },
-        { "label": "Staging", "hint": "raw" },
-        { "label": "Transform CORE", "hint": "clean" },
-        { "label": "Mart + DQ", "hint": "mart+checks" },
-        { "label": "Tableau", "hint": "consumer" }
+        {
+          "label": "Source API",
+          "hint": "from where"
+        },
+        {
+          "label": "Ingest",
+          "hint": "load"
+        },
+        {
+          "label": "Staging",
+          "hint": "raw"
+        },
+        {
+          "label": "Transform CORE",
+          "hint": "clean"
+        },
+        {
+          "label": "Mart + DQ",
+          "hint": "mart+checks"
+        },
+        {
+          "label": "Tableau",
+          "hint": "consumer"
+        }
       ],
       "pool": [
         "Source API",
@@ -130,26 +202,58 @@
     },
     {
       "id": "A6",
-      "type": "pipeline_build",
-      "tag": "LL · SQL order",
-      "title": "SQL order in the server’s head",
-      "instruction": "Not how you write — how the DB runs.",
-      "mission": {
-        "emoji": "🧠",
-        "title": "FWGHSO",
-        "brief": "This step trains: FROM → WHERE → GROUP → HAVING → SELECT → ORDER.",
-        "ask": "Place clauses in execution order."
+      "type": "theory",
+      "tag": "LL · no dup",
+      "title": "SQL order — already in drills",
+      "instruction": "We do not repeat the same exercise. FWGHSO already lives in the SQL block.",
+      "given": {
+        "label": "Anti-dup",
+        "note": "Living Lab does not copy fills/drags from 02-sql. Here — a reminder + where to go.",
+        "code": "FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY\n\nPractice: #/block/02-sql-interview-10/S0  and  S0b",
+        "expect": "once in drills; here — the map"
       },
-      "stages": [
-        { "label": "FROM", "hint": "1" },
-        { "label": "WHERE", "hint": "2" },
-        { "label": "GROUP BY", "hint": "3" },
-        { "label": "HAVING", "hint": "4" },
-        { "label": "SELECT", "hint": "5" },
-        { "label": "ORDER BY", "hint": "6" }
+      "pathNext": "Continue scenarios below; SQL muscles live in SQL drills · 10 (S0/S0b), not here.",
+      "vizs": [
+        {
+          "type": "conceptCards",
+          "title": "Where each skill lives",
+          "cards": [
+            {
+              "icon": "🏋️",
+              "title": "SQL drills",
+              "badge": "muscles",
+              "color": "#3d9a6a",
+              "rows": [
+                {
+                  "ok": true,
+                  "text": "S0 / S0b order"
+                },
+                {
+                  "ok": true,
+                  "text": "HAVING / window fills"
+                }
+              ]
+            },
+            {
+              "icon": "🎭",
+              "title": "Living Lab",
+              "badge": "rehearsal",
+              "color": "#c77dff",
+              "rows": [
+                {
+                  "ok": true,
+                  "text": "day-1 / cost scenarios"
+                },
+                {
+                  "ok": false,
+                  "text": "second SQL-order drag"
+                }
+              ]
+            }
+          ]
+        }
       ],
-      "pool": ["FROM", "WHERE", "GROUP BY", "HAVING", "SELECT", "ORDER BY", "LIMIT first"],
-      "success": "Now WHERE MAX(...) sounds like a red lamp."
+      "note": "Gym rule: one skill — one drill block; Living Lab is associations and soft judgment only."
     },
     {
       "id": "A2",
@@ -223,12 +327,30 @@
         "ask": "Open every card."
       },
       "cards": [
-        { "front": "H0", "back": "No difference. It may all be noise." },
-        { "front": "H1", "back": "There is a difference — the test is truly better/worse." },
-        { "front": "p < 0.05", "back": "Such noise is rarely chance → reject H0." },
-        { "front": "Type I", "back": "False +: “saw an effect” that isn’t there." },
-        { "front": "Type II", "back": "False −: missed a real effect." },
-        { "front": "Practical sig.", "back": "Stat significant ≠ worth a rollout (tiny effect)." }
+        {
+          "front": "H0",
+          "back": "No difference. It may all be noise."
+        },
+        {
+          "front": "H1",
+          "back": "There is a difference — the test is truly better/worse."
+        },
+        {
+          "front": "p < 0.05",
+          "back": "Such noise is rarely chance → reject H0."
+        },
+        {
+          "front": "Type I",
+          "back": "False +: “saw an effect” that isn’t there."
+        },
+        {
+          "front": "Type II",
+          "back": "False −: missed a real effect."
+        },
+        {
+          "front": "Practical sig.",
+          "back": "Stat significant ≠ worth a rollout (tiny effect)."
+        }
       ]
     },
     {
@@ -296,15 +418,31 @@
       "title": "Minimal screening checklist",
       "storyEmoji": "🎒",
       "story": "Don’t learn “everything under the sun”. Treat this as a 1.5h backpack.",
-      "pathNext": "Next on the path: SQL drills (02) · Python drills (03) · SKU mission (12). Living Lab = rehearsal; drills = muscles.",
+      "pathNext": "Next: SQL/Python drills or SKU. External resources — on home under “After Gym · what next”.",
       "viz": {
         "type": "skillOrbit",
         "center": "🎒",
         "items": [
-          { "title": "SQL", "desc": "HAVING · ROW_NUMBER · LAG", "color": "#3d9a6a" },
-          { "title": "Python", "desc": "dict · [::-1] · mean", "color": "#5b8def" },
-          { "title": "Model", "desc": "STG→CORE→MARTS", "color": "#e8a84b" },
-          { "title": "Soft", "desc": "out loud · clarify grain", "color": "#c77dff" }
+          {
+            "title": "SQL",
+            "desc": "HAVING · ROW_NUMBER · LAG",
+            "color": "#3d9a6a"
+          },
+          {
+            "title": "Python",
+            "desc": "dict · [::-1] · mean",
+            "color": "#5b8def"
+          },
+          {
+            "title": "Model",
+            "desc": "STG→CORE→MARTS",
+            "color": "#e8a84b"
+          },
+          {
+            "title": "Soft",
+            "desc": "out loud · clarify grain",
+            "color": "#c77dff"
+          }
         ]
       },
       "bullets": [
