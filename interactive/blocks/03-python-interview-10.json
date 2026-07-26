@@ -1402,13 +1402,13 @@
       "id": "P10",
       "type": "drag_order",
       "tag": "PY · 10/10",
-      "title": "Розбір брудного списку (hah trick)",
+      "title": "Розбір брудного списку (mixed types)",
       "instruction": "Порядок кроків для парсингу mixed types → clean_dict.",
-      "recallIntro": "Алгоритм «hah trick» — спочатку прочитай кроки, потім розстав.",
+      "recallIntro": "Патерн: isinstance → розбір dict або list/tuple — спочатку прочитай кроки, потім розстав.",
       "recallTips": [
         "Порожній clean_dict = {}",
         "for item: isinstance — dict чи list/tuple?",
-        "dict → витягни key/value (вкладений 'hah, trick')",
+        "dict → витягни key/value (навіть якщо вкладений рядок)",
         "list/tuple → [0]=key, [1]=value",
         "В кінці — sort keys і зібрати результат"
       ],
@@ -1416,7 +1416,7 @@
       "items": [
         "Створити clean_dict = {}",
         "for item in a: перевірити isinstance",
-        "dict → витягти key/value (у т.ч. вкладений 'hah, trick')",
+        "dict → витягти key/value (у т.ч. вкладений рядок)",
         "list/tuple → item[0]=key, item[1]=value",
         "Відсортувати ключі й зібрати рядок/результат"
       ]

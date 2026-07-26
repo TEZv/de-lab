@@ -1402,23 +1402,23 @@
       "id": "P10",
       "type": "drag_order",
       "tag": "PY · 10/10",
-      "title": "Розбір брудного списку (hah trick)",
-      "instruction": "Порядок кроків для парсингу mixed types → clean_dict.",
-      "recallIntro": "Алгоритм «hah trick» — спочатку прочитай кроки, потім розстав.",
+      "title": "Parse a dirty list (mixed types)",
+      "instruction": "Order the steps: mixed types → clean_dict.",
+      "recallIntro": "Pattern: isinstance → parse dict or list/tuple — read steps, then order them.",
       "recallTips": [
-        "Порожній clean_dict = {}",
-        "for item: isinstance — dict чи list/tuple?",
-        "dict → витягни key/value (вкладений 'hah, trick')",
+        "Empty clean_dict = {}",
+        "for item: isinstance — dict or list/tuple?",
+        "dict → extract key/value (even nested string)",
         "list/tuple → [0]=key, [1]=value",
-        "В кінці — sort keys і зібрати результат"
+        "Finally — sort keys and build the result"
       ],
-      "recallMapRef": "📍 Карта: рівень P0 «Чистий Python vs Pandas» у цьому блоці.",
+      "recallMapRef": "📍 Map: P0 «Pure Python vs Pandas» in this block.",
       "items": [
-        "Створити clean_dict = {}",
-        "for item in a: перевірити isinstance",
-        "dict → витягти key/value (у т.ч. вкладений 'hah, trick')",
+        "Create clean_dict = {}",
+        "for item in a: check isinstance",
+        "dict → extract key/value (incl. nested string)",
         "list/tuple → item[0]=key, item[1]=value",
-        "Відсортувати ключі й зібрати рядок/результат"
+        "Sort keys and assemble the string/result"
       ]
     }
   ]

@@ -896,8 +896,8 @@
       "difficulty": "medium",
       "minutes": 15,
       "title": {
-        "ua": "Розбір брудного списку (hah trick)",
-        "en": "Розбір брудного списку (hah trick)"
+        "ua": "Розбір брудного списку (mixed types)",
+        "en": "Розбір брудного списку (mixed types)"
       },
       "prompt": {
         "ua": "Порядок кроків для парсингу mixed types → clean_dict.",
