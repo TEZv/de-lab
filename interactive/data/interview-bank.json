@@ -1133,6 +1133,25 @@
       }
     },
     {
+      "id": "gym-05-alive-ae-A00",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "05-alive-ae",
+      "levelId": "A00",
+      "tag": "LL · навіщо",
+      "skill": "modeling",
+      "difficulty": "easy",
+      "minutes": 5,
+      "title": {
+        "ua": "Що таке Living Lab",
+        "en": "What Living Lab is"
+      },
+      "prompt": {
+        "ua": "Репетиція після Theory/drills — не замінює SQL/Python×10.",
+        "en": "Rehearsal after Theory/drills — not a substitute for SQL/Python×10."
+      }
+    },
+    {
       "id": "gym-05-alive-ae-A0",
       "archetype": "universal",
       "kind": "gym",

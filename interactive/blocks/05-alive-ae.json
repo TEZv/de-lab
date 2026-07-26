@@ -1,14 +1,71 @@
 {
   "id": "05-alive-ae",
-  "title": "AE Living Lab · не нудна теорія",
-  "subtitle": "Сценарії · flip-картки · збірка пайплайна · рішення «як на роботі»",
+  "title": "Living Lab · репетиція AE",
+  "subtitle": "Після Theory AE / drills: асоціації · стек · сценарії «як на роботі». Не замінює SQL/Python×10.",
   "levels": [
+    {
+      "id": "A00",
+      "type": "theory",
+      "tag": "LL · навіщо",
+      "title": "Що таке Living Lab",
+      "instruction": "Це репетиція мʼяких рішень і картинок у голові — не новий drill-блок.",
+      "given": {
+        "label": "Навіщо цей блок",
+        "note": "Спочатку пройди Theory AE (шари/Star/SCD) і хоча б SQL або Python drills. Тут тренуєш пояснення вголос і асоціації.",
+        "code": "Маршрут:\n1) Python з нуля / SQL drills\n2) Theory AE\n3) Living Lab (ти тут)\n4) назад у SQL/Python×10 + SKU-місія",
+        "expect": "Living Lab ≠ енциклопедія Senior DE"
+      },
+      "vizs": [
+        {
+          "type": "conceptCards",
+          "title": "Три режими Gym",
+          "cards": [
+            {
+              "icon": "🏋️",
+              "title": "Drills",
+              "badge": "мʼязи",
+              "color": "#3d9a6a",
+              "rows": [
+                { "ok": true, "text": "SQL / Python fill" },
+                { "ok": false, "text": "це Living Lab" }
+              ]
+            },
+            {
+              "icon": "📐",
+              "title": "Theory AE",
+              "badge": "карта",
+              "color": "#e8a84b",
+              "rows": [
+                { "ok": true, "text": "Star · SCD · BQ cost" },
+                { "ok": false, "text": "сценарії day-1" }
+              ]
+            },
+            {
+              "icon": "🎭",
+              "title": "Living Lab",
+              "badge": "репетиція",
+              "color": "#c77dff",
+              "rows": [
+                { "ok": true, "text": "flip · сценарії · стек" },
+                { "ok": true, "text": "після теорії" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "A0",
       "type": "flip_cards",
-      "tag": "жваво · 1",
+      "tag": "LL · асоціації",
       "title": "Карти шарів (клікай)",
-      "instruction": "Відкрий усі картки — це не зубріння, а асоціації.",
+      "instruction": "Термін лишається зверху. Тап знову — згорнути визначення.",
+      "mission": {
+        "emoji": "📦",
+        "title": "STG → CORE → MARTS",
+        "brief": "Цей крок тренує: назвати шар і сказати, що там можна / не можна рахувати.",
+        "ask": "Відкрий усі картки хоча б раз."
+      },
       "cards": [
         { "front": "📦 STAGING", "back": "Сирі копії «як прийшло». Не рахуй бізнес-метрики тут." },
         { "front": "🧽 CORE", "back": "Dedup, COALESCE, facts+dims, SCD. Тут народжується правда." },
@@ -19,11 +76,38 @@
       ]
     },
     {
+      "id": "A7",
+      "type": "flip_cards",
+      "tag": "LL · стек",
+      "title": "Стек на емодзі",
+      "instruction": "Щоб на інтервʼю згадати не сухий список, а картинку. Термін (Orchestration…) завжди видно.",
+      "mission": {
+        "emoji": "🌀",
+        "title": "Шар інструментів",
+        "brief": "Цей крок тренує: Ingest / Orchestration / Transform / Warehouse / BI / Quality — одним реченням кожне.",
+        "ask": "Відкрий усі; тапни ще раз, якщо забула назву."
+      },
+      "cards": [
+        { "front": "🌀 Orchestration", "back": "Airflow / Dagster — КОЛИ і в якому порядку." },
+        { "front": "🧹 Transform", "back": "dbt + SQL (+ pandas для бруду)." },
+        { "front": "🏔️ Warehouse", "back": "BigQuery / Snowflake / Redshift." },
+        { "front": "📡 Ingest", "back": "Fivetran / Airbyte / Python API scripts." },
+        { "front": "📊 BI", "back": "Tableau / Power BI / Looker Studio." },
+        { "front": "🩺 Quality", "back": "dbt tests / freshness / volume / duplicates." }
+      ]
+    },
+    {
       "id": "A1",
       "type": "pipeline_build",
-      "tag": "жваво · 2",
+      "tag": "LL · конвеєр",
       "title": "Збери дата-конвеєр",
       "instruction": "Продуктовий / мобільний день: від джерела до дашборду. Drag на кроки.",
+      "mission": {
+        "emoji": "➡️",
+        "title": "Порядок пайплайна",
+        "brief": "Цей крок тренує: Source → Ingest → Staging → CORE → Mart+DQ → BI.",
+        "ask": "Перетягни етапи з банку на слоти."
+      },
       "stages": [
         { "label": "Source API", "hint": "звідки" },
         { "label": "Ingest", "hint": "завантажити" },
@@ -45,12 +129,41 @@
       "success": "Так збирають аналітичний стек на скрінінгу."
     },
     {
+      "id": "A6",
+      "type": "pipeline_build",
+      "tag": "LL · SQL order",
+      "title": "SQL-порядок у голові сервера",
+      "instruction": "Не як пишеш — як виконує БД.",
+      "mission": {
+        "emoji": "🧠",
+        "title": "FWGHSO",
+        "brief": "Цей крок тренує: FROM → WHERE → GROUP → HAVING → SELECT → ORDER.",
+        "ask": "Розстав clause у порядку виконання."
+      },
+      "stages": [
+        { "label": "FROM", "hint": "1" },
+        { "label": "WHERE", "hint": "2" },
+        { "label": "GROUP BY", "hint": "3" },
+        { "label": "HAVING", "hint": "4" },
+        { "label": "SELECT", "hint": "5" },
+        { "label": "ORDER BY", "hint": "6" }
+      ],
+      "pool": ["FROM", "WHERE", "GROUP BY", "HAVING", "SELECT", "ORDER BY", "LIMIT first"],
+      "success": "Тепер WHERE MAX(...) звучить як червона лампа."
+    },
+    {
       "id": "A2",
       "type": "scenario",
-      "tag": "жваво · 3",
+      "tag": "LL · сценарій",
       "title": "День 1 на новій AE-ролі",
       "emoji": "🚀",
       "scene": "Тобі дали доступ до BigQuery і кажуть: «великий проєкт через 1–3 місяці». Що робиш ПЕРШИМ?",
+      "mission": {
+        "emoji": "🚀",
+        "title": "Day-1 judgment",
+        "brief": "Цей крок тренує: ownership + map систем перед «покращеннями» в prod.",
+        "ask": "Обери найсильнішу першу дію."
+      },
       "bestIndex": 1,
       "choices": [
         {
@@ -71,10 +184,16 @@
     {
       "id": "A3",
       "type": "scenario",
-      "tag": "жваво · 4",
-      "title": "💸 Маркетолог і LIMIT 10",
+      "tag": "LL · сценарій",
+      "title": "Маркетолог і LIMIT 10",
       "emoji": "🧾",
       "scene": "Колега: «SELECT * … LIMIT 10 — майже безкоштовно ж?» Твоя реакція на 1:1.",
+      "mission": {
+        "emoji": "💸",
+        "title": "BQ cost soft skill",
+        "brief": "Цей крок тренує: пояснити cost без toxic gatekeeping.",
+        "ask": "Обери відповідь для 1:1."
+      },
       "bestIndex": 0,
       "choices": [
         {
@@ -94,9 +213,15 @@
     {
       "id": "A4",
       "type": "flip_cards",
-      "tag": "жваво · 5",
+      "tag": "LL · A/B",
       "title": "A/B на пальцях",
-      "instruction": "Клікай — збери інтуїцію, не формулу з підручника.",
+      "instruction": "Клікай — збери інтуїцію, не формулу з підручника. Термін лишається зверху.",
+      "mission": {
+        "emoji": "🧪",
+        "title": "A/B vocabulary",
+        "brief": "Цей крок тренує: H0/H1, p-value, Type I/II, practical significance.",
+        "ask": "Відкрий усі картки."
+      },
       "cards": [
         { "front": "H0", "back": "Різниці немає. Все може бути шумом." },
         { "front": "H1", "back": "Різниця є — тест справді кращий/гірший." },
@@ -109,10 +234,16 @@
     {
       "id": "A5",
       "type": "scenario",
-      "tag": "жваво · 6",
+      "tag": "LL · сценарій",
       "title": "NULL у amount",
       "emoji": "🕳️",
       "scene": "У staging.orders 3% рядків з amount = NULL. Пайплайн падає чи ні — залежить від тебе.",
+      "mission": {
+        "emoji": "🕳️",
+        "title": "DQ judgment",
+        "brief": "Цей крок тренує: fail soft + alert, не silent hide і не блокувати BI на три дні.",
+        "ask": "Обери AE-підхід."
+      },
       "bestIndex": 2,
       "choices": [
         {
@@ -130,44 +261,18 @@
       ]
     },
     {
-      "id": "A6",
-      "type": "pipeline_build",
-      "tag": "жваво · 7",
-      "title": "SQL-порядок у голові сервера",
-      "instruction": "Не як пишеш — як виконує БД.",
-      "stages": [
-        { "label": "FROM", "hint": "1" },
-        { "label": "WHERE", "hint": "2" },
-        { "label": "GROUP BY", "hint": "3" },
-        { "label": "HAVING", "hint": "4" },
-        { "label": "SELECT", "hint": "5" },
-        { "label": "ORDER BY", "hint": "6" }
-      ],
-      "pool": ["FROM", "WHERE", "GROUP BY", "HAVING", "SELECT", "ORDER BY", "LIMIT first"],
-      "success": "Тепер WHERE MAX(...) звучить як червона лампа."
-    },
-    {
-      "id": "A7",
-      "type": "flip_cards",
-      "tag": "жваво · 8",
-      "title": "Стек на емодзі",
-      "instruction": "Щоб на інтервʼю згадати не сухий список, а картинку.",
-      "cards": [
-        { "front": "🌀 Orchestration", "back": "Airflow / Dagster — КОЛИ і в якому порядку." },
-        { "front": "🧹 Transform", "back": "dbt + SQL (+ pandas для бруду)." },
-        { "front": "🏔️ Warehouse", "back": "BigQuery / Snowflake / Redshift." },
-        { "front": "📡 Ingest", "back": "Fivetran / Airbyte / Python API scripts." },
-        { "front": "📊 BI", "back": "Tableau / Power BI / Looker Studio." },
-        { "front": "🩺 Quality", "back": "dbt tests / freshness / volume / duplicates." }
-      ]
-    },
-    {
       "id": "A8",
       "type": "scenario",
-      "tag": "жваво · 9",
+      "tag": "LL · планка",
       "title": "Чи вистачить Gym на все інтервʼю?",
       "emoji": "🪞",
       "scene": "Чесна відповідь собі: цей Gym = карта AE-скрінінгу, не Senior DE encyclopedia.",
+      "mission": {
+        "emoji": "🪞",
+        "title": "Expectation check",
+        "brief": "Цей крок тренує: не ідеалізувати Gym і не знецінювати себе.",
+        "ask": "Обери чесну планку."
+      },
       "bestIndex": 0,
       "choices": [
         {
@@ -180,17 +285,18 @@
         },
         {
           "label": "Gym нічого не дає, краще тільки YouTube",
-          "feedback": "Пасивне — гірше. Gym є тренажером мислення під їхній формат."
+          "feedback": "Пасивне — гірше. Gym є тренажером мислення під формат скрінінгу."
         }
       ]
     },
     {
       "id": "A9",
       "type": "theory",
-      "tag": "жваво · 10",
+      "tag": "LL · чекліст",
       "title": "Мінімальний чекліст до скрінінгу",
       "storyEmoji": "🎒",
       "story": "Не вчи «все під сонцем». Візьми це як рюкзак на 1.5 год.",
+      "pathNext": "Далі по маршруту: SQL drills (02) · Python drills (03) · місія SKU (12). Living Lab — репетиція, drills — мʼязи.",
       "viz": {
         "type": "skillOrbit",
         "center": "🎒",
@@ -207,6 +313,12 @@
         "Не мовчи 5 хв — озвучуй логіку",
         "Gym ≠ усе; це карта + репетиція"
       ],
+      "given": {
+        "label": "Що далі",
+        "note": "Закрила Living Lab — повертайся в drills, не починай новий «весь DE».",
+        "code": "Next: #/block/02-sql-interview-10  або  #/block/03-python-interview-10  або  #/block/12-sku-minprice-mission",
+        "expect": "мʼязи live-coding у SQL/Python×10"
+      },
       "note": "Після цього блоку повертайся в SQL/Python×10 — там мʼязи live-coding."
     }
   ]

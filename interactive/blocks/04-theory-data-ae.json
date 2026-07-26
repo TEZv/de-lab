@@ -259,7 +259,7 @@
       "type": "multi_choice",
       "tag": "AE · reverse · SCD",
       "title": "Назви концепт: історія змін у dim",
-      "instruction": "Reverse: опис дії → назва. Слово SCD у питанні немає.",
+      "instruction": "Reverse (після SCD fill / перед наступними drills): опис дії → назва. Слово SCD у питанні немає.",
       "question": "Юзер змінив статус Free→Premium. Старий рядок у dim не переписали: йому поставили дату кінця й is_current=false. Додали НОВИЙ рядок з Premium, valid_from=сьогодні, is_current=true. Як називається цей патерн?",
       "options": [
         "SCD Type 2 — історія версій (новий рядок + закриття старого)",
@@ -534,7 +534,8 @@
           "left": "Quality",
           "right": "dbt tests / Great Expectations"
         }
-      ]
+      ],
+      "pathNext": "Далі по маршруту: Living Lab (05) — репетиція сценаріїв; потім назад у SQL/Python drills."
     }
   ]
 }

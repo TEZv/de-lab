@@ -180,7 +180,7 @@
       "type": "multi_choice",
       "tag": "SQL · reverse · CTE",
       "title": "Name the concept: temporary step in a query",
-      "instruction": "Map layer: CTE. Action description → name (no WITH in the options text).",
+      "instruction": "Reverse (after order theory / before window fills): action → name. No WITH in the question.",
       "question": "First you counted requests per zip. Then from that list: rare zips (<10) became 'other', others kept as-is, then re-grouped with SUM. What is that intermediate list called in SQL?",
       "options": [
         "CTE (Common Table Expression) — a named intermediate result in the same query",
@@ -241,7 +241,7 @@
       "type": "multi_choice",
       "tag": "SQL · reverse · set",
       "title": "Name the concept: shared rows, no new columns",
-      "instruction": "Map layer: set ops vs JOIN. Result shape → name.",
+      "instruction": "Reverse (after CTE-id): result shape → name. Set ops vs JOIN.",
       "question": "You took two name lists (same structure). Kept only rows present in BOTH. No columns added on the right — table width unchanged. What is this?",
       "options": [
         "INTERSECT — set intersection of rows",
@@ -307,7 +307,7 @@
       "type": "multi_choice",
       "tag": "SQL · reverse · window",
       "title": "Name the concept: numbering inside a group",
-      "instruction": "Reverse: description → name. Rows do NOT collapse to one.",
+      "instruction": "Reverse (near ROW_NUMBER fills): description → name. Rows do NOT collapse to one.",
       "question": "Many rows per user_id. Keep all rows, but add rn: 1 = newest updated_at within that user_id, 2 = next… Groups do not collapse like GROUP BY. What is this?",
       "options": [
         "WINDOW: ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY updated_at DESC)",

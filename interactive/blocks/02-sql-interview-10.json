@@ -148,7 +148,7 @@
       "type": "multi_choice",
       "tag": "SQL · reverse · CTE",
       "title": "Назви концепт: тимчасовий крок у запиті",
-      "instruction": "Шар карти: CTE. Опис дії → назва (слово WITH у варіантах немає).",
+      "instruction": "Reverse (після теорії порядку / перед window fills): опис дії → назва. Слова WITH у питанні немає.",
       "question": "Спочатку порахували кількість запитів на кожен zip. Потім з того списку: рідкісні zip (<10) злили в 'other', інші лишили як є, і знову згрупували з SUM. Як називається «той проміжний список» у SQL?",
       "options": [
         "CTE (Common Table Expression) — іменований проміжний результат у тому ж запиті",
@@ -209,7 +209,7 @@
       "type": "multi_choice",
       "tag": "SQL · reverse · set",
       "title": "Назви концепт: спільні рядки без нових колонок",
-      "instruction": "Шар карти: set ops vs JOIN. Опис результату → назва.",
+      "instruction": "Reverse (після CTE-id): опис результату → назва. Set ops vs JOIN.",
       "question": "Узяли два списки імен (однакова структура). Лишили лише ті рядки, що є в ОБОХ списках. Колонки справа не додались — ширина таблиці та сама. Що це?",
       "options": [
         "INTERSECT — перетин множин рядків",
@@ -275,7 +275,7 @@
       "type": "multi_choice",
       "tag": "SQL · reverse · window",
       "title": "Назви концепт: нумерація всередині групи",
-      "instruction": "Reverse: опис → назва. Рядки НЕ стискаються в один.",
+      "instruction": "Reverse (перед / поруч із ROW_NUMBER fills): опис → назва. Рядки НЕ стискаються в один.",
       "question": "У таблиці багато рядків на user_id. Хочемо лишити всі рядки, але додати колонку rn: 1 = найсвіжіший updated_at у межах цього user_id, 2 = наступний… Групи не злітають в один рядок як у GROUP BY. Що це?",
       "options": [
         "WINDOW: ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY updated_at DESC)",

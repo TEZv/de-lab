@@ -11,8 +11,8 @@
       "instruction": "Do this staircase (Z) first. Then open «Python drills · 10» (interview). Here we read code with a finger on the table.",
       "given": {
         "label": "Route",
-        "note": "Each level: table/example → fill or choice. No local install — practice in the Gym.",
-        "code": "Z0 map → Z1 vars → Z2 if → Z3 for → Z4 list → Z5 dict → Z6 def → Z7 str → Z8–Z10 lock-in → then 03 Python drills",
+        "note": "Each level: table/example → fill or choice. Living Lab comes after Theory, not instead of this staircase.",
+        "code": "Z0 map → Z1–Z9 drills → Z10 bridge → 03 Python drills → Theory AE → Living Lab (later)",
         "expect": "after Z10 open 03-python-interview-10 at P0"
       },
       "vizs": [
@@ -26,8 +26,14 @@
               "badge": "name = value",
               "color": "#5b8def",
               "rows": [
-                { "ok": true, "text": "x = 3" },
-                { "ok": false, "text": "3 = x  (wrong)" }
+                {
+                  "ok": true,
+                  "text": "x = 3"
+                },
+                {
+                  "ok": false,
+                  "text": "3 = x  (wrong)"
+                }
               ]
             },
             {
@@ -36,8 +42,14 @@
               "badge": "what lives in the variable",
               "color": "#3d9a6a",
               "rows": [
-                { "ok": true, "text": "int · str · list · dict · bool" },
-                { "ok": false, "text": "everything is “just text”" }
+                {
+                  "ok": true,
+                  "text": "int · str · list · dict · bool"
+                },
+                {
+                  "ok": false,
+                  "text": "everything is “just text”"
+                }
               ]
             },
             {
@@ -46,8 +58,14 @@
               "badge": "if / for / def",
               "color": "#e8a84b",
               "rows": [
-                { "ok": true, "text": "branch · loop · function" },
-                { "ok": false, "text": "print only" }
+                {
+                  "ok": true,
+                  "text": "branch · loop · function"
+                },
+                {
+                  "ok": false,
+                  "text": "print only"
+                }
               ]
             }
           ]
@@ -68,11 +86,27 @@
       },
       "sampleTable": {
         "title": "Memory",
-        "headers": ["step", "code", "price"],
+        "headers": [
+          "step",
+          "code",
+          "price"
+        ],
         "rows": [
-          ["1", "price = 10", "10"],
-          ["2", "price += 5", "15"],
-          ["3", "print(price)", "prints 15"]
+          [
+            "1",
+            "price = 10",
+            "10"
+          ],
+          [
+            "2",
+            "price += 5",
+            "15"
+          ],
+          [
+            "3",
+            "print(price)",
+            "prints 15"
+          ]
         ],
         "caption": "Name on the left, value on the right. += means “take old and add”."
       },
@@ -82,13 +116,30 @@
         "expect": "price and += 5"
       },
       "template": "____ = 10\nprice ____ 5\nprint(price)",
-      "answers": ["price", "+="],
-      "wordBank": ["price", "Price", "+=", "=", "+", "print"],
-      "hints": ["Lowercase name: price.", "+= means add to itself."],
+      "answers": [
+        "price",
+        "+="
+      ],
+      "wordBank": [
+        "price",
+        "Price",
+        "+=",
+        "=",
+        "+",
+        "print"
+      ],
+      "hints": [
+        "Lowercase name: price.",
+        "+= means add to itself."
+      ],
       "resultTrace": {
         "title": "Result",
         "input": "price = 10; price += 5",
-        "steps": ["price becomes 10", "price += 5 → 15", "print(price) → 15"],
+        "steps": [
+          "price becomes 10",
+          "price += 5 → 15",
+          "print(price) → 15"
+        ],
         "output": "15"
       }
     },
@@ -106,11 +157,23 @@
       },
       "sampleTable": {
         "title": "Examples",
-        "headers": ["score", "result"],
+        "headers": [
+          "score",
+          "result"
+        ],
         "rows": [
-          ["72", "pass"],
-          ["50", "pass"],
-          ["49", "fail"]
+          [
+            "72",
+            "pass"
+          ],
+          [
+            "50",
+            "pass"
+          ],
+          [
+            "49",
+            "fail"
+          ]
         ],
         "caption": "≥ means greater than or equal."
       },
@@ -120,13 +183,31 @@
         "expect": ">= and 'pass'"
       },
       "template": "score = 72\nif score ____ 50:\n    print('____')\nelse:\n    print('fail')",
-      "answers": [">=", "pass"],
-      "wordBank": [">=", ">", "<", "==", "pass", "fail", "50"],
-      "hints": ["50 also passes → need >=.", "Quotes for fail are already in the template."],
+      "answers": [
+        ">=",
+        "pass"
+      ],
+      "wordBank": [
+        ">=",
+        ">",
+        "<",
+        "==",
+        "pass",
+        "fail",
+        "50"
+      ],
+      "hints": [
+        "50 also passes → need >=.",
+        "Quotes for fail are already in the template."
+      ],
       "resultTrace": {
         "title": "Branch",
         "input": "score = 72",
-        "steps": ["72 >= 50 → True", "if runs", "print('pass')"],
+        "steps": [
+          "72 >= 50 → True",
+          "if runs",
+          "print('pass')"
+        ],
         "output": "pass"
       }
     },
@@ -144,10 +225,22 @@
       },
       "sampleTable": {
         "title": "Loop steps",
-        "headers": ["iter", "car", "prints"],
+        "headers": [
+          "iter",
+          "car",
+          "prints"
+        ],
         "rows": [
-          ["1", "BMW", "BMW"],
-          ["2", "Audi", "Audi"]
+          [
+            "1",
+            "BMW",
+            "BMW"
+          ],
+          [
+            "2",
+            "Audi",
+            "Audi"
+          ]
         ],
         "caption": "for does not change the list — it only reads."
       },
@@ -157,13 +250,29 @@
         "expect": "for car in cars"
       },
       "template": "cars = ['BMW', 'Audi']\nfor ____ in ____:\n    print(car)",
-      "answers": ["car", "cars"],
-      "wordBank": ["car", "cars", "i", "range", "print", "BMW"],
-      "hints": ["First the one-item name (car).", "Then where from — cars."],
+      "answers": [
+        "car",
+        "cars"
+      ],
+      "wordBank": [
+        "car",
+        "cars",
+        "i",
+        "range",
+        "print",
+        "BMW"
+      ],
+      "hints": [
+        "First the one-item name (car).",
+        "Then where from — cars."
+      ],
       "resultTrace": {
         "title": "Output",
         "input": "for car in cars: print(car)",
-        "steps": ["car='BMW' → print", "car='Audi' → print"],
+        "steps": [
+          "car='BMW' → print",
+          "car='Audi' → print"
+        ],
         "output": "BMW\\nAudi"
       }
     },
@@ -181,11 +290,23 @@
       },
       "sampleTable": {
         "title": "Indexes",
-        "headers": ["index", "value"],
+        "headers": [
+          "index",
+          "value"
+        ],
         "rows": [
-          ["0", "10"],
-          ["1", "20"],
-          ["2", "30"]
+          [
+            "0",
+            "10"
+          ],
+          [
+            "1",
+            "20"
+          ],
+          [
+            "2",
+            "30"
+          ]
         ],
         "caption": "nums[3] → IndexError (no fourth item)."
       },
@@ -195,13 +316,29 @@
         "expect": "[0] and len(nums)"
       },
       "template": "nums = [10, 20, 30]\nfirst = nums[____]\nn = ____(nums)\nprint(first, n)",
-      "answers": ["0", "len"],
-      "wordBank": ["0", "1", "len", "count", "size", "nums"],
-      "hints": ["First index is always 0.", "len is a built-in."],
+      "answers": [
+        "0",
+        "len"
+      ],
+      "wordBank": [
+        "0",
+        "1",
+        "len",
+        "count",
+        "size",
+        "nums"
+      ],
+      "hints": [
+        "First index is always 0.",
+        "len is a built-in."
+      ],
       "resultTrace": {
         "title": "Result",
         "input": "nums = [10, 20, 30]",
-        "steps": ["nums[0] → 10", "len(nums) → 3"],
+        "steps": [
+          "nums[0] → 10",
+          "len(nums) → 3"
+        ],
         "output": "10 3"
       }
     },
@@ -219,10 +356,19 @@
       },
       "sampleTable": {
         "title": "Dict pay",
-        "headers": ["key", "value"],
+        "headers": [
+          "key",
+          "value"
+        ],
         "rows": [
-          ["Ann", "100"],
-          ["Bob", "120"]
+          [
+            "Ann",
+            "100"
+          ],
+          [
+            "Bob",
+            "120"
+          ]
         ],
         "caption": "pay[0] fails — 0 is not a key."
       },
@@ -232,13 +378,30 @@
         "expect": "['Ann'] and pay['Cat'] = 90"
       },
       "template": "pay = {'Ann': 100, 'Bob': 120}\na = pay[____]\npay[____] = 90\nprint(a, pay['Cat'])",
-      "answers": ["'Ann'", "'Cat'"],
-      "wordBank": ["'Ann'", "'Bob'", "'Cat'", "0", "Ann", "Cat"],
-      "hints": ["Key is a quoted string.", "New key also quoted."],
+      "answers": [
+        "'Ann'",
+        "'Cat'"
+      ],
+      "wordBank": [
+        "'Ann'",
+        "'Bob'",
+        "'Cat'",
+        "0",
+        "Ann",
+        "Cat"
+      ],
+      "hints": [
+        "Key is a quoted string.",
+        "New key also quoted."
+      ],
       "resultTrace": {
         "title": "After the step",
         "input": "pay after adding Cat",
-        "steps": ["a = 100", "pay['Cat'] = 90", "dict has 3 keys"],
+        "steps": [
+          "a = 100",
+          "pay['Cat'] = 90",
+          "dict has 3 keys"
+        ],
         "output": "100 90"
       }
     },
@@ -256,10 +419,19 @@
       },
       "sampleTable": {
         "title": "Calls",
-        "headers": ["call", "result"],
+        "headers": [
+          "call",
+          "result"
+        ],
         "rows": [
-          ["double(5)", "10"],
-          ["double(0)", "0"]
+          [
+            "double(5)",
+            "10"
+          ],
+          [
+            "double(0)",
+            "0"
+          ]
         ],
         "caption": "return sends the value back to the caller."
       },
@@ -269,13 +441,30 @@
         "expect": "def double … return n * 2"
       },
       "template": "def ____(n):\n    ____ n * 2\n\nprint(double(5))",
-      "answers": ["double", "return"],
-      "wordBank": ["double", "Double", "return", "print", "n", "def"],
-      "hints": ["Function name = double.", "Use return, not print inside."],
+      "answers": [
+        "double",
+        "return"
+      ],
+      "wordBank": [
+        "double",
+        "Double",
+        "return",
+        "print",
+        "n",
+        "def"
+      ],
+      "hints": [
+        "Function name = double.",
+        "Use return, not print inside."
+      ],
       "resultTrace": {
         "title": "Call",
         "input": "double(5)",
-        "steps": ["n = 5", "return 10", "print shows 10"],
+        "steps": [
+          "n = 5",
+          "return 10",
+          "print shows 10"
+        ],
         "output": "10"
       }
     },
@@ -293,10 +482,22 @@
       },
       "sampleTable": {
         "title": "Examples",
-        "headers": ["word", "clean", "'py' in clean?"],
+        "headers": [
+          "word",
+          "clean",
+          "'py' in clean?"
+        ],
         "rows": [
-          ["Python", "python", "True"],
-          ["JAVA", "java", "False"]
+          [
+            "Python",
+            "python",
+            "True"
+          ],
+          [
+            "JAVA",
+            "java",
+            "False"
+          ]
         ],
         "caption": "Without lower(), 'Py' and 'py' differ."
       },
@@ -306,13 +507,29 @@
         "expect": "lower() and in"
       },
       "template": "word = 'Python'\nclean = word.____()\nok = 'py' ____ clean\nprint(ok)",
-      "answers": ["lower", "in"],
-      "wordBank": ["lower", "upper", "in", "on", "find", "True"],
-      "hints": ["Blank is the method name: lower.", "Membership operator: in."],
+      "answers": [
+        "lower",
+        "in"
+      ],
+      "wordBank": [
+        "lower",
+        "upper",
+        "in",
+        "on",
+        "find",
+        "True"
+      ],
+      "hints": [
+        "Blank is the method name: lower.",
+        "Membership operator: in."
+      ],
       "resultTrace": {
         "title": "Chain",
         "input": "word = 'Python'",
-        "steps": ["clean = 'python'", "'py' in 'python' → True"],
+        "steps": [
+          "clean = 'python'",
+          "'py' in 'python' → True"
+        ],
         "output": "True",
         "note": "Bridge to interview P1 (palindrome)."
       }
@@ -345,16 +562,28 @@
       },
       "sampleTable": {
         "title": "What happens",
-        "headers": ["step", "action"],
+        "headers": [
+          "step",
+          "action"
+        ],
         "rows": [
-          ["1", "take Ann → print"],
-          ["2", "take Bob → print"]
+          [
+            "1",
+            "take Ann → print"
+          ],
+          [
+            "2",
+            "take Bob → print"
+          ]
         ]
       },
       "resultTrace": {
         "title": "Code",
         "input": "names = ['Ann', 'Bob']",
-        "steps": ["for name in names:", "    print(name)"],
+        "steps": [
+          "for name in names:",
+          "    print(name)"
+        ],
         "output": "Ann\\nBob"
       }
     },
@@ -391,7 +620,12 @@
       "resultTrace": {
         "title": "Final",
         "input": "cars = ['BMW', 'Audi', 'BMW']",
-        "steps": ["{}", "BMW→1", "Audi→1", "BMW→2"],
+        "steps": [
+          "{}",
+          "BMW→1",
+          "Audi→1",
+          "BMW→2"
+        ],
         "output": "{'BMW': 2, 'Audi': 1}"
       }
     },
@@ -404,7 +638,7 @@
       "given": {
         "label": "Where to go",
         "note": "Do not jump to pandas until list/dict/for feel solid.",
-        "code": "open «Python drills · 10» → P0 type map → P0pd pandas → P1…",
+        "code": "open «Python drills · 10» → P0 → P0pd → P1…\nLiving Lab — later, after Theory AE",
         "expect": "you finished Z0–Z9"
       },
       "vizs": [
@@ -418,8 +652,14 @@
               "badge": "Z",
               "color": "#3d9a6a",
               "rows": [
-                { "ok": true, "text": "vars · if · for" },
-                { "ok": true, "text": "list · dict · def · str" }
+                {
+                  "ok": true,
+                  "text": "vars · if · for"
+                },
+                {
+                  "ok": true,
+                  "text": "list · dict · def · str"
+                }
               ]
             },
             {
@@ -428,8 +668,14 @@
               "badge": "interview",
               "color": "#5b8def",
               "rows": [
-                { "ok": true, "text": "palindrome · TypeError" },
-                { "ok": true, "text": "groupby · merge · isinstance" }
+                {
+                  "ok": true,
+                  "text": "palindrome · TypeError"
+                },
+                {
+                  "ok": true,
+                  "text": "groupby · merge · isinstance"
+                }
               ]
             },
             {
@@ -438,13 +684,20 @@
               "badge": "P0pd",
               "color": "#c77dff",
               "rows": [
-                { "ok": true, "text": "table = DataFrame" },
-                { "ok": false, "text": "required before Z" }
+                {
+                  "ok": true,
+                  "text": "table = DataFrame"
+                },
+                {
+                  "ok": false,
+                  "text": "required before Z"
+                }
               ]
             }
           ]
         }
-      ]
+      ],
+      "pathNext": "Next on the path: Python drills (03) → SQL drills (02) → Theory AE (04) → Living Lab (05)."
     }
   ]
 }

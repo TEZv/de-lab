@@ -1,5 +1,5 @@
 const STORAGE_KEY = 'de-lab-interactive-v3';
-const BUILD = '20260726a';
+const BUILD = '20260726c';
 const GYM_URL = 'https://de-lab-interview-gym.web.app';
 const DEVOPS_GYM_URL = 'https://devops-lab-gym.web.app';
 const DE_QUEST_MD = 'https://github.com/TEZv/de-lab/blob/main/CHALLENGES.md';
@@ -17,13 +17,13 @@ const ROADS = [
     blocks: [
       { id: '10-interview-company-types', ready: true, skill: 'modeling' },
       { id: '04-theory-data-ae', ready: true, skill: 'modeling' },
+      { id: '05-alive-ae', ready: true, skill: 'modeling' },
+      { id: '11-interview-skills-universal', ready: true, skill: 'sql' },
       { id: '13-cloud-storage-de', ready: true, skill: 'cloud' },
       { id: '14-orchestration-de', ready: true, skill: 'pipeline' },
       { id: '15-incremental-loads-de', ready: true, skill: 'pipeline' },
       { id: '16-stream-nosql-de', ready: true, skill: 'pipeline' },
       { id: '17-governance-ops-de', ready: true, skill: 'dq' },
-      { id: '05-alive-ae', ready: true, skill: 'modeling' },
-      { id: '11-interview-skills-universal', ready: true, skill: 'sql' },
     ],
   },
   {
@@ -32,11 +32,11 @@ const ROADS = [
     blurbKey: 'roadPracticeBlurb',
     skill: 'sql',
     blocks: [
-      { id: '12-sku-minprice-mission', ready: true, skill: 'sql' },
-      { id: '01-window-functions', ready: true, skill: 'sql' },
-      { id: '02-sql-interview-10', ready: true, skill: 'sql' },
       { id: '03a-python-from-zero', ready: true, skill: 'python' },
+      { id: '02-sql-interview-10', ready: true, skill: 'sql' },
+      { id: '01-window-functions', ready: true, skill: 'sql' },
       { id: '03-python-interview-10', ready: true, skill: 'python' },
+      { id: '12-sku-minprice-mission', ready: true, skill: 'sql' },
       { id: '20-sim-product-mobile', ready: true, skill: 'product' },
       { id: '21-sim-marketplace', ready: true, skill: 'sql' },
       { id: '22-sim-media', ready: true, skill: 'dq' },
@@ -47,6 +47,14 @@ const ROADS = [
   },
 ];
 
+const BEGINNER_PATH = [
+  { id: '03a-python-from-zero', metaKey: 'pathMetaPy0' },
+  { id: '02-sql-interview-10', metaKey: 'pathMetaSql' },
+  { id: '03-python-interview-10', metaKey: 'pathMetaPy' },
+  { id: '04-theory-data-ae', metaKey: 'pathMetaTheory' },
+  { id: '05-alive-ae', metaKey: 'pathMetaLiving' },
+  { id: '12-sku-minprice-mission', metaKey: 'pathMetaSku' },
+];
 function t(key, ...args) {
   return (window.DeLabI18n && DeLabI18n.t(key, ...args)) || key;
 }
@@ -525,6 +533,27 @@ function renderAiMapStub() {
     </section>`;
 }
 
+function renderBeginnerPath() {
+  const items = BEGINNER_PATH.map((step, i) => {
+    const prog = loadProgress()[step.id] || {};
+    const done = countDone(prog);
+    return `
+      <li>
+        <button type="button" class="pl-path-link" data-block="${step.id}">
+          <span class="pl-path-num">${i + 1}</span>
+          <span class="pl-path-label">${blockTitle(step.id)}</span>
+          <span class="pl-path-meta">${t(step.metaKey)} · ${t('progress', done)}</span>
+        </button>
+      </li>`;
+  }).join('');
+  return `
+    <section class="pl-card pl-path-card">
+      <h2>${t('pathTitle')}</h2>
+      <p style="color:var(--muted)">${t('pathLede')}</p>
+      <ol class="pl-path-list">${items}</ol>
+    </section>`;
+}
+
 function renderHome(root) {
   const homeBody = t('homeBody')
     .replace('{deQuest}', DE_QUEST_MD)
@@ -533,6 +562,7 @@ function renderHome(root) {
   root.innerHTML = `
     ${renderHeroCabin()}
     ${renderCareerPicker()}
+    ${renderBeginnerPath()}
     ${renderStaircase()}
     ${renderAiMapStub()}
     <section class="pl-card">

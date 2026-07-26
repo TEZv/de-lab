@@ -259,7 +259,7 @@
       "type": "multi_choice",
       "tag": "AE · reverse · SCD",
       "title": "Name the concept: history of changes in a dim",
-      "instruction": "Reverse: action → name. The question avoids the letters SCD.",
+      "instruction": "Reverse (after SCD fill / before next drills): action → name. The question avoids the letters SCD.",
       "question": "User status Free→Premium. The old dim row was not overwritten: it got an end date and is_current=false. A NEW Premium row was added with valid_from=today and is_current=true. What pattern is this?",
       "options": [
         "SCD Type 2 — version history (new row + close old)",
@@ -534,7 +534,8 @@
           "left": "Quality",
           "right": "dbt tests / Great Expectations"
         }
-      ]
+      ],
+      "pathNext": "Next on the path: Living Lab (05) — scenario rehearsal; then back to SQL/Python drills."
     }
   ]
 }

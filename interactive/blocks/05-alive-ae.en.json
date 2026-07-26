@@ -1,0 +1,325 @@
+{
+  "id": "05-alive-ae",
+  "title": "Living Lab · AE rehearsal",
+  "subtitle": "After Theory AE / drills: associations · stack · “on the job” scenarios. Not a substitute for SQL/Python×10.",
+  "levels": [
+    {
+      "id": "A00",
+      "type": "theory",
+      "tag": "LL · why",
+      "title": "What Living Lab is",
+      "instruction": "This is rehearsal of soft judgment and mental pictures — not another drill block.",
+      "given": {
+        "label": "Why this block",
+        "note": "First finish Theory AE (layers/Star/SCD) and at least some SQL or Python drills. Here you practice explaining out loud and associations.",
+        "code": "Path:\n1) Python from zero / SQL drills\n2) Theory AE\n3) Living Lab (you are here)\n4) back to SQL/Python×10 + SKU mission",
+        "expect": "Living Lab ≠ Senior DE encyclopedia"
+      },
+      "vizs": [
+        {
+          "type": "conceptCards",
+          "title": "Three Gym modes",
+          "cards": [
+            {
+              "icon": "🏋️",
+              "title": "Drills",
+              "badge": "muscles",
+              "color": "#3d9a6a",
+              "rows": [
+                { "ok": true, "text": "SQL / Python fill" },
+                { "ok": false, "text": "this is Living Lab" }
+              ]
+            },
+            {
+              "icon": "📐",
+              "title": "Theory AE",
+              "badge": "map",
+              "color": "#e8a84b",
+              "rows": [
+                { "ok": true, "text": "Star · SCD · BQ cost" },
+                { "ok": false, "text": "day-1 scenarios" }
+              ]
+            },
+            {
+              "icon": "🎭",
+              "title": "Living Lab",
+              "badge": "rehearsal",
+              "color": "#c77dff",
+              "rows": [
+                { "ok": true, "text": "flip · scenarios · stack" },
+                { "ok": true, "text": "after theory" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A0",
+      "type": "flip_cards",
+      "tag": "LL · associations",
+      "title": "Layer cards (tap)",
+      "instruction": "The term stays on top. Tap again to collapse the definition.",
+      "mission": {
+        "emoji": "📦",
+        "title": "STG → CORE → MARTS",
+        "brief": "This step trains: name the layer and say what you may / may not compute there.",
+        "ask": "Open every card at least once."
+      },
+      "cards": [
+        { "front": "📦 STAGING", "back": "Raw copies “as arrived”. Do not compute business metrics here." },
+        { "front": "🧽 CORE", "back": "Dedup, COALESCE, facts+dims, SCD. Truth is born here." },
+        { "front": "🏪 MARTS", "back": "BI/ML mart. Tableau already reads from here." },
+        { "front": "⭐ STAR", "back": "1 JOIN = fast. BigQuery’s favorite pattern." },
+        { "front": "❄️ SNOWFLAKE schema", "back": "Many JOINs. Pretty in theory, costly in analytics." },
+        { "front": "📜 SCD2", "back": "New history row: valid_from / valid_to / is_current." }
+      ]
+    },
+    {
+      "id": "A7",
+      "type": "flip_cards",
+      "tag": "LL · stack",
+      "title": "Stack with emoji",
+      "instruction": "So on interviews you recall a picture, not a dry list. The term (Orchestration…) always stays visible.",
+      "mission": {
+        "emoji": "🌀",
+        "title": "Tool layers",
+        "brief": "This step trains: Ingest / Orchestration / Transform / Warehouse / BI / Quality — one sentence each.",
+        "ask": "Open all; tap again if you forgot the name."
+      },
+      "cards": [
+        { "front": "🌀 Orchestration", "back": "Airflow / Dagster — WHEN and in what order." },
+        { "front": "🧹 Transform", "back": "dbt + SQL (+ pandas for messy bits)." },
+        { "front": "🏔️ Warehouse", "back": "BigQuery / Snowflake / Redshift." },
+        { "front": "📡 Ingest", "back": "Fivetran / Airbyte / Python API scripts." },
+        { "front": "📊 BI", "back": "Tableau / Power BI / Looker Studio." },
+        { "front": "🩺 Quality", "back": "dbt tests / freshness / volume / duplicates." }
+      ]
+    },
+    {
+      "id": "A1",
+      "type": "pipeline_build",
+      "tag": "LL · pipeline",
+      "title": "Build the data conveyor",
+      "instruction": "Product / mobile day: source to dashboard. Drag onto steps.",
+      "mission": {
+        "emoji": "➡️",
+        "title": "Pipeline order",
+        "brief": "This step trains: Source → Ingest → Staging → CORE → Mart+DQ → BI.",
+        "ask": "Drag stages from the bank onto slots."
+      },
+      "stages": [
+        { "label": "Source API", "hint": "from where" },
+        { "label": "Ingest", "hint": "load" },
+        { "label": "Staging", "hint": "raw" },
+        { "label": "Transform CORE", "hint": "clean" },
+        { "label": "Mart + DQ", "hint": "mart+checks" },
+        { "label": "Tableau", "hint": "consumer" }
+      ],
+      "pool": [
+        "Source API",
+        "Ingest",
+        "Staging",
+        "Transform CORE",
+        "Mart + DQ",
+        "Tableau",
+        "Redis cache",
+        "Excel by hand"
+      ],
+      "success": "This is how an analytics stack is assembled on screening."
+    },
+    {
+      "id": "A6",
+      "type": "pipeline_build",
+      "tag": "LL · SQL order",
+      "title": "SQL order in the server’s head",
+      "instruction": "Not how you write — how the DB runs.",
+      "mission": {
+        "emoji": "🧠",
+        "title": "FWGHSO",
+        "brief": "This step trains: FROM → WHERE → GROUP → HAVING → SELECT → ORDER.",
+        "ask": "Place clauses in execution order."
+      },
+      "stages": [
+        { "label": "FROM", "hint": "1" },
+        { "label": "WHERE", "hint": "2" },
+        { "label": "GROUP BY", "hint": "3" },
+        { "label": "HAVING", "hint": "4" },
+        { "label": "SELECT", "hint": "5" },
+        { "label": "ORDER BY", "hint": "6" }
+      ],
+      "pool": ["FROM", "WHERE", "GROUP BY", "HAVING", "SELECT", "ORDER BY", "LIMIT first"],
+      "success": "Now WHERE MAX(...) sounds like a red lamp."
+    },
+    {
+      "id": "A2",
+      "type": "scenario",
+      "tag": "LL · scenario",
+      "title": "Day 1 on a new AE role",
+      "emoji": "🚀",
+      "scene": "You got BigQuery access and hear: “big project in 1–3 months”. What do you do FIRST?",
+      "mission": {
+        "emoji": "🚀",
+        "title": "Day-1 judgment",
+        "brief": "This step trains: ownership + system map before “improving” prod.",
+        "ask": "Pick the strongest first move."
+      },
+      "bestIndex": 1,
+      "choices": [
+        {
+          "label": "Immediately write new ETL in prod and “improve” others’ tables",
+          "feedback": "No. Without a map and ownership you break someone’s report. Minus on interview."
+        },
+        {
+          "label": "Access → STG/CORE/MARTS map → where freshness/dupes hurt → small staging quick win",
+          "feedback": "Exactly. Ownership + care + fast value."
+        },
+        {
+          "label": "A week only reading Medium waiting for a task",
+          "feedback": "Passive. Better ask for a walkthrough and system map.",
+          "stillPass": false
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "type": "scenario",
+      "tag": "LL · scenario",
+      "title": "Marketer and LIMIT 10",
+      "emoji": "🧾",
+      "scene": "Colleague: “SELECT * … LIMIT 10 is almost free, right?” Your 1:1 reaction.",
+      "mission": {
+        "emoji": "💸",
+        "title": "BQ cost soft skill",
+        "brief": "This step trains: explain cost without toxic gatekeeping.",
+        "ask": "Pick the 1:1 answer."
+      },
+      "bestIndex": 0,
+      "choices": [
+        {
+          "label": "I explain: BQ pays for columns; LIMIT cuts OUTPUT after the scan. Prefer explicit columns / Preview.",
+          "feedback": "Middle answer with engineering literacy."
+        },
+        {
+          "label": "I laugh and say “almost” — let them run it",
+          "feedback": "Friendly, but the bill hits the team. Better teach."
+        },
+        {
+          "label": "I ban their BigQuery forever",
+          "feedback": "Toxic overkill. Teach + give ready marts."
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "type": "flip_cards",
+      "tag": "LL · A/B",
+      "title": "A/B on fingers",
+      "instruction": "Tap for intuition, not a textbook formula. The term stays on top.",
+      "mission": {
+        "emoji": "🧪",
+        "title": "A/B vocabulary",
+        "brief": "This step trains: H0/H1, p-value, Type I/II, practical significance.",
+        "ask": "Open every card."
+      },
+      "cards": [
+        { "front": "H0", "back": "No difference. It may all be noise." },
+        { "front": "H1", "back": "There is a difference — the test is truly better/worse." },
+        { "front": "p < 0.05", "back": "Such noise is rarely chance → reject H0." },
+        { "front": "Type I", "back": "False +: “saw an effect” that isn’t there." },
+        { "front": "Type II", "back": "False −: missed a real effect." },
+        { "front": "Practical sig.", "back": "Stat significant ≠ worth a rollout (tiny effect)." }
+      ]
+    },
+    {
+      "id": "A5",
+      "type": "scenario",
+      "tag": "LL · scenario",
+      "title": "NULL in amount",
+      "emoji": "🕳️",
+      "scene": "staging.orders has 3% rows with amount = NULL. Whether the pipeline dies is up to you.",
+      "mission": {
+        "emoji": "🕳️",
+        "title": "DQ judgment",
+        "brief": "This step trains: fail soft + alert — not silent hide and not blocking BI for three days.",
+        "ask": "Pick the AE approach."
+      },
+      "bestIndex": 2,
+      "choices": [
+        {
+          "label": "Fail with exception and wait three days for backend",
+          "feedback": "Fragile. BI stands still. Prefer fail soft + alert."
+        },
+        {
+          "label": "Quietly map NULL → null forever with no alert",
+          "feedback": "You hide the problem. Quality drifts."
+        },
+        {
+          "label": "CORE: COALESCE(amount,0) + Slack alert + backend ticket on the source",
+          "feedback": "Classic AE: don’t break, don’t hide, fix the source."
+        }
+      ]
+    },
+    {
+      "id": "A8",
+      "type": "scenario",
+      "tag": "LL · bar",
+      "title": "Is the Gym enough for the whole interview?",
+      "emoji": "🪞",
+      "scene": "Honest self-check: this Gym = AE screening map, not a Senior DE encyclopedia.",
+      "mission": {
+        "emoji": "🪞",
+        "title": "Expectation check",
+        "brief": "This step trains: don’t idealize the Gym and don’t diminish yourself.",
+        "ask": "Pick an honest bar."
+      },
+      "bestIndex": 0,
+      "choices": [
+        {
+          "label": "I’ll say: Gym covers SQL windows, pandas, modeling, DQ, A/B-base, day-1. Next — live-coding stress + typical min-per-group (RFQ/SKU) + out-loud practice.",
+          "feedback": "Right bar. Don’t idealize and don’t diminish yourself."
+        },
+        {
+          "label": "After Gym I’m already Senior and can do everything",
+          "feedback": "No. Dangerous illusion before live-coding."
+        },
+        {
+          "label": "Gym gives nothing; better YouTube only",
+          "feedback": "Passive is worse. Gym is a thinking trainer for screening format."
+        }
+      ]
+    },
+    {
+      "id": "A9",
+      "type": "theory",
+      "tag": "LL · checklist",
+      "title": "Minimal screening checklist",
+      "storyEmoji": "🎒",
+      "story": "Don’t learn “everything under the sun”. Treat this as a 1.5h backpack.",
+      "pathNext": "Next on the path: SQL drills (02) · Python drills (03) · SKU mission (12). Living Lab = rehearsal; drills = muscles.",
+      "viz": {
+        "type": "skillOrbit",
+        "center": "🎒",
+        "items": [
+          { "title": "SQL", "desc": "HAVING · ROW_NUMBER · LAG", "color": "#3d9a6a" },
+          { "title": "Python", "desc": "dict · [::-1] · mean", "color": "#5b8def" },
+          { "title": "Model", "desc": "STG→CORE→MARTS", "color": "#e8a84b" },
+          { "title": "Soft", "desc": "out loud · clarify grain", "color": "#c77dff" }
+        ]
+      },
+      "bullets": [
+        "Min-price / RFQ: clarify group grain (e.g. power+age ≠ code+power)",
+        "Paper notebook — allowed",
+        "Don’t stay silent 5 min — narrate logic",
+        "Gym ≠ everything; it’s a map + rehearsal"
+      ],
+      "given": {
+        "label": "What’s next",
+        "note": "Living Lab done — return to drills, don’t start “all of DE”.",
+        "code": "Next: #/block/02-sql-interview-10  or  #/block/03-python-interview-10  or  #/block/12-sku-minprice-mission",
+        "expect": "live-coding muscles in SQL/Python×10"
+      },
+      "note": "After this block return to SQL/Python×10 — that’s where live-coding muscles live."
+    }
+  ]
+}
