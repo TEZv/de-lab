@@ -355,6 +355,7 @@
   }
 
   function mountPipelineBuild(root, level, onComplete, opts) {
+    mountMissionBrief(root, level);
     const stages = level.stages || [];
     const pool = shuffle([...(level.pool || stages.map((s) => s.label))]);
     const placed = stages.map(() => '');
