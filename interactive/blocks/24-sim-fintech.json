@@ -119,6 +119,25 @@
           "feedback": "Подвійний GMV / розʼїзд reconciliation."
         }
       ]
+    },
+    {
+      "id": "F4",
+      "type": "scenario",
+      "tag": "reconcile",
+      "title": "Warehouse не збігається з ledger",
+      "emoji": "⚖️",
+      "scene": "Ledger показує 1 000 успішних платежів, mart — 998. Який перший сильний крок?",
+      "bestIndex": 0,
+      "choices": [
+        {
+          "label": "Порівняти ключі й суми по контрольних зрізах, знайти missing/extra IDs і перевірити ingest watermark",
+          "feedback": "Так. Reconciliation локалізує розрив і не переписує source of truth."
+        },
+        {
+          "label": "Вручну додати два рядки в mart",
+          "feedback": "Ручна компенсація приховає причину й зламає audit trail."
+        }
+      ]
     }
   ]
 }

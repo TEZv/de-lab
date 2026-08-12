@@ -57,6 +57,25 @@
           "feedback": "Марна трата часу клієнта й твого."
         }
       ]
+    },
+    {
+      "id": "I4",
+      "type": "scenario",
+      "tag": "event time",
+      "title": "Пристрій повернувся онлайн",
+      "emoji": "📡",
+      "scene": "Датчик був офлайн 8 годин і надіслав старі readings одним burst. Dashboard рахує hourly max. Який дизайн коректніший?",
+      "bestIndex": 0,
+      "choices": [
+        {
+          "label": "Використати event_time, allowed lateness і керований recompute affected windows",
+          "feedback": "Так. Arrival time описує доставку, не момент вимірювання."
+        },
+        {
+          "label": "Призначити всім readings час отримання",
+          "feedback": "Тоді історичні вимірювання спотворять поточну годину."
+        }
+      ]
     }
   ]
 }

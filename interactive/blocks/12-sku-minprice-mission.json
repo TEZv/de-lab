@@ -174,7 +174,7 @@
         "Активні → is_active=1."
       ],
       "revealOnFail": false,
-      "controlTip": "Логіка вже в місіях 1–3.",
+      "controlTip": "Логіка вже в місіях 1–3. У K5 цей ROW_NUMBER у браузері не запуститься — там буде JOIN-еквівалент.",
       "given": {
         "label": "Дано · повна умова",
         "note": "Спочатку прочитай повну умову (і таблицю вище, якщо є), потім заповни ____.",
@@ -200,11 +200,15 @@
       "mode": "sql",
       "fileName": "sku_prices.csv",
       "csv": "sku_id,power,age,price,is_active\n77,5,45,10,1\n12,5,45,50,1\n99,5,45,120,1\n43,8,40,25,1\n55,8,40,80,1\n3,8,40,5,0\n21,10,20,40,1",
-      "question": "Напиши запит, який повертає рівно 3 фінальні SKU (активні + мін. price у (power,age)). Перевірка: кількість рядків результату = 3.",
-      "sqlPlaceholder": "SELECT ... FROM data WHERE ...",
-      "check": "rowcount",
-      "expected": 3,
-      "success": "SQL lab: вибірка зійшлася за кількістю рядків."
+      "question": "Не вставляй ROW_NUMBER з K4 сюди — той для Postgres. У полі вже JOIN для цього браузерного лабу. Натисни Run SQL → мають бути sku_id 77, 43, 21.",
+      "sqlTip": "Таблиця = data (не sku_prices). AlaSQL не вміє OVER/ROW_NUMBER. Готовий запит уже в полі — Run SQL. Якщо порожньо: Ctrl+Shift+R і кнопка «Вставити робочий JOIN».",
+      "sqlFillLabel": "Вставити робочий JOIN",
+      "sqlStarter": "SELECT a.sku_id, a.power, a.age, a.price\nFROM data a\nJOIN (\n  SELECT power, age, MIN(price) AS mp\n  FROM data\n  WHERE is_active = 1\n  GROUP BY power, age\n) m\n  ON a.power = m.power AND a.age = m.age AND a.price = m.mp\nWHERE a.is_active = 1",
+      "sqlPlaceholder": "SELECT a.sku_id ... FROM data a JOIN (MIN...) ...",
+      "check": "sku_set",
+      "skuColumn": "sku_id",
+      "expected": ["77", "43", "21"],
+      "success": "Так: 77 · 43 · 21. На інтервʼю можна знову ROW_NUMBER — тут лише обмеження лаби."
     }
   ]
 }

@@ -161,7 +161,7 @@
       "type": "match_pairs",
       "tag": "🌊 · 1/7",
       "title": "MATCH · stream + Mongo",
-      "instruction": "Терміни «на чай» для Middle/Senior DE.",
+      "instruction": "Ключові терміни для роботи зі streaming і NoSQL.",
       "pairs": [
         {
           "left": "Kafka topic",

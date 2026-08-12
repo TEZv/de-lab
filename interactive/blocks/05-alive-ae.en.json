@@ -13,7 +13,7 @@
         "label": "Why this block",
         "note": "First finish Theory AE (layers/Star/SCD) and at least some SQL or Python drills. Here you practice explaining out loud and associations.",
         "code": "Path:\n1) Python from zero / SQL drills\n2) Theory AE\n3) Living Lab (you are here)\n4) back to SQL/Python×10 + SKU mission",
-        "expect": "Living Lab ≠ Senior DE encyclopedia"
+        "expect": "Living Lab is practice, not an encyclopedia"
       },
       "vizs": [
         {
@@ -302,7 +302,7 @@
       "choices": [
         {
           "label": "I explain: BQ pays for columns; LIMIT cuts OUTPUT after the scan. Prefer explicit columns / Preview.",
-          "feedback": "Middle answer with engineering literacy."
+          "feedback": "Clear answer with engineering literacy."
         },
         {
           "label": "I laugh and say “almost” — let them run it",
@@ -388,7 +388,7 @@
       "tag": "LL · bar",
       "title": "Is the Gym enough for the whole interview?",
       "emoji": "🪞",
-      "scene": "Honest self-check: this Gym = AE screening map, not a Senior DE encyclopedia.",
+      "scene": "Honest self-check: this Gym is a practice map, not a complete DE encyclopedia.",
       "mission": {
         "emoji": "🪞",
         "title": "Expectation check",
@@ -402,7 +402,7 @@
           "feedback": "Right bar. Don’t idealize and don’t diminish yourself."
         },
         {
-          "label": "After Gym I’m already Senior and can do everything",
+          "label": "After Gym I already know everything",
           "feedback": "No. Dangerous illusion before live-coding."
         },
         {

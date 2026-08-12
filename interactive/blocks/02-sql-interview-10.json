@@ -1,7 +1,7 @@
 {
   "id": "02-sql-interview-10",
   "title": "SQL Interview · 10 задач",
-  "subtitle": "HAVING · windows · JOIN traps · min-in-group · LAG · DQ",
+  "subtitle": "Спочатку карта порядку → reverse (впізнати конструкцію) → потім fills S1–S10. Не все підряд наосліп.",
   "levels": [
     {
       "id": "S0",
@@ -332,6 +332,66 @@
         ],
         "output": "window ≠ GROUP BY"
       }
+    },
+    {
+      "id": "S-howto",
+      "type": "theory",
+      "tag": "SQL · маршрут",
+      "title": "Як іти далі в цьому блоці",
+      "instruction": "Ти вже пройшла карту порядку і reverse. Далі — звичайні fills з таблицями.",
+      "storyEmoji": "🧭",
+      "story": "Reverse = впізнати конструкцію з опису. Fills S1–S10 = написати пропуск у запиті. Це не хаос: спочатку «що це», потім «напиши».",
+      "given": {
+        "label": "Порядок у блоці",
+        "note": "Один fill за раз. Після Check — наступний.",
+        "code": "S0 / S0b — порядок виконання SQL\nReverse (CTE · INTERSECT · PARTITION) — впізнати\nS1…S10 — fills з таблицями (основне тренування)\n\nWindows окремо: блок Window functions у Практиці",
+        "expect": "ясний наступний крок = S1"
+      },
+      "pathNext": "Далі S1 (HAVING vs WHERE) — перший fill. Не стрибай у системні симуляції.",
+      "vizs": [
+        {
+          "type": "conceptCards",
+          "title": "Три шари SQL-блоку",
+          "cards": [
+            {
+              "icon": "🗺️",
+              "title": "Карта",
+              "badge": "зроблено",
+              "color": "#8b9cb3",
+              "rows": [
+                { "ok": true, "text": "S0 · порядок" },
+                { "ok": true, "text": "S0b · drag" }
+              ]
+            },
+            {
+              "icon": "🔁",
+              "title": "Reverse",
+              "badge": "зроблено",
+              "color": "#e8a84b",
+              "rows": [
+                { "ok": true, "text": "впізнати конструкцію" },
+                { "ok": true, "text": "без написання ____" }
+              ]
+            },
+            {
+              "icon": "✏️",
+              "title": "Fills",
+              "badge": "далі",
+              "color": "#3d9a6a",
+              "rows": [
+                { "ok": true, "text": "S1–S10 з таблицями" },
+                { "ok": true, "text": "Check після кожного" }
+              ]
+            }
+          ]
+        }
+      ],
+      "bullets": [
+        "Не відкривай усі рівні підряд «щоб подивитись» — роби Check",
+        "Заплуталась — повернись на Home → Маршрут новачка",
+        "Окремий блок windows — поруч у Практиці, не обовʼязково сьогодні"
+      ],
+      "note": "Це інструкція, не ще одна вікторина. «Зрозуміло» → S1."
     },
     {
       "id": "S1",

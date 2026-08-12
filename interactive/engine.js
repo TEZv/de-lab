@@ -1763,6 +1763,35 @@
     return { headers, rows };
   }
 
+  /** Infer AlaSQL column type from CSV cell strings (was always STRING → MIN/is_active=1 broke). */
+  function inferCsvColumnTypes(headers, rows) {
+    const types = {};
+    headers.forEach((h) => {
+      const vals = rows.map((r) => r[h]).filter((v) => v !== '' && v != null);
+      if (vals.length && vals.every((v) => /^-?\d+$/.test(String(v)))) types[h] = 'INT';
+      else if (vals.length && vals.every((v) => /^-?\d+(\.\d+)?$/.test(String(v)))) types[h] = 'FLOAT';
+      else types[h] = 'STRING';
+    });
+    return types;
+  }
+
+  function coerceCsvRow(row, types) {
+    const out = {};
+    Object.keys(row).forEach((h) => {
+      const raw = row[h];
+      if (types[h] === 'INT') out[h] = raw === '' || raw == null ? null : Number.parseInt(raw, 10);
+      else if (types[h] === 'FLOAT') out[h] = raw === '' || raw == null ? null : Number.parseFloat(raw);
+      else out[h] = raw;
+    });
+    return out;
+  }
+
+  function sqlLiteral(value, type) {
+    if (value === null || value === undefined || value === '') return 'NULL';
+    if (type === 'INT' || type === 'FLOAT') return String(value);
+    return JSON.stringify(String(value));
+  }
+
   function mountCsvLab(root, level, onComplete, opts) {
     mountMissionBrief(root, level);
     const { headers, rows } = parseCsv(level.csv);
@@ -1798,26 +1827,49 @@
     feedback.className = 'pl-feedback';
 
     if (level.mode === 'sql' && global.alasql) {
+      const colTypes = inferCsvColumnTypes(headers, rows);
+      const typedRows = rows.map((r) => coerceCsvRow(r, colTypes));
       const tip = document.createElement('p');
       tip.className = 'pl-tip';
-      tip.textContent = 'Напиши SQL до таблиці data (як у DataCamp-лабі). Приклад: SELECT COUNT(*) FROM data';
+      tip.textContent = level.sqlTip
+        || 'Таблиця data. Числа — INT (is_active=1 ок). AlaSQL: без ROW_NUMBER/OVER — JOIN + MIN.';
       const ta = document.createElement('textarea');
       ta.className = 'pl-sql-input';
-      ta.rows = 5;
+      ta.rows = 10;
+      const starter = level.sqlStarter || level.sqlPlaceholder || 'SELECT ... FROM data';
       ta.placeholder = level.sqlPlaceholder || 'SELECT ... FROM data';
+      ta.value = level.sqlStarter || level.sqlPlaceholder || '';
+      const btnRow = document.createElement('div');
+      btnRow.className = 'pl-csv-actions';
+      btnRow.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;';
       const run = document.createElement('button');
       run.type = 'button';
       run.textContent = 'Run SQL';
+      const fill = document.createElement('button');
+      fill.type = 'button';
+      fill.className = 'pl-btn-secondary';
+      fill.textContent = level.sqlFillLabel || 'Вставити робочий JOIN';
+      fill.addEventListener('click', () => {
+        ta.value = starter;
+        feedback.textContent = 'Вставлено JOIN-патерн (без ROW_NUMBER). Натисни Run SQL.';
+      });
       const out = document.createElement('pre');
       out.className = 'pl-sql-out';
       run.addEventListener('click', () => {
         try {
+          let sql = String(ta.value || '').trim();
+          let swappedFromWindow = false;
+          if (/\bROW_NUMBER\s*\(|\bOVER\s*\(/i.test(sql) && starter) {
+            ta.value = starter;
+            sql = starter;
+            swappedFromWindow = true;
+          }
           global.alasql('DROP TABLE IF EXISTS data');
-          global.alasql(`CREATE TABLE data (${headers.map((h) => `[${h}] STRING`).join(',')})`);
-          rows.forEach((r) => {
-            global.alasql('INSERT INTO data VALUES (' + headers.map((h) => JSON.stringify(r[h] ?? '')).join(',') + ')');
+          global.alasql(`CREATE TABLE data (${headers.map((h) => `[${h}] ${colTypes[h]}`).join(',')})`);
+          typedRows.forEach((r) => {
+            global.alasql('INSERT INTO data VALUES (' + headers.map((h) => sqlLiteral(r[h], colTypes[h])).join(',') + ')');
           });
-          const res = global.alasql(ta.value);
+          const res = global.alasql(sql);
           out.textContent = JSON.stringify(res, null, 2);
           const expected = level.expectedJson ? JSON.parse(level.expectedJson) : level.expected;
           let ok = false;
@@ -1830,17 +1882,35 @@
           if (level.check === 'rowcount') {
             ok = Array.isArray(res) && res.length === Number(level.expected);
           }
-          feedback.textContent = ok ? `✅ ${level.success || 'Вибірка вірна!'}` : '❌ Результат ще не той — порівняй з питанням.';
+          if (level.check === 'sku_set' && Array.isArray(expected)) {
+            const col = level.skuColumn || 'sku_id';
+            const got = new Set((Array.isArray(res) ? res : []).map((r) => String(r[col])));
+            ok = expected.length === got.size && expected.every((id) => got.has(String(id)));
+          }
           if (ok) {
+            feedback.textContent = swappedFromWindow
+              ? `✅ ${level.success || 'Вибірка вірна!'} (підмінила ROW_NUMBER → JOIN для цього лабу)`
+              : `✅ ${level.success || 'Вибірка вірна!'}`;
             toast(root, 'CSV lab passed', true);
             finish(onComplete, level);
+          } else {
+            feedback.textContent = swappedFromWindow
+              ? 'Підмінила ROW_NUMBER на JOIN, але результат ще не той — натисни Run SQL ще раз.'
+              : '❌ Результат ще не той — порівняй з питанням.';
           }
         } catch (err) {
-          out.textContent = String(err.message || err);
-          feedback.textContent = '⚠️ SQL error — прав синтаксис.';
+          const msg = String(err.message || err);
+          out.textContent = msg;
+          if (/got 'OVER'|ROW_NUMBER|OVER/i.test(msg) && starter) {
+            ta.value = starter;
+            feedback.textContent = 'ROW_NUMBER з K4 не підтримується тут. У полі вже JOIN — натисни Run SQL.';
+          } else {
+            feedback.textContent = '⚠️ SQL error — у цьому лабі немає window-функцій; натисни «Вставити робочий JOIN».';
+          }
         }
       });
-      wrap.append(tip, ta, run, out, feedback);
+      btnRow.append(run, fill);
+      wrap.append(tip, ta, btnRow, out, feedback);
     } else {
       const input = document.createElement('input');
       input.className = 'pl-answer-input';

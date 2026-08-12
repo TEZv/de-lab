@@ -1,136 +1,82 @@
 {
   "id": "10-interview-company-types",
-  "title": "Company types & interview differences",
-  "subtitle": "Anchors on the Map first → then Match with lines. Not a blind quiz.",
+  "title": "Systems & constraints · context map",
+  "subtitle": "The same engineering primitive behaves differently under different load, latency, and risk.",
   "levels": [
+    {
+      "id": "C-start",
+      "type": "theory",
+      "tag": "Why",
+      "title": "Context changes design",
+      "instruction": "This is not an employer map. It trains transfer across systems.",
+      "storyEmoji": "🧭",
+      "story": "Define volume, latency, correctness, privacy, and recovery constraints before choosing technology.",
+      "given": {
+        "label": "Decision order",
+        "note": "Do not begin with a tool name.",
+        "code": "1) workload and grain\n2) invariants\n3) failure modes\n4) SLO / constraints\n5) design and trade-offs",
+        "expect": "requirements drive the solution"
+      },
+      "note": "Domains are synthetic and unrelated to vacancies or internal employer tests."
+    },
     {
       "id": "C0",
       "type": "company_map",
       "tag": "Map",
-      "title": "5 archetypes where DE / AE work",
-      "intro": "Five portals around the crystal. Each has a Sigil and a Hook — memorize the look, do not read walls of text. Click = open portal.",
-      "completeHint": "All Sigils lit. On Match — same colors and arrows.",
+      "title": "Five system contexts",
+      "intro": "Open every context. Look for the defining constraint, not an industry label.",
+      "completeHint": "All contexts opened. Now connect each workload to its primary engineering focus.",
       "types": [
-        {
-          "themeId": "product",
-          "orbit": 0,
-          "name": "Product / Mobile",
-          "sigil": "LTV",
-          "hook": "Subscription → Cohort → LTV",
-          "oneLiner": "Subscriptions, UA, Cohorts",
-          "focusChip": "Product metrics + SQL/Pandas",
-          "day": "Marketing/billing ETL, marts for Product/UA, event data quality.",
-          "interview": "SQL windows + Pandas; “explain the metric” case; sometimes Airflow/dbt in conversation.",
-          "stack": "BQ/Snowflake, dbt, Airflow, Amplitude/AppsFlyer, Tableau/Looker"
-        },
-        {
-          "themeId": "market",
-          "orbit": 1,
-          "name": "Marketplace",
-          "sigil": "JOIN",
-          "hook": "1 order → N rows",
-          "oneLiner": "Catalog, Sellers, Logistics",
-          "focusChip": "JOIN cardinality + order statuses",
-          "day": "Order facts, delivery statuses, SEO/ads spend, antifraud slices.",
-          "interview": "JOIN traps 1:N, dedup, SCD “order status”, attention SQL.",
-          "stack": "Postgres/BQ, Kafka sometimes, dbt, BI"
-        },
-        {
-          "themeId": "media",
-          "orbit": 2,
-          "name": "Media / Content",
-          "sigil": "CLEAN",
-          "hook": "Dirty logs → clean report",
-          "oneLiner": "Reach, Ad inventory",
-          "focusChip": "Cleaning large datasets + Reporting",
-          "day": "Parsing/cleaning huge logs, performance dashboards, reproducible Reporting.",
-          "interview": "Python Cleaning, SQL aggregates, sometimes “explain the report pipeline”.",
-          "stack": "Python, SQL, Power BI/Looker, Sheets/Apps Script"
-        },
-        {
-          "themeId": "consult",
-          "orbit": 3,
-          "name": "Consulting / IoT",
-          "sigil": "LIVE",
-          "hook": "Problem wording = half the answer",
-          "oneLiner": "PoC → Prod, sensors nearby",
-          "focusChip": "Live coding + read the prompt carefully",
-          "day": "Fast client pipelines, DQ, features for DS, docs.",
-          "interview": "Live SQL/Python + modeling + logic; sometimes stats/A-B base; watch wording.",
-          "stack": "Python, SQL, DWH, Tableau, sometimes stream"
-        },
-        {
-          "themeId": "fintech",
-          "orbit": 4,
-          "name": "Fintech",
-          "sigil": "DEDUP",
-          "hook": "Same payment twice = trouble",
-          "oneLiner": "Transactions, Risk, Reconciliation",
-          "focusChip": "Accuracy, dedup, idempotency",
-          "day": "Idempotency, payment dedup, Reconciliation, audit trails.",
-          "interview": "SQL precision, edge cases, sometimes soft on ownership/compliance.",
-          "stack": "SQL, Python, DWH, monitoring, strict DQ"
-        }
+        { "themeId": "product", "orbit": 0, "name": "Event analytics", "sigil": "LATE", "hook": "event time ≠ arrival time", "oneLiner": "High volume, late data, mutable identity", "focusChip": "Event-time semantics + dedupe", "day": "Event contracts, identity stitching, freshness, sessionization, and replay.", "interview": "Explain watermarks, late arrivals, dedupe keys, and count reconciliation.", "stack": "Object storage, warehouse, orchestrator, optional stream processor" },
+        { "themeId": "market", "orbit": 1, "name": "Commerce graph", "sigil": "GRAIN", "hook": "1 order → N items → M payments", "oneLiner": "Many entities and mutable status", "focusChip": "Grain + JOIN cardinality", "day": "Orders, items, payments, refunds, status history, and reconciliation.", "interview": "Defend fact grain, bridges, SCD policy, and the revenue formula.", "stack": "Operational DB, CDC/batch ingest, warehouse, transformation layer" },
+        { "themeId": "media", "orbit": 2, "name": "Semi-structured content", "sigil": "DRIFT", "hook": "payload changes faster than the mart", "oneLiner": "Dirty logs, schema drift, reprocessing", "focusChip": "Contracts + quarantine", "day": "Parsing, schema evolution, rejected rows, and reproducible reporting.", "interview": "Explain permissive ingest, typed publish, backfills, and silent-loss detection.", "stack": "Files/queues, object storage, Python/SQL, catalog and DQ" },
+        { "themeId": "consult", "orbit": 3, "name": "Device telemetry", "sigil": "OOO", "hook": "offline devices report later", "oneLiner": "Out-of-order data, bursty load, device identity", "focusChip": "Ordering + replay + retention", "day": "Buffering, event-time windows, dead letters, and hot/cold storage.", "interview": "Justify ordering guarantees, retention, replay scope, and backpressure.", "stack": "Broker, stream/batch processing, time-series or analytical store" },
+        { "themeId": "fintech", "orbit": 4, "name": "Money movement", "sigil": "EXACT", "hook": "a retry must not double a payment", "oneLiner": "Correctness, audit, reconciliation", "focusChip": "Idempotency + audit trail", "day": "Immutable ledger events, retries, compensations, and access controls.", "interview": "Explain idempotency keys, source of truth, reconciliation, and recovery.", "stack": "Transactional store, event log, warehouse, strict DQ and monitoring" }
       ]
     },
     {
       "id": "C1",
       "type": "match_pairs",
       "tag": "Match",
-      "title": "What does screening focus on?",
-      "instruction": "Do not guess: lock pairs first (like on the Map), then connect — lines appear.",
+      "title": "Workload → engineering focus",
+      "instruction": "Connect each context to the risk that shapes its design.",
       "studyFirst": true,
-      "studyIntro": "<strong>Step 1 · Sigils.</strong> Same colors and hooks as on the atlas. Say each row aloud — then Match with lines.",
-      "studyCta": "Locked in · start Match with lines",
-      "matchTip": "Left = company type → right = focus. Correct pair gets color and a line. A miss does not clear the left pick.",
+      "studyIntro": "<strong>Step 1.</strong> State the primary invariant for each context.",
+      "studyCta": "Understood · start matching",
+      "matchTip": "Workload on the left, primary focus on the right.",
       "pairs": [
-        { "themeId": "product", "left": "Product / Mobile", "right": "Product metrics + SQL/Pandas" },
-        { "themeId": "market", "left": "Marketplace", "right": "JOIN cardinality + order statuses" },
-        { "themeId": "media", "left": "Media / Content", "right": "Cleaning large datasets + Reporting" },
-        { "themeId": "consult", "left": "Consulting / IoT", "right": "Live coding + read the prompt carefully" },
-        { "themeId": "fintech", "left": "Fintech", "right": "Accuracy, dedup, idempotency" }
+        { "themeId": "product", "left": "Event analytics", "right": "Event-time semantics + dedupe" },
+        { "themeId": "market", "left": "Commerce graph", "right": "Grain + JOIN cardinality" },
+        { "themeId": "media", "left": "Semi-structured content", "right": "Contracts + quarantine" },
+        { "themeId": "consult", "left": "Device telemetry", "right": "Ordering + replay + retention" },
+        { "themeId": "fintech", "left": "Money movement", "right": "Idempotency + audit trail" }
       ]
     },
     {
       "id": "C2",
       "type": "scenario",
-      "tag": "Choice",
-      "title": "Where to aim right now?",
-      "emoji": "🧭",
-      "scene": "You are close to Analytics Engineering: SQL+Python, marts, product. Which simulation track is the main one for the next month?",
+      "tag": "Design",
+      "title": "Do not start with the stack",
+      "emoji": "🧩",
+      "scene": "Device events arrive continuously. Devices can be offline for a day, the dashboard allows ten minutes of latency, and 30-day replay is required. What comes first?",
       "bestIndex": 0,
+      "mission": { "emoji": "🎯", "title": "Define semantics", "brief": "Choose technology after the contract and failure model.", "ask": "Pick the strongest first step." },
       "choices": [
-        {
-          "label": "Product/Mobile + Consulting-style live SQL as second muscle",
-          "feedback": "Best fit for your background (media/marketing → DE). Do not scatter into fintech-K8s on day one."
-        },
-        {
-          "label": "Fintech SRE / Kubernetes only from day one",
-          "feedback": "Different track. Fine later; now it is noise before AE screenings."
-        },
-        {
-          "label": "Theory only, no tables",
-          "feedback": "Boring and does not prepare for Live. Prefer CSV labs in work-sim."
-        }
+        { "label": "Define event/arrival time, dedupe key, allowed lateness, and replay contract", "feedback": "Correct. These choices shape storage, windows, state, and recovery." },
+        { "label": "Immediately choose the most popular stream processor", "feedback": "A tool does not answer ordering, late-data, or correctness questions." },
+        { "label": "Store aggregates only to reduce cost", "feedback": "Without a raw/replay layer, a 30-day backfill may be impossible." }
       ]
     },
     {
       "id": "C3",
       "type": "theory",
-      "tag": "Honestly",
-      "title": "What Gym covers / does not cover",
-      "storyEmoji": "🎒",
-      "story": "Gym = thinking rehearsal + common patterns. Not a job offer guarantee and not leaked employer tests.",
-      "flow": [
-        { "title": "Covers", "desc": "SQL windows, Pandas, layers, DQ, day-1, CSV drills" },
-        { "title": "Does not cover", "desc": "Secret employer tests, 1:1 stress without your out-loud rehearsal" },
-        { "title": "Ethics", "desc": "Only generalized/public patterns, no client brand names" }
-      ],
-      "bullets": [
-        "Do not publish or sign exercises with company names you apply to",
-        "If a specific employer was mentioned somewhere — removed",
-        "Power = explain logic, not “guess their HackerRank id”"
-      ]
+      "tag": "Transfer",
+      "title": "One pattern, different systems",
+      "storyEmoji": "🔁",
+      "story": "Strong engineers transfer primitives: grain, state, idempotency, contracts, observability, and recovery.",
+      "instruction": "For a new domain, ask about workload and invariants first.",
+      "given": { "label": "Six questions", "code": "1) What is the grain?\n2) What is the source of truth?\n3) What duplicates/late updates exist?\n4) What latency and volume?\n5) How is failure detected?\n6) How do we replay/recover?", "expect": "a defensible design" },
+      "note": "Use this map after the core stages. It tests transfer learning, not label memorization."
     }
   ]
 }

@@ -7,19 +7,19 @@
       "id": "X1",
       "type": "aim_range",
       "tag": "стріла · 1",
-      "title": "Цілишся в тип компанії",
-      "brief": "Покрути коліщатко кута й вистріли в сектор, який найкраще бʼється з AE / engineering analytics (метрики продукту, вітрини, SQL+pandas).",
+      "title": "Обери архетип сектору",
+      "brief": "Покрути коліщатко кута й вистріли в сектор — кожен = інший контекст аналітики (метрики продукту, вітрини, SQL+pandas).",
       "correctIndex": 0,
       "legend": true,
-      "hitText": "Product / Mobile — твій основний приціл зараз. Інші сектори — побочні треки.",
-      "missText": "Можна пізніше, але не як main quest цього місяця.",
+      "hitText": "Product / Mobile — один із типових архетипів для AE. Інші сектори — теж валідні треки практики.",
+      "missText": "Будь-який сектор можна тренувати окремо; немає «єдиної правильної вакансії».",
       "sectors": [
-        { "label": "Product", "meaning": "Підписки, UA, cohorts, LTV — AE-дім." },
-        { "label": "Market", "meaning": "Marketplace — JOIN/статуси; корисно, не primary." },
-        { "label": "Media", "meaning": "Медіа-логи — твій бекграунд плюс, як доповнення." },
-        { "label": "IoT/Cons", "meaning": "Consulting/IoT — live+уважність; другий мʼяз." },
-        { "label": "Fintech", "meaning": "Payments — точність/dedup; інший пріоритет зараз." },
-        { "label": "Random", "meaning": "Стріляти навмання без карти — програш стратегії." }
+        { "label": "Product", "meaning": "Підписки, UA, cohorts, LTV — типовий AE-контекст." },
+        { "label": "Market", "meaning": "Marketplace — JOIN/статуси; корисний архетип." },
+        { "label": "Media", "meaning": "Медіа-логи — інший grain і volume." },
+        { "label": "IoT/Cons", "meaning": "Consulting/IoT — live+уважність." },
+        { "label": "Fintech", "meaning": "Payments — точність/dedup." },
+        { "label": "Random", "meaning": "Без карти секторів — слабша стратегія навчання." }
       ]
     },
     {

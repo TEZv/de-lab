@@ -8,7 +8,7 @@
       "type": "theory",
       "tag": "📥 · карта",
       "title": "Full vs incremental",
-      "instruction": "На Middle DE: «як оновлюєш mart щодня без повного reload?»",
+      "instruction": "Системне питання: «як оновлюєш mart щодня без повного reload?»",
       "flow": [
         {
           "title": "Read watermark",

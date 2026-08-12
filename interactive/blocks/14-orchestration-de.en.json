@@ -363,7 +363,7 @@
       "type": "whats_wrong",
       "tag": "⚙️ · 5/7",
       "title": "What's wrong with this DAG?",
-      "instruction": "Junior added DAG to prod — thousands of backfill runs appear.",
+      "instruction": "A DAG was deployed with an old start_date — thousands of backfill runs appear.",
       "mission": {
         "emoji": "🔥",
         "title": "Code review",

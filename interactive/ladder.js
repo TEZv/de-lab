@@ -103,7 +103,7 @@
       titleEn: 'Modeling / warehouse',
       skill: 'modeling',
       mode: 'theory',
-      blocks: ['04-theory-data-ae', '05-alive-ae', '11-interview-skills-universal'],
+      blocks: ['04-theory-data-ae', '05-alive-ae', '11-interview-skills-universal', '10-interview-company-types'],
     },
     {
       n: 4,

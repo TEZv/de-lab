@@ -388,7 +388,7 @@
       "type": "whats_wrong",
       "tag": "⚙️ · 5/7",
       "title": "Що не так у DAG?",
-      "instruction": "Junior додав DAG у prod — раптом тисячі backfill runs.",
+      "instruction": "DAG задеплоїли з давнім start_date — раптом зʼявилися тисячі backfill runs.",
       "mission": {
         "emoji": "🔥",
         "title": "Code review",

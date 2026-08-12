@@ -1,6 +1,6 @@
 # Senior Analytics Engineer — Additions
 
-> **Secondary track** for Genesis / product companies hiring **Analytics Engineer**. Your **primary north star** for higher DE comp: [`05-Senior-DE-Additions.md`](05-Senior-DE-Additions.md) + [`AE-vs-DE.md`](AE-vs-DE.md).
+> **Secondary track** for **Analytics Engineer** / product metrics roles. Your **primary north star** for DE ownership: [`05-Senior-DE-Additions.md`](05-Senior-DE-Additions.md) + [`AE-vs-DE.md`](AE-vs-DE.md).
 
 Senior AE roles often require 3+ years and 2+ years of dbt. Horizon: **9–12 months** if you parallel lab + sprint.
 

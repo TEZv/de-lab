@@ -1,75 +1,91 @@
 {
   "id": "10-interview-company-types",
-  "title": "Типи компаній і відмінності техінтервʼю",
-  "subtitle": "Спочатку якорі в карті → потім Матч зі стрілами. Не вікторина на вгадування.",
+  "title": "Systems & constraints · карта контекстів",
+  "subtitle": "Один інженерний принцип поводиться по-різному під різним навантаженням, latency та risk.",
   "levels": [
+    {
+      "id": "C-start",
+      "type": "theory",
+      "tag": "Навіщо",
+      "title": "Контекст змінює дизайн",
+      "instruction": "Це не карта роботодавців. Це тренування переносу знань між системами.",
+      "storyEmoji": "🧭",
+      "story": "Спочатку визнач обмеження: volume, latency, correctness, privacy та recovery. Лише потім обирай технологію.",
+      "given": {
+        "label": "Порядок рішення",
+        "note": "Не починай із назви tool.",
+        "code": "1) workload і grain\n2) invariants\n3) failure modes\n4) SLO / constraints\n5) design і trade-offs",
+        "expect": "рішення випливає з вимог"
+      },
+      "note": "Домени синтетичні й не прив’язані до вакансій або внутрішніх тестів."
+    },
     {
       "id": "C0",
       "type": "company_map",
       "tag": "Карта",
-      "title": "5 архетипів, де працює DE / AE",
-      "intro": "П’ять порталів навколо кристала. Кожен має Сигіл і Гачок — запам’ятай їх на вигляд, не читай простині. Клік = відкрити портал.",
-      "completeHint": "Усі Сигіли запалені. На «Матч» — ті самі кольори й стрілки.",
+      "title": "П’ять системних контекстів",
+      "intro": "Відкрий усі контексти. Шукай не назву індустрії, а головне обмеження системи.",
+      "completeHint": "Усі контексти відкриті. Далі з’єднай workload із головним engineering focus.",
       "types": [
         {
           "themeId": "product",
           "orbit": 0,
-          "name": "Product / Mobile",
-          "sigil": "LTV",
-          "hook": "Підписка → Cohort → LTV",
-          "oneLiner": "Підписки, UA, Cohorts",
-          "focusChip": "Метрики продукту + SQL/Pandas",
-          "day": "ETL маркетингу/білінгу, вітрини для Product/UA, Data quality подій.",
-          "interview": "SQL windows + Pandas; кейс «поясни метрику»; інколи Airflow/dbt на словах.",
-          "stack": "BQ/Snowflake, dbt, Airflow, Amplitude/AppsFlyer, Tableau/Looker"
+          "name": "Event analytics",
+          "sigil": "LATE",
+          "hook": "event time ≠ arrival time",
+          "oneLiner": "Великий потік, late data, mutable identity",
+          "focusChip": "Event-time semantics + dedupe",
+          "day": "Контракти подій, identity stitching, freshness, sessionization і replay.",
+          "interview": "Поясни watermark, late arrivals, dedupe key та спосіб reconcile-ити counts.",
+          "stack": "Object storage, warehouse, orchestrator, optional stream processor"
         },
         {
           "themeId": "market",
           "orbit": 1,
-          "name": "Marketplace",
-          "sigil": "JOIN",
-          "hook": "1 замовлення → N рядків",
-          "oneLiner": "Каталог, Sellers, Logistics",
-          "focusChip": "JOIN cardinality + статуси замовлень",
-          "day": "Факти замовлень, статуси доставок, SEO/ads spend, антифрод-зрізи.",
-          "interview": "JOIN-пастки 1:N, дедуп, SCD «статус замовлення», SQL на уважність.",
-          "stack": "Postgres/BQ, Kafka інколи, dbt, BI"
+          "name": "Commerce graph",
+          "sigil": "GRAIN",
+          "hook": "1 order → N items → M payments",
+          "oneLiner": "Багато сутностей і mutable status",
+          "focusChip": "Grain + JOIN cardinality",
+          "day": "Orders, items, payments, refunds, status history і reconciliation.",
+          "interview": "Захисти grain facts, many-to-many bridge, SCD policy та revenue formula.",
+          "stack": "Operational DB, CDC/batch ingest, warehouse, transformation layer"
         },
         {
           "themeId": "media",
           "orbit": 2,
-          "name": "Media / Content",
-          "sigil": "CLEAN",
-          "hook": "Грязні логи → чистий звіт",
-          "oneLiner": "Охоплення, Ad inventory",
-          "focusChip": "Cleaning великих датасетів + Reporting",
-          "day": "Парсинг/очистка великих логів, дашборди перформансу, reproducible Reporting.",
-          "interview": "Python Cleaning, SQL агрегації, інколи «поясни пайплайн звіту».",
-          "stack": "Python, SQL, Power BI/Looker, Sheets/Apps Script"
+          "name": "Semi-structured content",
+          "sigil": "DRIFT",
+          "hook": "payload змінюється швидше за mart",
+          "oneLiner": "Dirty logs, schema drift, reprocessing",
+          "focusChip": "Contracts + quarantine",
+          "day": "Parsing, schema evolution, rejected rows, reproducible reporting.",
+          "interview": "Поясни permissive ingest, typed publish, backfill і контроль тихих втрат.",
+          "stack": "Files/queues, object storage, Python/SQL, catalog and DQ"
         },
         {
           "themeId": "consult",
           "orbit": 3,
-          "name": "Consulting / IoT",
-          "sigil": "LIVE",
-          "hook": "Умова задачі = половина відповіді",
-          "oneLiner": "PoC → Prod, сенсори поруч",
-          "focusChip": "Live coding + уважність до умови",
-          "day": "Швидкі пайплайни під клієнта, DQ, фічі для DS, доки.",
-          "interview": "Live SQL/Python + modeling + логіка; інколи stats/A-B base; уважність до формулювань.",
-          "stack": "Python, SQL, DWH, Tableau, інколи stream"
+          "name": "Device telemetry",
+          "sigil": "OOO",
+          "hook": "пристрій офлайн, дані приходять пізніше",
+          "oneLiner": "Out-of-order, bursty load, device identity",
+          "focusChip": "Ordering + replay + retention",
+          "day": "Buffering, event-time windows, dead-letter handling, hot/cold storage.",
+          "interview": "Обґрунтуй ordering guarantee, retention, replay scope і backpressure.",
+          "stack": "Broker, stream/batch processing, time-series or analytical store"
         },
         {
           "themeId": "fintech",
           "orbit": 4,
-          "name": "Fintech",
-          "sigil": "DEDUP",
-          "hook": "Два рази той самий платіж = біда",
-          "oneLiner": "Транзакції, Risk, Reconciliation",
-          "focusChip": "Точність, дедуп, ідемпотентність",
-          "day": "Ідемпотентність, дедуп платежів, Reconciliation, аудит слідів.",
-          "interview": "SQL точність, edge cases, інколи soft на ownership/compliance.",
-          "stack": "SQL, Python, DWH, моніторинг, строгий DQ"
+          "name": "Money movement",
+          "sigil": "EXACT",
+          "hook": "повтор запиту не повинен подвоїти платіж",
+          "oneLiner": "Correctness, audit, reconciliation",
+          "focusChip": "Idempotency + audit trail",
+          "day": "Immutable ledger events, retries, compensations, access controls.",
+          "interview": "Поясни idempotency key, source of truth, reconciliation та recovery.",
+          "stack": "Transactional store, event log, warehouse, strict DQ and monitoring"
         }
       ]
     },
@@ -77,65 +93,63 @@
       "id": "C1",
       "type": "match_pairs",
       "tag": "Матч",
-      "title": "Який фокус скрінінгу?",
-      "instruction": "Не вгадуй: спочатку закріпи пари (як на карті), потім зʼєднай — зʼявляться лінії.",
+      "title": "Workload → engineering focus",
+      "instruction": "З’єднай контекст із ризиком, який визначає дизайн.",
       "studyFirst": true,
-      "studyIntro": "<strong>Крок 1 · Сигіли.</strong> Ті самі кольори й гачки, що на атласі. Проговори кожен рядок — потім Матч із лініями.",
-      "studyCta": "Закарбувала · почати Матч зі стрілами",
-      "matchTip": "Ліворуч тип компанії → праворуч фокус. Вірна пара фарбується й малюється лінія. Помилка не скидає лівий вибір.",
+      "studyIntro": "<strong>Крок 1.</strong> Проговори головний invariant кожного контексту.",
+      "studyCta": "Зрозуміла · почати Матч",
+      "matchTip": "Ліворуч workload, праворуч головний focus.",
       "pairs": [
-        { "themeId": "product", "left": "Product / Mobile", "right": "Метрики продукту + SQL/Pandas" },
-        { "themeId": "market", "left": "Marketplace", "right": "JOIN cardinality + статуси замовлень" },
-        { "themeId": "media", "left": "Media / Content", "right": "Cleaning великих датасетів + Reporting" },
-        { "themeId": "consult", "left": "Consulting / IoT", "right": "Live coding + уважність до умови" },
-        { "themeId": "fintech", "left": "Fintech", "right": "Точність, дедуп, ідемпотентність" }
+        { "themeId": "product", "left": "Event analytics", "right": "Event-time semantics + dedupe" },
+        { "themeId": "market", "left": "Commerce graph", "right": "Grain + JOIN cardinality" },
+        { "themeId": "media", "left": "Semi-structured content", "right": "Contracts + quarantine" },
+        { "themeId": "consult", "left": "Device telemetry", "right": "Ordering + replay + retention" },
+        { "themeId": "fintech", "left": "Money movement", "right": "Idempotency + audit trail" }
       ]
     },
     {
       "id": "C2",
       "type": "scenario",
-      "tag": "Вибір",
-      "title": "Куди цілитись тобі зараз?",
-      "emoji": "🧭",
-      "scene": "Ти близька до Analytics Engineering / engineering analytics: SQL+Python, вітрини, продукт. Який трек симуляції логичніший як «основний» на найближчий місяць?",
+      "tag": "Design",
+      "title": "Не починай зі стеку",
+      "emoji": "🧩",
+      "scene": "Щосекунди надходять події пристроїв. Частина пристроїв буває офлайн добу, dashboard допускає 10 хвилин затримки, а replay потрібен за 30 днів. Який перший крок?",
       "bestIndex": 0,
+      "mission": {
+        "emoji": "🎯",
+        "title": "Визначити semantics",
+        "brief": "Технологію можна обрати лише після contract і failure model.",
+        "ask": "Обери найсильніший перший крок."
+      },
       "choices": [
         {
-          "label": "Product/Mobile + Consulting-style live SQL як другий мʼяз",
-          "feedback": "Найкращий fit під твій бекграунд (медіа/маркетинг → DE). Не розпорошуйся одразу на fintech-K8s."
+          "label": "Зафіксувати event-time/arrival-time, dedupe key, lateness і replay contract",
+          "feedback": "Так. Ці рішення визначать storage, windows, state і recovery."
         },
         {
-          "label": "Лише Fintech SRE / Kubernetes з першого дня",
-          "feedback": "Інший трек. Можна пізніше; зараз це зайвий шум перед AE-скрінінгами."
+          "label": "Одразу вибрати найпопулярніший stream processor",
+          "feedback": "Tool не відповідає на питання про ordering, late data і correctness."
         },
         {
-          "label": "Тільки теорія без таблиць",
-          "feedback": "Набридає і не готує до Live. Краще CSV-лаби в work-sim."
+          "label": "Зберігати лише агрегати, щоб було дешевше",
+          "feedback": "Без raw/replay шару 30-денний backfill може стати неможливим."
         }
       ]
     },
     {
       "id": "C3",
       "type": "theory",
-      "tag": "Чесно",
-      "title": "Що Gym покриває / не покриває",
-      "storyEmoji": "🎒",
-      "story": "Gym = репетиція мислення + типові патерни. Не «гарантія офера» і не злив чужих тестових.",
-      "viz": {
-        "type": "coverageSplit",
-        "yesTitle": "Покриває",
-        "noTitle": "Не покриває",
-        "yes": ["SQL windows", "Pandas", "layers", "DQ", "day-1", "CSV drills"],
-        "no": ["Секретні тести роботодавця", "Стрес 1:1 без репетиції вголос", "Бренди замовників"]
+      "tag": "Transfer",
+      "title": "Один шаблон, різні системи",
+      "storyEmoji": "🔁",
+      "story": "Сильний інженер переносить primitives: grain, state, idempotency, contracts, observability і recovery.",
+      "instruction": "Для нового домену спочатку запитай про workload і invariants.",
+      "given": {
+        "label": "Шість питань",
+        "code": "1) Який grain?\n2) Що є source of truth?\n3) Які duplicates/late updates можливі?\n4) Який latency і volume?\n5) Як detect failure?\n6) Як replay/recover?",
+        "expect": "design, який можна захистити"
       },
-      "flow": [
-        { "title": "Етика", "desc": "Лише узагальнені патерни, без брендів" }
-      ],
-      "bullets": [
-        "Не публікуй і не підписуй вправи назвами компаній, куди подаєшся",
-        "Якщо десь згадувався конкретний роботодавець — прибрано",
-        "Сила = пояснити логіку, не «вгадати їхній HackerRank id»"
-      ]
+      "note": "Цю карту проходь після core stages: вона перевіряє transfer learning, а не запам’ятовування назв."
     }
   ]
 }

@@ -8,7 +8,7 @@
       "type": "theory",
       "tag": "🛡️ · map",
       "title": "Governance without bureaucracy",
-      "instruction": "Senior DE: not only ETL — what breaks at 3 AM and who knows what changed.",
+      "instruction": "Production thinking: not only ETL — what breaks at 3 AM and who knows what changed.",
       "vizs": [
         {
           "type": "dqGrid",
@@ -247,7 +247,7 @@
       "choices": [
         {
           "label": "Runbook: check DAG run / logs → last successful transform → STG vs mart rowcount → escalate with timeline",
-          "feedback": "Structured triage — Senior expectation."
+          "feedback": "Structured triage is a mark of reliable operations."
         },
         {
           "label": "Silent rerun without documenting",

@@ -113,6 +113,25 @@
           "feedback": "Overkill. Спочатку локалізуй точку розриву."
         }
       ]
+    },
+    {
+      "id": "E4",
+      "type": "scenario",
+      "tag": "silent failure",
+      "title": "The DAG is green, data is missing",
+      "emoji": "🔎",
+      "scene": "Every task succeeded, but view volume fell by 40%. No code raised an error. Which control is strongest?",
+      "bestIndex": 0,
+      "choices": [
+        {
+          "label": "A volume/freshness SLI reconciling source → staging → mart with an expected range",
+          "feedback": "Correct. Operational success is not data correctness."
+        },
+        {
+          "label": "Alert on DAG exit code only",
+          "feedback": "Exit codes cannot see silent loss or an overly aggressive filter."
+        }
+      ]
     }
   ]
 }

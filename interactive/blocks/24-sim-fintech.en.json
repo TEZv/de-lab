@@ -119,6 +119,25 @@
           "feedback": "Подвійний GMV / розʼїзд reconciliation."
         }
       ]
+    },
+    {
+      "id": "F4",
+      "type": "scenario",
+      "tag": "reconcile",
+      "title": "Warehouse and ledger disagree",
+      "emoji": "⚖️",
+      "scene": "The ledger has 1,000 successful payments while the mart has 998. What is the strongest first step?",
+      "bestIndex": 0,
+      "choices": [
+        {
+          "label": "Compare IDs and amounts by control slices, find missing/extra IDs, and inspect the ingest watermark",
+          "feedback": "Correct. Reconciliation localizes the break without rewriting the source of truth."
+        },
+        {
+          "label": "Insert two rows manually into the mart",
+          "feedback": "A manual patch hides the cause and breaks the audit trail."
+        }
+      ]
     }
   ]
 }

@@ -161,7 +161,7 @@
       "type": "match_pairs",
       "tag": "🌊 · 1/7",
       "title": "MATCH · stream + Mongo",
-      "instruction": "Tea-time terms for Middle/Senior DE.",
+      "instruction": "Key terms for working with streaming and NoSQL systems.",
       "pairs": [
         {
           "left": "Kafka topic",

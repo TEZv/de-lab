@@ -1,24 +1,36 @@
-# 📊 Data Engineering Lab — Hands-On Practice
+# Data Engineering Lab
 
-> **Made in Ukraine** 🇺🇦 | Created by [TEZv](https://github.com/TEZv)
+Практичне середовище для переходу від SQL/Python foundations до проєктування, побудови та експлуатації data systems.
 
-A hands-on repository for learning Data Engineering: from SQL to dbt, from Python ETL to BigQuery and interview prep.
+Це не збірка задач під конкретну вакансію. Навчання організоване як послідовність capabilities:
 
-Inspired by [devops-lab](https://github.com/TEZv/devops-lab): quest format, career levels, progress tracker, interview sprint.
+```text
+Foundation → Transform → Model → Pipeline → Operate → System → Defend
+```
 
-**North star:** Data Engineering with product analytics sense — see [CAREER-LEVELS.md](CAREER-LEVELS.md) and [AE-vs-DE.md](interview-sprint/AE-vs-DE.md).
+## З чого почати
 
-## What's Included
+1. Відкрий **[PROGRAM.md](PROGRAM.md)** — єдиний канон порядку навчання.
+2. Обери поточний етап і виконай відповідний sprint у **[CHALLENGES.md](CHALLENGES.md)**.
+3. Використовуй **[interactive](interactive/README.md)** для коротких drills перед build/failure tasks.
+4. Переходь далі лише після artifact + failure drill + exit gate.
 
-- **SQL** — window functions, CTEs, optimization
-- **Python** — pandas, pytest, ETL scripts
-- **dbt** — models, tests, incremental loads
-- **BigQuery** — partitioning, cost control
-- **Interview Sprint** — 30-day technical interview track
+## Learning surfaces
 
-## Getting Started
+| Surface | Для чого |
+|---|---|
+| [PROGRAM.md](PROGRAM.md) | логічний маршрут, artifacts і gates |
+| [CHALLENGES.md](CHALLENGES.md) | основні лабораторні спринти |
+| [interactive/](interactive/README.md) | короткі drills, simulations, progress |
+| [sql/](sql/README.md) | schema/seed і SQL workspace |
+| [python/](python/README.md) | ETL/Python workspace і tests |
+| [dbt/](dbt/README.md) | transformation/modeling layer |
+| [bigquery/](bigquery/README.md) | partitioning, cost і backfill notes |
+| [portfolio/](portfolio/README.md) | оформлення фінального system case |
 
-### Option A — Local (recommended)
+`CAREER-LEVELS.md`, `SPOT-CHECK.md` та `interview-sprint/` — довідковий архів, не альтернативна програма.
+
+## Local setup
 
 ```bash
 git clone https://github.com/TEZv/de-lab.git
@@ -29,33 +41,13 @@ source .venv/bin/activate
 pip install -r python/requirements.txt
 ```
 
-Open **[CHALLENGES.md](CHALLENGES.md)** — Level 1, Challenge 1.1.
+Ініціалізація SQL workspace:
 
-### Option B — GitHub Codespaces
-
-1. Open this repository on GitHub
-2. Click **Code** → **Codespaces** → **Create codespace**
-3. Wait ~2 minutes for the environment to build
-4. Ready — Python + DuckDB are available in the terminal
-
-## Structure
-
-```
-de-lab/
-├── .devcontainer/       # Codespace configuration
-├── interactive/         # 🏋️ Interview Gym (drag ____ / whats-wrong / theory)
-├── sql/                 # Schema + seed data for DuckDB
-├── python/              # ETL exercises, pytest
-├── dbt/                 # dbt project (after Level 3)
-├── bigquery/            # BQ notes + cost checklist
-├── interview-sprint/    # 30-day interview prep (+ AE vs DE guide)
-├── portfolio/           # Pet project template
-├── CAREER-LEVELS.md     # Intern → Senior badges
-├── SPOT-CHECK.md        # 🔍 "Something's off" — correctness traps (no peeking)
-└── CHALLENGES.md        # 🎮 Main quest
+```bash
+python sql/init_db.py
 ```
 
-### Interview Gym (local UI)
+Запуск Gym:
 
 ```bash
 cd interactive
@@ -63,45 +55,21 @@ python -m http.server 8770
 # http://127.0.0.1:8770/
 ```
 
-SQL×10 · Python×10 · Theory/AE — see `interactive/README.md`.
+Live Gym: https://de-lab-interview-gym.web.app
 
-**Live:** https://de-lab-interview-gym.web.app (Firebase Hosting)
+## Content standard
 
-**Redeploy:**
-```bash
-cd interactive
-# Firebase (поточний прод)
-npx firebase-tools deploy --only hosting:de-lab-interview-gym --project earning-app-bytezv
-# або Vercel: Root Directory = interactive (потрібен активний `vercel login`)
-```
-## Challenges
+- build task + failure task + evidence of completion;
+- явні grain, contracts, invariants і ownership;
+- vendor-neutral problem framing;
+- жодних leaked employer tests або employer fingerprints;
+- multiple choice/drag/match — лише розминка;
+- фінал етапу — відтворюваний артефакт і захист trade-offs.
 
-👉 **[CHALLENGES.md](CHALLENGES.md)** — 18+ hands-on challenges from beginner to interview-ready, with questions to think about and a progress tracker.
+## Related lab
 
-🔍 **[SPOT-CHECK.md](SPOT-CHECK.md)** — 14 spot-the-bug challenges (`'` vs `"`, accents, `%apple` vs `%apple%`, JOINs…). Guess before you peek.
-
-Fork this repo and start practicing!
-
-## Related Labs
-
-| Repo | Focus |
-|------|-------|
-| **[de-lab](https://github.com/TEZv/de-lab)** (you are here) | SQL, Python, dbt, BigQuery, interview sprint |
-| **[devops-lab](https://github.com/TEZv/devops-lab)** | Docker, Terraform, K8s, CI/CD |
-
-## Interview Sprint
-
-Parallel track for technical interviews — **DE primary**, AE secondary:
-
-- [`interview-sprint/00-README.md`](interview-sprint/00-README.md)
-- [`interview-sprint/AE-vs-DE.md`](interview-sprint/AE-vs-DE.md) — **start here**
-- [`interactive/`](interactive/) — **рівні 1–3: схема, заглушки, drag/match** (окремо від markdown-квестів)
-- [`01-SQL-Sprint-30.md`](interview-sprint/01-SQL-Sprint-30.md)
-- [`02-Python-LiveCoding.md`](interview-sprint/02-Python-LiveCoding.md)
-- [`03-Data-Modeling-Case.md`](interview-sprint/03-Data-Modeling-Case.md)
-- [`04-Senior-AE-Additions.md`](interview-sprint/04-Senior-AE-Additions.md)
-- [`05-Senior-DE-Additions.md`](interview-sprint/05-Senior-DE-Additions.md)
+[DevOps Lab](https://github.com/TEZv/devops-lab) продовжує operational частину: Linux, CI/CD, containers, IaC, Kubernetes і reliability.
 
 ## License
 
-MIT — use freely, credit the author ❤️
+MIT.

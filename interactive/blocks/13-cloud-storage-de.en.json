@@ -357,7 +357,7 @@
       "type": "whats_wrong",
       "tag": "☁️ · 3/6 · IAM",
       "title": "What's wrong with this policy?",
-      "instruction": "Classic junior DE trap on AWS.",
+      "instruction": "Classic least-privilege trap in object storage.",
       "mission": {
         "emoji": "🔐",
         "title": "Security review",

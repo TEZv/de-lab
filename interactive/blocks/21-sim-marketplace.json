@@ -65,6 +65,25 @@
       "expected": "180",
       "sqlPlaceholder": "SELECT SUM(CAST(gmv AS INT)) FROM data WHERE status='delivered'",
       "success": "GMV delivered = 180"
+    },
+    {
+      "id": "M4",
+      "type": "scenario",
+      "tag": "failure",
+      "title": "Revenue подвоївся після JOIN",
+      "emoji": "🧨",
+      "scene": "orders з’єднали з order_items і payment_attempts одним запитом. SUM(order_total) став удвічі більшим, хоча source не змінився. Що робиш першим?",
+      "bestIndex": 0,
+      "choices": [
+        {
+          "label": "Фіксую grain кожної таблиці, перевіряю cardinality й агрегую child facts до order_id перед JOIN",
+          "feedback": "Так. Спочатку повертаємо кожен child-набір до потрібного grain, потім з’єднуємо."
+        },
+        {
+          "label": "Додаю DISTINCT до фінального SELECT",
+          "feedback": "DISTINCT може приховати симптом і зламати коректні повтори; grain лишається невизначеним."
+        }
+      ]
     }
   ]
 }

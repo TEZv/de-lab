@@ -190,15 +190,15 @@
       "levelId": "S-cte-id",
       "tag": "SQL · reverse · CTE",
       "skill": "sql",
-      "difficulty": "easy",
-      "minutes": 8,
+      "difficulty": "medium",
+      "minutes": 15,
       "title": {
         "ua": "Назви концепт: тимчасовий крок у запиті",
-        "en": "Name the concept: temporary step in a query"
+        "en": "Назви концепт: тимчасовий крок у запиті"
       },
       "prompt": {
-        "ua": "Опис дії без WITH → впізнати CTE (zip_counts → CASE → SUM).",
-        "en": "Action description without WITH → recognize CTE (zip_counts → CASE → SUM)."
+        "ua": "На інтервʼю часто питають «що це?» без ключового слова. Опиши дію — впізнай CTE. · Reverse (після теорії порядку / перед window fills): опис дії → назва. Слова WITH у питанні немає.",
+        "en": "На інтервʼю часто питають «що це?» без ключового слова. Опиши дію — впізнай CTE. · Reverse (після теорії порядку / перед window fills): опис дії → назва. Слова WITH у питанні немає."
       }
     },
     {
@@ -209,15 +209,15 @@
       "levelId": "S-intersect-vs-join",
       "tag": "SQL · reverse · set",
       "skill": "sql",
-      "difficulty": "easy",
-      "minutes": 8,
+      "difficulty": "medium",
+      "minutes": 15,
       "title": {
         "ua": "Назви концепт: спільні рядки без нових колонок",
-        "en": "Name the concept: shared rows, no new columns"
+        "en": "Назви концепт: спільні рядки без нових колонок"
       },
       "prompt": {
-        "ua": "Спільні рядки, ширина та сама → INTERSECT, не INNER JOIN.",
-        "en": "Shared rows, same width → INTERSECT, not INNER JOIN."
+        "ua": "Обидва шукають «спільне», але структура результату різна. · Reverse (після CTE-id): опис результату → назва. Set ops vs JOIN.",
+        "en": "Обидва шукають «спільне», але структура результату різна. · Reverse (після CTE-id): опис результату → назва. Set ops vs JOIN."
       }
     },
     {
@@ -228,15 +228,34 @@
       "levelId": "S-part-id",
       "tag": "SQL · reverse · window",
       "skill": "sql",
-      "difficulty": "easy",
-      "minutes": 8,
+      "difficulty": "medium",
+      "minutes": 15,
       "title": {
         "ua": "Назви концепт: нумерація всередині групи",
-        "en": "Name the concept: numbering inside a group"
+        "en": "Назви концепт: нумерація всередині групи"
       },
       "prompt": {
-        "ua": "Рядки живі, rn у групі → ROW_NUMBER + PARTITION BY.",
-        "en": "Rows stay, rn inside group → ROW_NUMBER + PARTITION BY."
+        "ua": "«Нумеруємо всередині групи, рядки живі» = window, не GROUP BY. · Reverse (перед / поруч із ROW_NUMBER fills): опис → назва. Рядки НЕ стискаються в один.",
+        "en": "«Нумеруємо всередині групи, рядки живі» = window, не GROUP BY. · Reverse (перед / поруч із ROW_NUMBER fills): опис → назва. Рядки НЕ стискаються в один."
+      }
+    },
+    {
+      "id": "gym-02-sql-interview-10-S-howto",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "02-sql-interview-10",
+      "levelId": "S-howto",
+      "tag": "SQL · маршрут",
+      "skill": "modeling",
+      "difficulty": "easy",
+      "minutes": 10,
+      "title": {
+        "ua": "Як іти далі в цьому блоці",
+        "en": "Як іти далі в цьому блоці"
+      },
+      "prompt": {
+        "ua": "Ти вже пройшла карту порядку і reverse. Далі — звичайні fills з таблицями.",
+        "en": "Ти вже пройшла карту порядку і reverse. Далі — звичайні fills з таблицями."
       }
     },
     {
@@ -430,221 +449,12 @@
       }
     },
     {
-      "id": "gym-03a-python-from-zero-Z0",
-      "archetype": "universal",
-      "kind": "gym",
-      "blockId": "03a-python-from-zero",
-      "levelId": "Z0",
-      "tag": "PY0 · карта",
-      "skill": "python",
-      "difficulty": "easy",
-      "minutes": 10,
-      "title": {
-        "ua": "Що таке Python у цій лабі",
-        "en": "What Python means in this lab"
-      },
-      "prompt": {
-        "ua": "Спочатку ця драбина (Z). Потім — блок «Python drills · 10» (інтервʼю). Тут учимось читати код пальцем по таблиці.",
-        "en": "Do this staircase (Z) first. Then open «Python drills · 10» (interview). Here we read code with a finger on the table."
-      }
-    },
-    {
-      "id": "gym-03a-python-from-zero-Z1",
-      "archetype": "universal",
-      "kind": "gym",
-      "blockId": "03a-python-from-zero",
-      "levelId": "Z1",
-      "tag": "PY0 · 1",
-      "skill": "python",
-      "difficulty": "easy",
-      "minutes": 10,
-      "title": {
-        "ua": "Змінна = коробка з імʼям",
-        "en": "Variable = named box"
-      },
-      "prompt": {
-        "ua": "Шар: assignment. Поклади число в імʼя, потім додай.",
-        "en": "Layer: assignment. Put a number in a name, then add."
-      }
-    },
-    {
-      "id": "gym-03a-python-from-zero-Z2",
-      "archetype": "universal",
-      "kind": "gym",
-      "blockId": "03a-python-from-zero",
-      "levelId": "Z2",
-      "tag": "PY0 · 2",
-      "skill": "python",
-      "difficulty": "easy",
-      "minutes": 10,
-      "title": {
-        "ua": "if / else · розвилка",
-        "en": "if / else · branch"
-      },
-      "prompt": {
-        "ua": "Шар: умова. Якщо score ≥ 50 — pass, інакше fail.",
-        "en": "Layer: condition. If score ≥ 50 — pass, else fail."
-      }
-    },
-    {
-      "id": "gym-03a-python-from-zero-Z3",
-      "archetype": "universal",
-      "kind": "gym",
-      "blockId": "03a-python-from-zero",
-      "levelId": "Z3",
-      "tag": "PY0 · 3",
-      "skill": "python",
-      "difficulty": "easy",
-      "minutes": 10,
-      "title": {
-        "ua": "for · пройти список",
-        "en": "for · walk a list"
-      },
-      "prompt": {
-        "ua": "Шар: цикл for. Для кожного елемента — одна дія.",
-        "en": "Layer: for-loop. One action per element."
-      }
-    },
-    {
-      "id": "gym-03a-python-from-zero-Z4",
-      "archetype": "universal",
-      "kind": "gym",
-      "blockId": "03a-python-from-zero",
-      "levelId": "Z4",
-      "tag": "PY0 · 4",
-      "skill": "python",
-      "difficulty": "easy",
-      "minutes": 10,
-      "title": {
-        "ua": "list · індекс і довжина",
-        "en": "list · index and length"
-      },
-      "prompt": {
-        "ua": "Шар: list[i] і len. Перший елемент має індекс 0.",
-        "en": "Layer: list[i] and len. First element is index 0."
-      }
-    },
-    {
-      "id": "gym-03a-python-from-zero-Z5",
-      "archetype": "universal",
-      "kind": "gym",
-      "blockId": "03a-python-from-zero",
-      "levelId": "Z5",
-      "tag": "PY0 · 5",
-      "skill": "python",
-      "difficulty": "easy",
-      "minutes": 10,
-      "title": {
-        "ua": "dict · ключ → значення",
-        "en": "dict · key → value"
-      },
-      "prompt": {
-        "ua": "Шар: dict. Доступ через ключ у [], не через номер місця.",
-        "en": "Layer: dict. Access by key in [], not by position number."
-      }
-    },
-    {
-      "id": "gym-03a-python-from-zero-Z6",
-      "archetype": "universal",
-      "kind": "gym",
-      "blockId": "03a-python-from-zero",
-      "levelId": "Z6",
-      "tag": "PY0 · 6",
-      "skill": "python",
-      "difficulty": "easy",
-      "minutes": 10,
-      "title": {
-        "ua": "def · своя функція",
-        "en": "def · your function"
-      },
-      "prompt": {
-        "ua": "Шар: function. def імʼя(аргумент): … return результат.",
-        "en": "Layer: function. def name(arg): … return result."
-      }
-    },
-    {
-      "id": "gym-03a-python-from-zero-Z7",
-      "archetype": "universal",
-      "kind": "gym",
-      "blockId": "03a-python-from-zero",
-      "levelId": "Z7",
-      "tag": "PY0 · 7",
-      "skill": "python",
-      "difficulty": "easy",
-      "minutes": 10,
-      "title": {
-        "ua": "str · lower і перевірка",
-        "en": "str · lower and check"
-      },
-      "prompt": {
-        "ua": "Шар: рядок. lower() нормалізує регістр; in шукає підрядок.",
-        "en": "Layer: string. lower() normalizes case; in finds a substring."
-      }
-    },
-    {
-      "id": "gym-03a-python-from-zero-Z8",
-      "archetype": "universal",
-      "kind": "gym",
-      "blockId": "03a-python-from-zero",
-      "levelId": "Z8",
-      "tag": "PY0 · reverse",
-      "skill": "python",
-      "difficulty": "easy",
-      "minutes": 10,
-      "title": {
-        "ua": "Назви концепт: повторюємо дію для кожного",
-        "en": "Name the concept: repeat for each"
-      },
-      "prompt": {
-        "ua": "Reverse: опис → назва (як CTE у SQL).",
-        "en": "Reverse: description → name (like CTE in SQL)."
-      }
-    },
-    {
-      "id": "gym-03a-python-from-zero-Z9",
-      "archetype": "universal",
-      "kind": "gym",
-      "blockId": "03a-python-from-zero",
-      "levelId": "Z9",
-      "tag": "PY0 · порядок",
-      "skill": "python",
-      "difficulty": "easy",
-      "minutes": 10,
-      "title": {
-        "ua": "Збери міні-програму лічильника",
-        "en": "Assemble a mini counter program"
-      },
-      "prompt": {
-        "ua": "Шар: зібрати алгоритм. Порядок як у P2 interview, але простіше.",
-        "en": "Layer: algorithm order. Same pattern as interview P2, simpler."
-      }
-    },
-    {
-      "id": "gym-03a-python-from-zero-Z10",
-      "archetype": "universal",
-      "kind": "gym",
-      "blockId": "03a-python-from-zero",
-      "levelId": "Z10",
-      "tag": "PY0 · місток",
-      "skill": "python",
-      "difficulty": "easy",
-      "minutes": 10,
-      "title": {
-        "ua": "Далі: interview Python drills",
-        "en": "Next: interview Python drills"
-      },
-      "prompt": {
-        "ua": "База є. Наступний блок — скрінінг: паліндром, dict, рекурсія, pandas, isinstance.",
-        "en": "Basics are in place. Next block is screening: palindrome, dict, recursion, pandas, isinstance."
-      }
-    },
-    {
       "id": "gym-03-python-interview-10-P0",
       "archetype": "universal",
       "kind": "gym",
       "blockId": "03-python-interview-10",
       "levelId": "P0",
-      "tag": "PY · карта",
+      "tag": "PY · syllabus 1/2",
       "skill": "python",
       "difficulty": "easy",
       "minutes": 10,
@@ -653,8 +463,8 @@
         "en": "Чистий Python vs Pandas"
       },
       "prompt": {
-        "ua": "Скрінінг без pandas — май обидва шаблони. Спочатку: у кого порядок і [i], у кого лише ключ.",
-        "en": "Скрінінг без pandas — май обидва шаблони. Спочатку: у кого порядок і [i], у кого лише ключ."
+        "ua": "Якщо ти новачок — спочатку блок «Python з нуля» (Z0–Z10). Тут уже скрінінг: list/dict/set і далі drills.",
+        "en": "Якщо ти новачок — спочатку блок «Python з нуля» (Z0–Z10). Тут уже скрінінг: list/dict/set і далі drills."
       }
     },
     {
@@ -696,6 +506,25 @@
       }
     },
     {
+      "id": "gym-03-python-interview-10-P0pd",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "03-python-interview-10",
+      "levelId": "P0pd",
+      "tag": "PY · syllabus 2/2",
+      "skill": "python",
+      "difficulty": "easy",
+      "minutes": 10,
+      "title": {
+        "ua": "Pandas · топ-методи (шпаргалка)",
+        "en": "Pandas · топ-методи (шпаргалка)"
+      },
+      "prompt": {
+        "ua": "Syllabus 2/2: топ-методи pandas на маленькій таблиці. Після цього — P5–P8 з applied таблицями.",
+        "en": "Syllabus 2/2: топ-методи pandas на маленькій таблиці. Після цього — P5–P8 з applied таблицями."
+      }
+    },
+    {
       "id": "gym-03-python-interview-10-P1",
       "archetype": "universal",
       "kind": "gym",
@@ -710,8 +539,8 @@
         "en": "Паліндром"
       },
       "prompt": {
-        "ua": "Перевірка слова з обох боків.",
-        "en": "Перевірка слова з обох боків."
+        "ua": "Напиши функцію: приймає рядок, повертає True/False. · Шар карти: str / slice [::-1]. Перевірка слова з обох боків.",
+        "en": "Напиши функцію: приймає рядок, повертає True/False. · Шар карти: str / slice [::-1]. Перевірка слова з обох боків."
       }
     },
     {
@@ -729,8 +558,8 @@
         "en": "Лічильник у dict"
       },
       "prompt": {
-        "ua": "Скільки разів зустрічається кожен бренд.",
-        "en": "Скільки разів зустрічається кожен бренд."
+        "ua": "Є список назв машин. Потрібен словник: бренд → скільки разів він зустрівся. · Шар карти: dict-лічильник. Скільки разів зустрічається кожен бренд.",
+        "en": "Є список назв машин. Потрібен словник: бренд → скільки разів він зустрівся. · Шар карти: dict-лічильник. Скільки разів зустрічається кожен бренд."
       }
     },
     {
@@ -748,8 +577,8 @@
         "en": "Рекурсія · факторіал"
       },
       "prompt": {
-        "ua": "Базовий випадок + виклик себе.",
-        "en": "Базовий випадок + виклик себе."
+        "ua": "n! = n × (n-1) × … × 1. Функція викликає себе, доки не дійде до бази. · Шар карти: рекурсія (база + виклик себе). Базовий випадок + виклик себе.",
+        "en": "n! = n × (n-1) × … × 1. Функція викликає себе, доки не дійде до бази. · Шар карти: рекурсія (база + виклик себе). Базовий випадок + виклик себе."
       }
     },
     {
@@ -767,8 +596,8 @@
         "en": "TypeError: list indices … not set"
       },
       "prompt": {
-        "ua": "Класична пастка live-coding.",
-        "en": "Класична пастка live-coding."
+        "ua": "Хотіли рахувати елементи, але писали a[item] += 1, де a — list. Індекс list має бути int, а item інколи set/dict. · Шар карти: list vs dict + isinstance. Класична пастка live-coding.",
+        "en": "Хотіли рахувати елементи, але писали a[item] += 1, де a — list. Індекс list має бути int, а item інколи set/dict. · Шар карти: list vs dict + isinstance. Класична пастка live-coding."
       }
     },
     {
@@ -824,8 +653,8 @@
         "en": "Що далі з res?"
       },
       "prompt": {
-        "ua": "types · counter dict · slices · recursion · pandas · TypeError trap",
-        "en": "types · counter dict · slices · recursion · pandas · TypeError trap"
+        "ua": "res — не «текст на екрані», а нова маленька таблиця (DataFrame). Її можна сортувати, мерджити назад у великий df, зберегти в CSV.",
+        "en": "res — не «текст на екрані», а нова маленька таблиця (DataFrame). Її можна сортувати, мерджити назад у великий df, зберегти в CSV."
       }
     },
     {
@@ -843,8 +672,8 @@
         "en": "fillna / dropna без присвоєння"
       },
       "prompt": {
-        "ua": "types · counter dict · slices · recursion · pandas · TypeError trap",
-        "en": "types · counter dict · slices · recursion · pandas · TypeError trap"
+        "ua": "Без присвоєння ти лише будуєш новий DF і одразу його викидаєш. Старий df лишається з NULL.",
+        "en": "Без присвоєння ти лише будуєш новий DF і одразу його викидаєш. Старий df лишається з NULL."
       }
     },
     {
@@ -905,6 +734,215 @@
       }
     },
     {
+      "id": "gym-03a-python-from-zero-Z0",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "03a-python-from-zero",
+      "levelId": "Z0",
+      "tag": "PY0 · карта",
+      "skill": "python",
+      "difficulty": "easy",
+      "minutes": 10,
+      "title": {
+        "ua": "Що таке Python у цій лабі",
+        "en": "Що таке Python у цій лабі"
+      },
+      "prompt": {
+        "ua": "Спочатку ця драбина (Z). Потім — блок «Python drills · 10» (інтервʼю). Тут учимось читати код пальцем по таблиці.",
+        "en": "Спочатку ця драбина (Z). Потім — блок «Python drills · 10» (інтервʼю). Тут учимось читати код пальцем по таблиці."
+      }
+    },
+    {
+      "id": "gym-03a-python-from-zero-Z1",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "03a-python-from-zero",
+      "levelId": "Z1",
+      "tag": "PY0 · 1",
+      "skill": "python",
+      "difficulty": "medium",
+      "minutes": 15,
+      "title": {
+        "ua": "Змінна = коробка з імʼям",
+        "en": "Змінна = коробка з імʼям"
+      },
+      "prompt": {
+        "ua": "Спочатку price = 10. Потім збільш на 5. print покаже нове значення. · Шар: assignment. Поклади число в імʼя, потім додай.",
+        "en": "Спочатку price = 10. Потім збільш на 5. print покаже нове значення. · Шар: assignment. Поклади число в імʼя, потім додай."
+      }
+    },
+    {
+      "id": "gym-03a-python-from-zero-Z2",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "03a-python-from-zero",
+      "levelId": "Z2",
+      "tag": "PY0 · 2",
+      "skill": "python",
+      "difficulty": "medium",
+      "minutes": 15,
+      "title": {
+        "ua": "if / else · розвилка",
+        "en": "if / else · розвилка"
+      },
+      "prompt": {
+        "ua": "Порівняй score з 50. True → гілка if, False → else. · Шар: умова. Якщо score ≥ 50 — pass, інакше fail.",
+        "en": "Порівняй score з 50. True → гілка if, False → else. · Шар: умова. Якщо score ≥ 50 — pass, інакше fail."
+      }
+    },
+    {
+      "id": "gym-03a-python-from-zero-Z3",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "03a-python-from-zero",
+      "levelId": "Z3",
+      "tag": "PY0 · 3",
+      "skill": "python",
+      "difficulty": "medium",
+      "minutes": 15,
+      "title": {
+        "ua": "for · пройти список",
+        "en": "for · пройти список"
+      },
+      "prompt": {
+        "ua": "cars = ['BMW', 'Audi']. Цикл бере по одному елементу в змінну car. · Шар: цикл for. Для кожного елемента — одна дія.",
+        "en": "cars = ['BMW', 'Audi']. Цикл бере по одному елементу в змінну car. · Шар: цикл for. Для кожного елемента — одна дія."
+      }
+    },
+    {
+      "id": "gym-03a-python-from-zero-Z4",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "03a-python-from-zero",
+      "levelId": "Z4",
+      "tag": "PY0 · 4",
+      "skill": "python",
+      "difficulty": "medium",
+      "minutes": 15,
+      "title": {
+        "ua": "list · індекс і довжина",
+        "en": "list · індекс і довжина"
+      },
+      "prompt": {
+        "ua": "nums = [10, 20, 30]. Перший = nums[0]. Скільки елементів = len(nums). · Шар: list[i] і len. Перший елемент має індекс 0.",
+        "en": "nums = [10, 20, 30]. Перший = nums[0]. Скільки елементів = len(nums). · Шар: list[i] і len. Перший елемент має індекс 0."
+      }
+    },
+    {
+      "id": "gym-03a-python-from-zero-Z5",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "03a-python-from-zero",
+      "levelId": "Z5",
+      "tag": "PY0 · 5",
+      "skill": "python",
+      "difficulty": "medium",
+      "minutes": 15,
+      "title": {
+        "ua": "dict · ключ → значення",
+        "en": "dict · ключ → значення"
+      },
+      "prompt": {
+        "ua": "pay = {'Ann': 100, 'Bob': 120}. Щоб взяти Ann — pay['Ann']. · Шар: dict. Доступ через ключ у [], не через номер місця.",
+        "en": "pay = {'Ann': 100, 'Bob': 120}. Щоб взяти Ann — pay['Ann']. · Шар: dict. Доступ через ключ у [], не через номер місця."
+      }
+    },
+    {
+      "id": "gym-03a-python-from-zero-Z6",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "03a-python-from-zero",
+      "levelId": "Z6",
+      "tag": "PY0 · 6",
+      "skill": "python",
+      "difficulty": "medium",
+      "minutes": 15,
+      "title": {
+        "ua": "def · своя функція",
+        "en": "def · своя функція"
+      },
+      "prompt": {
+        "ua": "Функція приймає n, повертає n * 2. Виклик: double(5) → 10. · Шар: function. def імʼя(аргумент): … return результат.",
+        "en": "Функція приймає n, повертає n * 2. Виклик: double(5) → 10. · Шар: function. def імʼя(аргумент): … return результат."
+      }
+    },
+    {
+      "id": "gym-03a-python-from-zero-Z7",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "03a-python-from-zero",
+      "levelId": "Z7",
+      "tag": "PY0 · 7",
+      "skill": "python",
+      "difficulty": "medium",
+      "minutes": 15,
+      "title": {
+        "ua": "str · lower і перевірка",
+        "en": "str · lower і перевірка"
+      },
+      "prompt": {
+        "ua": "Спочатку word.lower(), потім перевір чи 'py' in clean. · Шар: рядок. lower() нормалізує регістр; in шукає підрядок.",
+        "en": "Спочатку word.lower(), потім перевір чи 'py' in clean. · Шар: рядок. lower() нормалізує регістр; in шукає підрядок."
+      }
+    },
+    {
+      "id": "gym-03a-python-from-zero-Z8",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "03a-python-from-zero",
+      "levelId": "Z8",
+      "tag": "PY0 · reverse",
+      "skill": "python",
+      "difficulty": "medium",
+      "minutes": 15,
+      "title": {
+        "ua": "Назви концепт: повторюємо дію для кожного",
+        "en": "Назви концепт: повторюємо дію для кожного"
+      },
+      "prompt": {
+        "ua": "Без слова for у питанні — впізнай цикл. · Reverse: опис → назва (як CTE у SQL).",
+        "en": "Без слова for у питанні — впізнай цикл. · Reverse: опис → назва (як CTE у SQL)."
+      }
+    },
+    {
+      "id": "gym-03a-python-from-zero-Z9",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "03a-python-from-zero",
+      "levelId": "Z9",
+      "tag": "PY0 · порядок",
+      "skill": "python",
+      "difficulty": "medium",
+      "minutes": 15,
+      "title": {
+        "ua": "Збери міні-програму лічильника",
+        "en": "Збери міні-програму лічильника"
+      },
+      "prompt": {
+        "ua": "Той самий патерн, що потім у interview P2. · Шар: зібрати алгоритм. Порядок як у P2 interview, але простіше.",
+        "en": "Той самий патерн, що потім у interview P2. · Шар: зібрати алгоритм. Порядок як у P2 interview, але простіше."
+      }
+    },
+    {
+      "id": "gym-03a-python-from-zero-Z10",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "03a-python-from-zero",
+      "levelId": "Z10",
+      "tag": "PY0 · місток",
+      "skill": "python",
+      "difficulty": "easy",
+      "minutes": 10,
+      "title": {
+        "ua": "Далі: interview Python drills",
+        "en": "Далі: interview Python drills"
+      },
+      "prompt": {
+        "ua": "База є. Наступний блок — скрінінг: паліндром, dict, рекурсія, pandas, isinstance.",
+        "en": "База є. Наступний блок — скрінінг: паліндром, dict, рекурсія, pandas, isinstance."
+      }
+    },
+    {
       "id": "gym-04-theory-data-ae-T0",
       "archetype": "universal",
       "kind": "gym",
@@ -938,8 +976,8 @@
         "en": "Три шари"
       },
       "prompt": {
-        "ua": "ROI-звіт: кліки Ads + платежі.",
-        "en": "ROI-звіт: кліки Ads + платежі."
+        "ua": "ROI-звіт: кліки Ads + платежі. · ROI-звіт: кліки Ads + платежі.",
+        "en": "ROI-звіт: кліки Ads + платежі. · ROI-звіт: кліки Ads + платежі."
       }
     },
     {
@@ -957,8 +995,8 @@
         "en": "Star vs Snowflake"
       },
       "prompt": {
-        "ua": "STG→CORE→MARTS · Star/Snowflake · SCD · BigQuery · A/B · Quality · Day-1",
-        "en": "STG→CORE→MARTS · Star/Snowflake · SCD · BigQuery · A/B · Quality · Day-1"
+        "ua": "Star: кожен dim одним JOIN від FACT (атрибути вже «розгорнуті» в dim). Snowflake: dim нормалізований — щоб дістати country, йдеш FACT→dim_prod→country.",
+        "en": "Star: кожен dim одним JOIN від FACT (атрибути вже «розгорнуті» в dim). Snowflake: dim нормалізований — щоб дістати country, йдеш FACT→dim_prod→country."
       }
     },
     {
@@ -976,8 +1014,8 @@
         "en": "SCD Type 2"
       },
       "prompt": {
-        "ua": "Зберегти історію статусу юзера Free→Premium.",
-        "en": "Зберегти історію статусу юзера Free→Premium."
+        "ua": "Зберегти історію статусу юзера Free→Premium. · Зберегти історію статусу юзера Free→Premium.",
+        "en": "Зберегти історію статусу юзера Free→Premium. · Зберегти історію статусу юзера Free→Premium."
       }
     },
     {
@@ -987,16 +1025,16 @@
       "blockId": "04-theory-data-ae",
       "levelId": "T-scd-id",
       "tag": "AE · reverse · SCD",
-      "skill": "modeling",
-      "difficulty": "easy",
-      "minutes": 8,
+      "skill": "sql",
+      "difficulty": "medium",
+      "minutes": 15,
       "title": {
         "ua": "Назви концепт: історія змін у dim",
-        "en": "Name the concept: history of changes in a dim"
+        "en": "Назви концепт: історія змін у dim"
       },
       "prompt": {
-        "ua": "Новий рядок + закриття старого → SCD Type 2.",
-        "en": "New row + close old → SCD Type 2."
+        "ua": "Опиши поведінку dim — впізнай SCD2. · Reverse (після SCD fill / перед наступними drills): опис дії → назва. Слово SCD у питанні немає.",
+        "en": "Опиши поведінку dim — впізнай SCD2. · Reverse (після SCD fill / перед наступними drills): опис дії → назва. Слово SCD у питанні немає."
       }
     },
     {
@@ -1071,8 +1109,8 @@
         "en": "Гіпотези A/B"
       },
       "prompt": {
-        "ua": "Мінімум статистики для Analytics Engineer.",
-        "en": "Мінімум статистики для Analytics Engineer."
+        "ua": "Мінімум статистики для Analytics Engineer. · Мінімум статистики для Analytics Engineer.",
+        "en": "Мінімум статистики для Analytics Engineer. · Мінімум статистики для Analytics Engineer."
       }
     },
     {
@@ -1141,14 +1179,14 @@
       "tag": "LL · навіщо",
       "skill": "modeling",
       "difficulty": "easy",
-      "minutes": 5,
+      "minutes": 10,
       "title": {
         "ua": "Що таке Living Lab",
-        "en": "What Living Lab is"
+        "en": "Що таке Living Lab"
       },
       "prompt": {
-        "ua": "Репетиція після Theory/drills — не замінює SQL/Python×10.",
-        "en": "Rehearsal after Theory/drills — not a substitute for SQL/Python×10."
+        "ua": "Це репетиція мʼяких рішень і картинок у голові — не новий drill-блок.",
+        "en": "Це репетиція мʼяких рішень і картинок у голові — не новий drill-блок."
       }
     },
     {
@@ -1157,7 +1195,7 @@
       "kind": "gym",
       "blockId": "05-alive-ae",
       "levelId": "A0",
-      "tag": "жваво · 1",
+      "tag": "LL · асоціації",
       "skill": "sql",
       "difficulty": "easy",
       "minutes": 8,
@@ -1166,122 +1204,8 @@
         "en": "Карти шарів (клікай)"
       },
       "prompt": {
-        "ua": "Відкрий усі картки — це не зубріння, а асоціації.",
-        "en": "Відкрий усі картки — це не зубріння, а асоціації."
-      }
-    },
-    {
-      "id": "gym-05-alive-ae-A1",
-      "archetype": "universal",
-      "kind": "gym",
-      "blockId": "05-alive-ae",
-      "levelId": "A1",
-      "tag": "жваво · 2",
-      "skill": "sql",
-      "difficulty": "medium",
-      "minutes": 15,
-      "title": {
-        "ua": "Збери дата-конвеєр",
-        "en": "Збери дата-конвеєр"
-      },
-      "prompt": {
-        "ua": "Продуктовий / мобільний день: від джерела до дашборду. Drag на кроки.",
-        "en": "Продуктовий / мобільний день: від джерела до дашборду. Drag на кроки."
-      }
-    },
-    {
-      "id": "gym-05-alive-ae-A2",
-      "archetype": "universal",
-      "kind": "gym",
-      "blockId": "05-alive-ae",
-      "levelId": "A2",
-      "tag": "жваво · 3",
-      "skill": "sql",
-      "difficulty": "medium",
-      "minutes": 10,
-      "title": {
-        "ua": "День 1 на новій AE-ролі",
-        "en": "День 1 на новій AE-ролі"
-      },
-      "prompt": {
-        "ua": "Сценарії · flip-картки · збірка пайплайна · рішення «як на роботі»",
-        "en": "Сценарії · flip-картки · збірка пайплайна · рішення «як на роботі»"
-      }
-    },
-    {
-      "id": "gym-05-alive-ae-A3",
-      "archetype": "universal",
-      "kind": "gym",
-      "blockId": "05-alive-ae",
-      "levelId": "A3",
-      "tag": "жваво · 4",
-      "skill": "sql",
-      "difficulty": "medium",
-      "minutes": 10,
-      "title": {
-        "ua": "💸 Маркетолог і LIMIT 10",
-        "en": "💸 Маркетолог і LIMIT 10"
-      },
-      "prompt": {
-        "ua": "Сценарії · flip-картки · збірка пайплайна · рішення «як на роботі»",
-        "en": "Сценарії · flip-картки · збірка пайплайна · рішення «як на роботі»"
-      }
-    },
-    {
-      "id": "gym-05-alive-ae-A4",
-      "archetype": "universal",
-      "kind": "gym",
-      "blockId": "05-alive-ae",
-      "levelId": "A4",
-      "tag": "жваво · 5",
-      "skill": "sql",
-      "difficulty": "easy",
-      "minutes": 8,
-      "title": {
-        "ua": "A/B на пальцях",
-        "en": "A/B на пальцях"
-      },
-      "prompt": {
-        "ua": "Клікай — збери інтуїцію, не формулу з підручника.",
-        "en": "Клікай — збери інтуїцію, не формулу з підручника."
-      }
-    },
-    {
-      "id": "gym-05-alive-ae-A5",
-      "archetype": "universal",
-      "kind": "gym",
-      "blockId": "05-alive-ae",
-      "levelId": "A5",
-      "tag": "жваво · 6",
-      "skill": "sql",
-      "difficulty": "medium",
-      "minutes": 10,
-      "title": {
-        "ua": "NULL у amount",
-        "en": "NULL у amount"
-      },
-      "prompt": {
-        "ua": "Сценарії · flip-картки · збірка пайплайна · рішення «як на роботі»",
-        "en": "Сценарії · flip-картки · збірка пайплайна · рішення «як на роботі»"
-      }
-    },
-    {
-      "id": "gym-05-alive-ae-A6",
-      "archetype": "universal",
-      "kind": "gym",
-      "blockId": "05-alive-ae",
-      "levelId": "A6",
-      "tag": "жваво · 7",
-      "skill": "sql",
-      "difficulty": "medium",
-      "minutes": 15,
-      "title": {
-        "ua": "SQL-порядок у голові сервера",
-        "en": "SQL-порядок у голові сервера"
-      },
-      "prompt": {
-        "ua": "Не як пишеш — як виконує БД.",
-        "en": "Не як пишеш — як виконує БД."
+        "ua": "Цей крок тренує: назвати шар і сказати, що там можна / не можна рахувати. · Термін лишається зверху. Тап знову — згорнути визначення.",
+        "en": "Цей крок тренує: назвати шар і сказати, що там можна / не можна рахувати. · Термін лишається зверху. Тап знову — згорнути визначення."
       }
     },
     {
@@ -1290,7 +1214,7 @@
       "kind": "gym",
       "blockId": "05-alive-ae",
       "levelId": "A7",
-      "tag": "жваво · 8",
+      "tag": "LL · стек",
       "skill": "sql",
       "difficulty": "easy",
       "minutes": 8,
@@ -1299,8 +1223,122 @@
         "en": "Стек на емодзі"
       },
       "prompt": {
-        "ua": "Щоб на інтервʼю згадати не сухий список, а картинку.",
-        "en": "Щоб на інтервʼю згадати не сухий список, а картинку."
+        "ua": "Цей крок тренує: Ingest / Orchestration / Transform / Warehouse / BI / Quality — одним реченням кожне. · Щоб на інтервʼю згадати не сухий список, а картинку. Термін (Orchestration…) завжди видно.",
+        "en": "Цей крок тренує: Ingest / Orchestration / Transform / Warehouse / BI / Quality — одним реченням кожне. · Щоб на інтервʼю згадати не сухий список, а картинку. Термін (Orchestration…) завжди видно."
+      }
+    },
+    {
+      "id": "gym-05-alive-ae-A1",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "05-alive-ae",
+      "levelId": "A1",
+      "tag": "LL · конвеєр",
+      "skill": "sql",
+      "difficulty": "medium",
+      "minutes": 15,
+      "title": {
+        "ua": "Збери дата-конвеєр",
+        "en": "Збери дата-конвеєр"
+      },
+      "prompt": {
+        "ua": "Цей крок тренує: Source → Ingest → Staging → CORE → Mart+DQ → BI. · Продуктовий / мобільний день: від джерела до дашборду. Drag на кроки.",
+        "en": "Цей крок тренує: Source → Ingest → Staging → CORE → Mart+DQ → BI. · Продуктовий / мобільний день: від джерела до дашборду. Drag на кроки."
+      }
+    },
+    {
+      "id": "gym-05-alive-ae-A6",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "05-alive-ae",
+      "levelId": "A6",
+      "tag": "LL · без дубля",
+      "skill": "modeling",
+      "difficulty": "easy",
+      "minutes": 10,
+      "title": {
+        "ua": "SQL-порядок — уже в drills",
+        "en": "SQL-порядок — уже в drills"
+      },
+      "prompt": {
+        "ua": "Не повторюємо ту саму вправу. FWGHSO уже є в SQL-блоці.",
+        "en": "Не повторюємо ту саму вправу. FWGHSO уже є в SQL-блоці."
+      }
+    },
+    {
+      "id": "gym-05-alive-ae-A2",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "05-alive-ae",
+      "levelId": "A2",
+      "tag": "LL · сценарій",
+      "skill": "sql",
+      "difficulty": "medium",
+      "minutes": 10,
+      "title": {
+        "ua": "День 1 на новій AE-ролі",
+        "en": "День 1 на новій AE-ролі"
+      },
+      "prompt": {
+        "ua": "Цей крок тренує: ownership + map систем перед «покращеннями» в prod.",
+        "en": "Цей крок тренує: ownership + map систем перед «покращеннями» в prod."
+      }
+    },
+    {
+      "id": "gym-05-alive-ae-A3",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "05-alive-ae",
+      "levelId": "A3",
+      "tag": "LL · сценарій",
+      "skill": "sql",
+      "difficulty": "medium",
+      "minutes": 10,
+      "title": {
+        "ua": "Маркетолог і LIMIT 10",
+        "en": "Маркетолог і LIMIT 10"
+      },
+      "prompt": {
+        "ua": "Цей крок тренує: пояснити cost без toxic gatekeeping.",
+        "en": "Цей крок тренує: пояснити cost без toxic gatekeeping."
+      }
+    },
+    {
+      "id": "gym-05-alive-ae-A4",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "05-alive-ae",
+      "levelId": "A4",
+      "tag": "LL · A/B",
+      "skill": "sql",
+      "difficulty": "easy",
+      "minutes": 8,
+      "title": {
+        "ua": "A/B на пальцях",
+        "en": "A/B на пальцях"
+      },
+      "prompt": {
+        "ua": "Цей крок тренує: H0/H1, p-value, Type I/II, practical significance. · Клікай — збери інтуїцію, не формулу з підручника. Термін лишається зверху.",
+        "en": "Цей крок тренує: H0/H1, p-value, Type I/II, practical significance. · Клікай — збери інтуїцію, не формулу з підручника. Термін лишається зверху."
+      }
+    },
+    {
+      "id": "gym-05-alive-ae-A5",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "05-alive-ae",
+      "levelId": "A5",
+      "tag": "LL · сценарій",
+      "skill": "sql",
+      "difficulty": "medium",
+      "minutes": 10,
+      "title": {
+        "ua": "NULL у amount",
+        "en": "NULL у amount"
+      },
+      "prompt": {
+        "ua": "Цей крок тренує: fail soft + alert, не silent hide і не блокувати BI на три дні.",
+        "en": "Цей крок тренує: fail soft + alert, не silent hide і не блокувати BI на три дні."
       }
     },
     {
@@ -1309,7 +1347,7 @@
       "kind": "gym",
       "blockId": "05-alive-ae",
       "levelId": "A8",
-      "tag": "жваво · 9",
+      "tag": "LL · планка",
       "skill": "sql",
       "difficulty": "medium",
       "minutes": 10,
@@ -1318,8 +1356,8 @@
         "en": "Чи вистачить Gym на все інтервʼю?"
       },
       "prompt": {
-        "ua": "Сценарії · flip-картки · збірка пайплайна · рішення «як на роботі»",
-        "en": "Сценарії · flip-картки · збірка пайплайна · рішення «як на роботі»"
+        "ua": "Цей крок тренує: не ідеалізувати Gym і не знецінювати себе.",
+        "en": "Цей крок тренує: не ідеалізувати Gym і не знецінювати себе."
       }
     },
     {
@@ -1328,7 +1366,7 @@
       "kind": "gym",
       "blockId": "05-alive-ae",
       "levelId": "A9",
-      "tag": "жваво · 10",
+      "tag": "LL · чекліст",
       "skill": "modeling",
       "difficulty": "easy",
       "minutes": 10,
@@ -1337,8 +1375,27 @@
         "en": "Мінімальний чекліст до скрінінгу"
       },
       "prompt": {
-        "ua": "Сценарії · flip-картки · збірка пайплайна · рішення «як на роботі»",
-        "en": "Сценарії · flip-картки · збірка пайплайна · рішення «як на роботі»"
+        "ua": "Після Theory AE / drills: асоціації · стек · сценарії «як на роботі». Не замінює SQL/Python×10.",
+        "en": "Після Theory AE / drills: асоціації · стек · сценарії «як на роботі». Не замінює SQL/Python×10."
+      }
+    },
+    {
+      "id": "gym-10-interview-company-types-C-start",
+      "archetype": "universal",
+      "kind": "gym",
+      "blockId": "10-interview-company-types",
+      "levelId": "C-start",
+      "tag": "Навіщо",
+      "skill": "modeling",
+      "difficulty": "easy",
+      "minutes": 10,
+      "title": {
+        "ua": "Контекст змінює дизайн",
+        "en": "Контекст змінює дизайн"
+      },
+      "prompt": {
+        "ua": "Це не карта роботодавців. Це тренування переносу знань між системами.",
+        "en": "Це не карта роботодавців. Це тренування переносу знань між системами."
       }
     },
     {
@@ -1352,12 +1409,12 @@
       "difficulty": "easy",
       "minutes": 15,
       "title": {
-        "ua": "5 архетипів, де працює DE / AE",
-        "en": "5 архетипів, де працює DE / AE"
+        "ua": "П’ять системних контекстів",
+        "en": "П’ять системних контекстів"
       },
       "prompt": {
-        "ua": "П’ять порталів навколо кристала. Кожен має Сигіл і Гачок — запам’ятай їх на вигляд, не читай простині. Клік = відкрити портал.",
-        "en": "П’ять порталів навколо кристала. Кожен має Сигіл і Гачок — запам’ятай їх на вигляд, не читай простині. Клік = відкрити портал."
+        "ua": "Відкрий усі контексти. Шукай не назву індустрії, а головне обмеження системи.",
+        "en": "Відкрий усі контексти. Шукай не назву індустрії, а головне обмеження системи."
       }
     },
     {
@@ -1371,12 +1428,12 @@
       "difficulty": "medium",
       "minutes": 12,
       "title": {
-        "ua": "Який фокус скрінінгу?",
-        "en": "Який фокус скрінінгу?"
+        "ua": "Workload → engineering focus",
+        "en": "Workload → engineering focus"
       },
       "prompt": {
-        "ua": "Не вгадуй: спочатку закріпи пари (як на карті), потім зʼєднай — зʼявляться лінії.",
-        "en": "Не вгадуй: спочатку закріпи пари (як на карті), потім зʼєднай — зʼявляться лінії."
+        "ua": "З’єднай контекст із ризиком, який визначає дизайн.",
+        "en": "З’єднай контекст із ризиком, який визначає дизайн."
       }
     },
     {
@@ -1385,17 +1442,17 @@
       "kind": "gym",
       "blockId": "10-interview-company-types",
       "levelId": "C2",
-      "tag": "Вибір",
+      "tag": "Design",
       "skill": "sql",
       "difficulty": "medium",
       "minutes": 10,
       "title": {
-        "ua": "Куди цілитись тобі зараз?",
-        "en": "Куди цілитись тобі зараз?"
+        "ua": "Не починай зі стеку",
+        "en": "Не починай зі стеку"
       },
       "prompt": {
-        "ua": "Спочатку якорі в карті → потім Матч зі стрілами. Не вікторина на вгадування.",
-        "en": "Спочатку якорі в карті → потім Матч зі стрілами. Не вікторина на вгадування."
+        "ua": "Технологію можна обрати лише після contract і failure model.",
+        "en": "Технологію можна обрати лише після contract і failure model."
       }
     },
     {
@@ -1404,17 +1461,17 @@
       "kind": "gym",
       "blockId": "10-interview-company-types",
       "levelId": "C3",
-      "tag": "Чесно",
+      "tag": "Transfer",
       "skill": "modeling",
       "difficulty": "easy",
       "minutes": 10,
       "title": {
-        "ua": "Що Gym покриває / не покриває",
-        "en": "Що Gym покриває / не покриває"
+        "ua": "Один шаблон, різні системи",
+        "en": "Один шаблон, різні системи"
       },
       "prompt": {
-        "ua": "Спочатку якорі в карті → потім Матч зі стрілами. Не вікторина на вгадування.",
-        "en": "Спочатку якорі в карті → потім Матч зі стрілами. Не вікторина на вгадування."
+        "ua": "Для нового домену спочатку запитай про workload і invariants.",
+        "en": "Для нового домену спочатку запитай про workload і invariants."
       }
     },
     {
@@ -1736,8 +1793,8 @@
         "en": "Що не так у policy?"
       },
       "prompt": {
-        "ua": "ETL-роль має читати bronze і писати silver. Публічний доступ — ні. · Класична пастка junior DE на AWS.",
-        "en": "ETL-роль має читати bronze і писати silver. Публічний доступ — ні. · Класична пастка junior DE на AWS."
+        "ua": "ETL-роль має читати bronze і писати silver. Публічний доступ — ні. · Класична пастка least privilege в object storage.",
+        "en": "ETL-роль має читати bronze і писати silver. Публічний доступ — ні. · Класична пастка least privilege в object storage."
       }
     },
     {
@@ -1945,8 +2002,8 @@
         "en": "Що не так у DAG?"
       },
       "prompt": {
-        "ua": "start_date давно в минулому + catchup увімкнено. · Junior додав DAG у prod — раптом тисячі backfill runs.",
-        "en": "start_date давно в минулому + catchup увімкнено. · Junior додав DAG у prod — раптом тисячі backfill runs."
+        "ua": "start_date давно в минулому + catchup увімкнено. · DAG задеплоїли з давнім start_date — раптом зʼявилися тисячі backfill runs.",
+        "en": "start_date давно в минулому + catchup увімкнено. · DAG задеплоїли з давнім start_date — раптом зʼявилися тисячі backfill runs."
       }
     },
     {
@@ -2002,8 +2059,8 @@
         "en": "Full vs incremental"
       },
       "prompt": {
-        "ua": "На Middle DE: «як оновлюєш mart щодня без повного reload?»",
-        "en": "На Middle DE: «як оновлюєш mart щодня без повного reload?»"
+        "ua": "Системне питання: «як оновлюєш mart щодня без повного reload?»",
+        "en": "Системне питання: «як оновлюєш mart щодня без повного reload?»"
       }
     },
     {
@@ -2211,8 +2268,8 @@
         "en": "MATCH · stream + Mongo"
       },
       "prompt": {
-        "ua": "Терміни «на чай» для Middle/Senior DE.",
-        "en": "Терміни «на чай» для Middle/Senior DE."
+        "ua": "Ключові терміни для роботи зі streaming і NoSQL.",
+        "en": "Ключові терміни для роботи зі streaming і NoSQL."
       }
     },
     {
@@ -2344,8 +2401,8 @@
         "en": "Governance без бюрократії"
       },
       "prompt": {
-        "ua": "Senior DE: не лише ETL — що ламається о 3 ночі і хто знає, що змінилось.",
-        "en": "Senior DE: не лише ETL — що ламається о 3 ночі і хто знає, що змінилось."
+        "ua": "Production thinking: не лише ETL — що ламається о 3 ночі і хто знає, що змінилось.",
+        "en": "Production thinking: не лише ETL — що ламається о 3 ночі і хто знає, що змінилось."
       }
     },
     {
@@ -2653,6 +2710,25 @@
       }
     },
     {
+      "id": "gym-21-sim-marketplace-M4",
+      "archetype": "market",
+      "kind": "gym",
+      "blockId": "21-sim-marketplace",
+      "levelId": "M4",
+      "tag": "failure",
+      "skill": "sql",
+      "difficulty": "medium",
+      "minutes": 10,
+      "title": {
+        "ua": "Revenue подвоївся після JOIN",
+        "en": "Revenue подвоївся після JOIN"
+      },
+      "prompt": {
+        "ua": "Замовлення, статуси, 1:N джойн — класика.",
+        "en": "Замовлення, статуси, 1:N джойн — класика."
+      }
+    },
+    {
       "id": "gym-22-sim-media-E1",
       "archetype": "media",
       "kind": "gym",
@@ -2703,6 +2779,25 @@
       "title": {
         "ua": "Редакція хоче «вчора»",
         "en": "Редакція хоче «вчора»"
+      },
+      "prompt": {
+        "ua": "Очистка логів переглядів і звіт для редакції.",
+        "en": "Очистка логів переглядів і звіт для редакції."
+      }
+    },
+    {
+      "id": "gym-22-sim-media-E4",
+      "archetype": "media",
+      "kind": "gym",
+      "blockId": "22-sim-media",
+      "levelId": "E4",
+      "tag": "silent failure",
+      "skill": "sql",
+      "difficulty": "medium",
+      "minutes": 10,
+      "title": {
+        "ua": "DAG зелений, даних менше",
+        "en": "DAG зелений, даних менше"
       },
       "prompt": {
         "ua": "Очистка логів переглядів і звіт для редакції.",
@@ -2767,6 +2862,25 @@
       }
     },
     {
+      "id": "gym-23-sim-iot-consulting-I4",
+      "archetype": "consult",
+      "kind": "gym",
+      "blockId": "23-sim-iot-consulting",
+      "levelId": "I4",
+      "tag": "event time",
+      "skill": "sql",
+      "difficulty": "medium",
+      "minutes": 10,
+      "title": {
+        "ua": "Пристрій повернувся онлайн",
+        "en": "Пристрій повернувся онлайн"
+      },
+      "prompt": {
+        "ua": "PoC→prod, сенсорні події, фічі для моделей. Узагальнений консалтинговий день.",
+        "en": "PoC→prod, сенсорні події, фічі для моделей. Узагальнений консалтинговий день."
+      }
+    },
+    {
       "id": "gym-24-sim-fintech-F1",
       "archetype": "fintech",
       "kind": "gym",
@@ -2824,6 +2938,25 @@
       }
     },
     {
+      "id": "gym-24-sim-fintech-F4",
+      "archetype": "fintech",
+      "kind": "gym",
+      "blockId": "24-sim-fintech",
+      "levelId": "F4",
+      "tag": "reconcile",
+      "skill": "sql",
+      "difficulty": "medium",
+      "minutes": 10,
+      "title": {
+        "ua": "Warehouse не збігається з ledger",
+        "en": "Warehouse не збігається з ledger"
+      },
+      "prompt": {
+        "ua": "Ідемпотентність і дедуп платежів.",
+        "en": "Ідемпотентність і дедуп платежів."
+      }
+    },
+    {
       "id": "gym-30-unique-plays-X1",
       "archetype": "universal",
       "kind": "gym",
@@ -2834,8 +2967,8 @@
       "difficulty": "medium",
       "minutes": 15,
       "title": {
-        "ua": "Цілишся в тип компанії",
-        "en": "Цілишся в тип компанії"
+        "ua": "Обери архетип сектору",
+        "en": "Обери архетип сектору"
       },
       "prompt": {
         "ua": "Не кнопки з текстом — приціл, ліхтарик у тумані даних, зірки потоку. Навчання через жест.",

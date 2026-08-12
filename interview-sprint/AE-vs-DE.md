@@ -18,8 +18,8 @@
 Often they mean **reporting / BI analyst** — not AE, and not DE.
 
 - **Reporting analyst:** pull numbers in Sheets, ad-hoc SQL → lower band
-- **AE:** owns metrics layer, close to product → mid band, great at product companies (Genesis, AMO)
-- **DE:** owns data **platform** and movement → **target band for $5k+ remote**
+- **AE:** owns metrics layer, close to product → mid band, strong at product companies
+- **DE:** owns data **platform** and movement → typically higher ceiling on international / product DE roles
 
 You already have analytics instincts — that's an **advantage** for DE at a product company, not a detour.
 
@@ -39,7 +39,7 @@ Challenges with a **📊 Product lens** block train this explicitly.
 | File | Role |
 |------|------|
 | `01`–`03` | Everyone — SQL, Python, modeling |
-| `04-Senior-AE-Additions.md` | AE vocabulary (Genesis-style companies) |
+| `04-Senior-AE-Additions.md` | AE vocabulary (product / metrics-layer roles) |
 | `05-Senior-DE-Additions.md` | **Your main senior north star** |
 
 Do **not** skip `04` if you apply to Analytics Engineer roles — but prioritize `05` for DE transition.

@@ -1,7 +1,7 @@
 {
   "id": "02-sql-interview-10",
   "title": "SQL Interview · 10 drills",
-  "subtitle": "HAVING · windows · JOIN traps · min-in-group · LAG · DQ",
+  "subtitle": "First: execution order map → reverse (spot the construct) → then fills S1–S10. Not everything at once.",
   "levels": [
     {
       "id": "S0",
@@ -130,7 +130,7 @@
         {
           "id": "mid",
           "icon": "2️⃣",
-          "title": "Middle",
+          "title": "Aggregate",
           "hint": "GROUP/HAVING",
           "color": "#e8a84b"
         },
@@ -364,6 +364,66 @@
         ],
         "output": "window ≠ GROUP BY"
       }
+    },
+    {
+      "id": "S-howto",
+      "type": "theory",
+      "tag": "SQL · route",
+      "title": "How to continue in this block",
+      "instruction": "You already did the order map and reverse. Next — normal fills with tables.",
+      "storyEmoji": "🧭",
+      "story": "Reverse = spot the construct from a description. Fills S1–S10 = write the blank in a query. Not chaos: first “what is it”, then “write it”.",
+      "given": {
+        "label": "Order in this block",
+        "note": "One fill at a time. After Check — next.",
+        "code": "S0 / S0b — SQL execution order\nReverse (CTE · INTERSECT · PARTITION) — spot it\nS1…S10 — table fills (main training)\n\nWindows separately: Window functions block in Practice",
+        "expect": "clear next step = S1"
+      },
+      "pathNext": "Next: S1 (HAVING vs WHERE) — first fill. Do not jump into system simulations.",
+      "vizs": [
+        {
+          "type": "conceptCards",
+          "title": "Three layers of the SQL block",
+          "cards": [
+            {
+              "icon": "🗺️",
+              "title": "Map",
+              "badge": "done",
+              "color": "#8b9cb3",
+              "rows": [
+                { "ok": true, "text": "S0 · order" },
+                { "ok": true, "text": "S0b · drag" }
+              ]
+            },
+            {
+              "icon": "🔁",
+              "title": "Reverse",
+              "badge": "done",
+              "color": "#e8a84b",
+              "rows": [
+                { "ok": true, "text": "spot the construct" },
+                { "ok": true, "text": "no ____ yet" }
+              ]
+            },
+            {
+              "icon": "✏️",
+              "title": "Fills",
+              "badge": "next",
+              "color": "#3d9a6a",
+              "rows": [
+                { "ok": true, "text": "S1–S10 with tables" },
+                { "ok": true, "text": "Check after each" }
+              ]
+            }
+          ]
+        }
+      ],
+      "bullets": [
+        "Do not open every level “just to look” — do Check",
+        "Lost — go Home → Beginner path",
+        "Separate windows block nearby in Practice — not required today"
+      ],
+      "note": "This is an instruction, not another quiz. Got it → S1."
     },
     {
       "id": "S1",

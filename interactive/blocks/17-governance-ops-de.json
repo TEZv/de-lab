@@ -8,7 +8,7 @@
       "type": "theory",
       "tag": "🛡️ · карта",
       "title": "Governance без бюрократії",
-      "instruction": "Senior DE: не лише ETL — що ламається о 3 ночі і хто знає, що змінилось.",
+      "instruction": "Production thinking: не лише ETL — що ламається о 3 ночі і хто знає, що змінилось.",
       "vizs": [
         {
           "type": "dqGrid",
@@ -247,7 +247,7 @@
       "choices": [
         {
           "label": "Runbook: перевір DAG run / logs → останній успішний transform → rowcount STG vs mart → escalate з timeline",
-          "feedback": "Structured triage — Senior expectation."
+          "feedback": "Structured triage — ознака надійної експлуатації."
         },
         {
           "label": "Мовчки rerun без документування",

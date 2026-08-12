@@ -25,12 +25,25 @@
       recommended: 'для тебе',
       layerMode: (mode) => (mode === 'theory' ? '📚 переважно теорія' : mode === 'practice' ? '⚔️ переважно практика' : '📚⚔️ теорія + практика'),
       archiveRoads: 'Архів: Theory / Practice списком',
+      programEyebrow: 'Програма курсу',
+      programTitle: 'Етапи навичок · DE',
+      programLede: 'Один логічний трек зверху вниз (не календар). Канон у markdown: ',
+      programMdLink: 'PROGRAM.md',
+      morePaths: 'Більше шляхів · сходинка, маршрут новачка, архів',
+      progStage1: 'Основи коду даних',
+      progStage2: 'Python для data',
+      progStage3: 'Моделювання й AE-лексика',
+      progStage4: 'Аналітичні місії',
+      progStage5: 'Платформа даних',
+      progStage6: 'Надійність і advanced',
+      progStage7: 'Інтервʼю-полірування',
+      progStageMeta: (fb, tb, lv) => `блоків з прогресом: ${fb}/${tb} · рівнів ✓: ${lv}`,
       btnShare: '🪪 Забери героя · share',
       linkMentorship: 'Mentorship hub',
       homeTitle: 'DE Lab · кабінет мага',
       homeBody: 'Два світи: <strong>Теорія</strong> і <strong>Практика</strong> нижче — це і є <strong>DE Quest</strong> (інтерактив). Повний markdown-квест: <a href="{deQuest}" target="_blank" rel="noopener">CHALLENGES.md</a>. Mentorship — окремий хаб SPHERE; deep practice DE у квесті <strong>T1 · Data</strong>: <a href="{mQuest}" target="_blank" rel="noopener">Quest · Technology</a> · <a href="{mDash}" target="_blank" rel="noopener">Dashboard</a>.',
       roadTheory: '📚 Теорія мага',
-      roadTheoryBlurb: 'Карти типів компаній, шари DWH, A/B, день-1 — з інтерактивом, не сухим PDF.',
+      roadTheoryBlurb: 'Спочатку шари DWH і Living Lab; типи компаній — орієнтир пізніше, не замість drills.',
       roadPractice: '⚔️ Практика · місії',
       roadPracticeBlurb: 'SQL із заглушками + таблиці/CSV, Python, work-sim, жестові рівні.',
       progress: (n) => `Прогрес: ${n} ✓`,
@@ -64,7 +77,7 @@
       skillsLit: 'Skills lit:',
       loading: 'Завантаження…',
       blocks: {
-        '10-interview-company-types': 'Типи компаній і скрінінг',
+        '10-interview-company-types': 'Systems & constraints · карта контекстів',
         '04-theory-data-ae': 'Шари / Star / SCD / BigQuery',
         '05-alive-ae': 'Living Lab · репетиція AE',
         '11-interview-skills-universal': 'Універсальні мʼязи',
@@ -129,7 +142,7 @@
       hubOpenGym: 'Відкрити в Gym →',
       hubMarkDone: 'Позначила (локально)',
       hubMarked: '✓ Позначено',
-      btnInterviewHub: '⚔️ Interview Arena',
+      btnInterviewHub: '⚔️ Арена співбесід',
       btnCheck: 'Перевірити',
       btnReset: 'Скинути',
       btnHint: 'Підказка',
@@ -183,8 +196,8 @@
       flipTapAgain: 'тапни ще раз — згорнути',
       pickRowsMiss: 'Не той набір рядків',
       flipDone: '✅ Усі картки відкриті — блок зараховано!',
-      pathTitle: 'Маршрут новачка',
-      pathLede: 'Один порядок — менше хаосу. Living Lab — репетиція після теорії, не замість SQL/Python.',
+      pathTitle: 'Маршрут новачка · тренуйся тут',
+      pathLede: 'Тренування = цей список зверху вниз. Не починай з «типів компаній» — спочатку вправи з таблицями.',
       pathMetaPy0: 'база Python',
       pathMetaSql: 'SQL drills (+ windows поруч)',
       pathMetaPy: 'інтервʼю Python',
@@ -229,12 +242,25 @@
       recommended: 'for you',
       layerMode: (mode) => (mode === 'theory' ? '📚 mostly theory' : mode === 'practice' ? '⚔️ mostly practice' : '📚⚔️ theory + practice'),
       archiveRoads: 'Archive: Theory / Practice list',
+      programEyebrow: 'Course program',
+      programTitle: 'Skill stages · DE',
+      programLede: 'One logical track top to bottom (not a calendar). Canonical markdown: ',
+      programMdLink: 'PROGRAM.md',
+      morePaths: 'More paths · staircase, beginner route, archive',
+      progStage1: 'Data coding foundations',
+      progStage2: 'Python for data',
+      progStage3: 'Modeling & AE vocabulary',
+      progStage4: 'Analytical missions',
+      progStage5: 'Data platform',
+      progStage6: 'Reliability & advanced',
+      progStage7: 'Interview polish',
+      progStageMeta: (fb, tb, lv) => `blocks with progress: ${fb}/${tb} · levels ✓: ${lv}`,
       btnShare: '🪪 Claim hero · share',
       linkMentorship: 'Mentorship hub',
       homeTitle: 'DE Lab · mage cabin',
       homeBody: 'Two worlds: <strong>Theory</strong> and <strong>Practice</strong> below — the interactive <strong>DE Quest</strong>. Full markdown: <a href="{deQuest}" target="_blank" rel="noopener">CHALLENGES.md</a>. Mentorship is separate; deep practice DE lives under <strong>T1 · Data</strong>: <a href="{mQuest}" target="_blank" rel="noopener">Quest · Technology</a> · <a href="{mDash}" target="_blank" rel="noopener">Dashboard</a>.',
       roadTheory: '📚 Mage theory',
-      roadTheoryBlurb: 'Company-type maps, DWH layers, A/B, day-1 — interactive, not a dry PDF.',
+      roadTheoryBlurb: 'DWH layers and Living Lab first; company types later as orientation, not instead of drills.',
       roadPractice: '⚔️ Practice · missions',
       roadPracticeBlurb: 'SQL with blanks + tables/CSV, Python, work-sim, gesture levels.',
       progress: (n) => `Progress: ${n} ✓`,
@@ -268,7 +294,7 @@
       skillsLit: 'Skills lit:',
       loading: 'Loading…',
       blocks: {
-        '10-interview-company-types': 'Company types & screening',
+        '10-interview-company-types': 'Systems & constraints · context map',
         '04-theory-data-ae': 'Layers / Star / SCD / BigQuery',
         '05-alive-ae': 'Living Lab · AE rehearsal',
         '11-interview-skills-universal': 'Universal muscles',
@@ -300,7 +326,7 @@
       atlasCompleteHint: 'Open all portals. Hook + Sigil = what Match will test.',
       matchTipDefault: 'Click LEFT (type), then RIGHT (focus). A correct pair draws a colored line.',
       matchPickRight: 'Now pick screening focus on the right →',
-      matchPickLeftFirst: 'Pick company type on the left first.',
+      matchPickLeftFirst: 'Pick the system context on the left first.',
       matchAllDone: '✅ All pairs locked — lines show the links.',
       matchPairOk: (m, total) => `✅ Pair locked (${m}/${total}).`,
       matchWrong: '❌ Wrong pair. Recall study / type Map — left pick stays.',
@@ -387,8 +413,8 @@
       flipTapAgain: 'tap again to collapse',
       pickRowsMiss: 'Wrong row set',
       flipDone: '✅ All cards open — level complete!',
-      pathTitle: 'Beginner path',
-      pathLede: 'One order — less chaos. Living Lab is rehearsal after theory, not a substitute for SQL/Python.',
+      pathTitle: 'Beginner path · train here',
+      pathLede: 'Training = this list top to bottom. Do not start with company types — table exercises first.',
       pathMetaPy0: 'Python basics',
       pathMetaSql: 'SQL drills (+ windows nearby)',
       pathMetaPy: 'interview Python',
@@ -412,6 +438,8 @@
     },
   };
 
+  const LANG_STORAGE_KEY = 'kosatiks_lab_lang_v1';
+
   function norm(lang) {
     return lang === 'en' ? 'en' : 'ua';
   }
@@ -425,17 +453,12 @@
   }
 
   function getLang() {
-    const fromQ = readQueryLang();
-    if (fromQ) {
-      localStorage.setItem('mt_lang', fromQ);
-      return fromQ;
-    }
-    return norm(localStorage.getItem('mt_lang') || 'ua');
+    return norm(localStorage.getItem(LANG_STORAGE_KEY) || 'ua');
   }
 
   function setLang(lang) {
     const l = norm(lang);
-    localStorage.setItem('mt_lang', l);
+    localStorage.setItem(LANG_STORAGE_KEY, l);
     document.documentElement.lang = l === 'en' ? 'en' : 'uk';
     return l;
   }
@@ -496,7 +519,8 @@
     });
   }
 
-  setLang(getLang());
+  // A shared URL can choose the initial language, but the toggle must remain in control afterwards.
+  setLang(readQueryLang() || getLang());
 
   global.DeLabI18n = { t, getLang, setLang, blockTitle, withLang, mountToggle, STR };
 })(window);

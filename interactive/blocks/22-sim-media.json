@@ -113,6 +113,25 @@
           "feedback": "Overkill. Спочатку локалізуй точку розриву."
         }
       ]
+    },
+    {
+      "id": "E4",
+      "type": "scenario",
+      "tag": "silent failure",
+      "title": "DAG зелений, даних менше",
+      "emoji": "🔎",
+      "scene": "Усі tasks successful, але кількість views впала на 40%. Код не падав. Який контроль найкраще виявляє проблему?",
+      "bestIndex": 0,
+      "choices": [
+        {
+          "label": "Volume/freshness SLI з порівнянням source→staging→mart і допустимим діапазоном",
+          "feedback": "Так. Operational success не дорівнює data correctness."
+        },
+        {
+          "label": "Alert лише на exit code DAG",
+          "feedback": "Exit code не бачить тихі втрати або надто агресивний filter."
+        }
+      ]
     }
   ]
 }

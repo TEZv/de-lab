@@ -8,7 +8,7 @@
       "type": "theory",
       "tag": "📥 · map",
       "title": "Full vs incremental",
-      "instruction": "Middle DE: «how do you refresh mart daily without full reload?»",
+      "instruction": "System question: «how do you refresh a mart daily without a full reload?»",
       "flow": [
         {
           "title": "Read watermark",

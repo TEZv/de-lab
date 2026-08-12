@@ -174,7 +174,7 @@
         "Активні → is_active=1."
       ],
       "revealOnFail": false,
-      "controlTip": "Логіка вже в місіях 1–3.",
+      "controlTip": "Logic already in missions 1–3. K5 cannot run this ROW_NUMBER in-browser — it uses a JOIN equivalent.",
       "given": {
         "label": "Given · full prompt",
         "note": "Read the full prompt (and table above, if any), then fill ____.",
@@ -196,15 +196,19 @@
       "id": "K5",
       "type": "csv_lab",
       "tag": "5 · SQL lab",
-      "title": "Run SQL по data",
+      "title": "Run SQL on data",
       "mode": "sql",
       "fileName": "sku_prices.csv",
       "csv": "sku_id,power,age,price,is_active\n77,5,45,10,1\n12,5,45,50,1\n99,5,45,120,1\n43,8,40,25,1\n55,8,40,80,1\n3,8,40,5,0\n21,10,20,40,1",
-      "question": "Напиши запит, який повертає рівно 3 фінальні SKU (активні + мін. price у (power,age)). Перевірка: кількість рядків результату = 3.",
-      "sqlPlaceholder": "SELECT ... FROM data WHERE ...",
-      "check": "rowcount",
-      "expected": 3,
-      "success": "SQL lab: вибірка зійшлася за кількістю рядків."
+      "question": "Do not paste ROW_NUMBER from K4 here — that is for Postgres. The field already has a JOIN for this browser lab. Hit Run SQL → sku_id 77, 43, 21.",
+      "sqlTip": "Table = data (not sku_prices). AlaSQL has no OVER/ROW_NUMBER. Starter query is already in the box — Run SQL. If empty: hard refresh + “Insert working JOIN”.",
+      "sqlFillLabel": "Insert working JOIN",
+      "sqlStarter": "SELECT a.sku_id, a.power, a.age, a.price\nFROM data a\nJOIN (\n  SELECT power, age, MIN(price) AS mp\n  FROM data\n  WHERE is_active = 1\n  GROUP BY power, age\n) m\n  ON a.power = m.power AND a.age = m.age AND a.price = m.mp\nWHERE a.is_active = 1",
+      "sqlPlaceholder": "SELECT a.sku_id ... FROM data a JOIN (MIN...) ...",
+      "check": "sku_set",
+      "skuColumn": "sku_id",
+      "expected": ["77", "43", "21"],
+      "success": "Yes: 77 · 43 · 21. In a real interview you can use ROW_NUMBER again — here it’s a lab limit."
     }
   ]
 }

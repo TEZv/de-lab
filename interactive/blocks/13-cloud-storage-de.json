@@ -357,7 +357,7 @@
       "type": "whats_wrong",
       "tag": "☁️ · 3/6 · IAM",
       "title": "Що не так у policy?",
-      "instruction": "Класична пастка junior DE на AWS.",
+      "instruction": "Класична пастка least privilege в object storage.",
       "mission": {
         "emoji": "🔐",
         "title": "Security review",
