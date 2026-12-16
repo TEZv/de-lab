@@ -1,36 +1,36 @@
 # Data Engineering Lab
 
-Практичне середовище для переходу від SQL/Python foundations до проєктування, побудови та експлуатації data systems.
+A hands-on learning environment for moving from SQL and Python foundations to designing, building, and operating data systems.
 
-Це не збірка задач під конкретну вакансію. Навчання організоване як послідовність capabilities:
+The curriculum follows a capability path rather than targeting one specific job opening:
 
 ```text
 Foundation → Transform → Model → Pipeline → Operate → System → Defend
 ```
 
-## З чого почати
+## Start here
 
-1. Відкрий **[PROGRAM.md](PROGRAM.md)** — єдиний канон порядку навчання.
-2. Обери поточний етап і виконай відповідний sprint у **[CHALLENGES.md](CHALLENGES.md)**.
-3. Використовуй **[interactive](interactive/README.md)** для коротких drills перед build/failure tasks.
-4. Переходь далі лише після artifact + failure drill + exit gate.
+1. Open **[PROGRAM.md](PROGRAM.md)** for the canonical learning order.
+2. Choose your current stage and complete its sprint in **[CHALLENGES.md](CHALLENGES.md)**.
+3. Use the [interactive gym](interactive/README.md) for short drills before build and failure tasks.
+4. Move on after producing the artifact, completing the failure drill, and passing the exit gate.
 
-## Learning surfaces
+## Learning areas
 
-| Surface | Для чого |
+| Area | Purpose |
 |---|---|
-| [PROGRAM.md](PROGRAM.md) | логічний маршрут, artifacts і gates |
-| [CHALLENGES.md](CHALLENGES.md) | основні лабораторні спринти |
-| [interactive/](interactive/README.md) | короткі drills, simulations, progress |
-| [sql/](sql/README.md) | schema/seed і SQL workspace |
-| [python/](python/README.md) | ETL/Python workspace і tests |
-| [dbt/](dbt/README.md) | transformation/modeling layer |
-| [bigquery/](bigquery/README.md) | partitioning, cost і backfill notes |
-| [portfolio/](portfolio/README.md) | оформлення фінального system case |
+| [PROGRAM.md](PROGRAM.md) | Learning path, artifacts, and exit gates |
+| [CHALLENGES.md](CHALLENGES.md) | Main hands-on project sprints |
+| [interactive/](interactive/README.md) | Short drills, simulations, and progress |
+| [sql/](sql/README.md) | Database schema, seed data, and SQL workspace |
+| [python/](python/README.md) | ETL and Python workspace with tests |
+| [dbt/](dbt/README.md) | Transformation and modeling |
+| [bigquery/](bigquery/README.md) | Partitioning, cost, and backfill |
+| [portfolio/](portfolio/README.md) | Final system case study |
 
-`CAREER-LEVELS.md`, `SPOT-CHECK.md` та `interview-sprint/` — довідковий архів, не альтернативна програма.
+`CAREER-LEVELS.md`, `SPOT-CHECK.md`, and `interview-sprint/` are reference materials. They are not alternative curricula.
 
-## Local setup
+## Run locally
 
 ```bash
 git clone https://github.com/TEZv/de-lab.git
@@ -41,34 +41,34 @@ source .venv/bin/activate
 pip install -r python/requirements.txt
 ```
 
-Ініціалізація SQL workspace:
+Initialize the SQL workspace:
 
 ```bash
 python sql/init_db.py
 ```
 
-Запуск Gym:
+Start the interactive gym:
 
 ```bash
 cd interactive
 python -m http.server 8770
-# http://127.0.0.1:8770/
+# Open http://127.0.0.1:8770/
 ```
 
-Live Gym: https://de-lab-interview-gym.web.app
+[Open the live gym](https://de-lab-interview-gym.web.app)
 
-## Content standard
+## Content principles
 
-- build task + failure task + evidence of completion;
-- явні grain, contracts, invariants і ownership;
-- vendor-neutral problem framing;
-- жодних leaked employer tests або employer fingerprints;
-- multiple choice/drag/match — лише розминка;
-- фінал етапу — відтворюваний артефакт і захист trade-offs.
+- Each stage includes a build task, a failure task, and evidence of completion.
+- State the grain, contracts, invariants, and ownership explicitly.
+- Frame problems in a vendor-neutral way.
+- Do not include employer tests or identifying details.
+- Multiple-choice, drag-and-drop, and matching activities are warm-ups.
+- Finish each stage with a reproducible artifact and an explanation of trade-offs.
 
-## Related lab
+## Related learning
 
-[DevOps Lab](https://github.com/TEZv/devops-lab) продовжує operational частину: Linux, CI/CD, containers, IaC, Kubernetes і reliability.
+[DevOps Lab](https://github.com/TEZv/devops-lab) covers Linux, CI/CD, containers, infrastructure as code, Kubernetes, and reliability.
 
 ## License
 
