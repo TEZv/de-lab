@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Playful, practical data engineering practice: arrange, reveal, explain, debug and interview.">
+  <title>Learning modes · Data Engineering Lab</title>
+  <link rel="stylesheet" href="styles.css?v=20261216a">
+  <style>
+    .modes{max-width:1100px;margin:auto;padding:36px 20px 70px}.mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.mode-card{padding:22px;border:1px solid #344054;border-radius:20px;background:#151b2b}.mode-card h2{margin:0 0 8px}.mode-card p{line-height:1.55}.mode-card button,.mode-card select{font:inherit;padding:10px 14px;border-radius:10px}.mode-card button{cursor:pointer}.answer{min-height:42px;padding:10px 0;font-weight:700}.puzzle-list{display:grid;gap:8px;padding:0;list-style:none}.puzzle-list li{padding:10px 12px;border-radius:10px;background:#273149;cursor:grab}.muted{opacity:.78;font-size:.93rem}.badge{display:inline-block;padding:5px 10px;border-radius:999px;background:#273149}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #344054;text-align:left}
+  </style>
+</head>
+<body>
+  <header><div><h1>Data Engineering Lab</h1><p>Small, friendly practice modes for real engineering instincts.</p></div><nav><a href="index.html">Interview Arena</a> · <a href="https://github.com/TEZv/de-practice-english">80 code exercises</a></nav></header>
+  <main class="modes">
+    <section><span class="badge">Pick one small challenge</span><h1>Learn by trying, not by memorizing</h1><p>Start with the shape of the problem. Put steps in order, ask for a clue, follow one tiny example, find a bug, or talk through a design choice.</p><p class="muted">These warm-ups help you feel the logic before syntax gets in the way.</p></section>
+    <section class="mode-grid" aria-label="Interactive learning modes">
+      <article class="mode-card"><span class="badge">01 · Puzzle</span><h2>Arrange a SQL query</h2><p>Sort the steps into a sensible query order.</p><ol id="sql-puzzle" class="puzzle-list"><li draggable="true" data-step="having">HAVING COUNT(*) &gt; 1</li><li draggable="true" data-step="select">SELECT status, COUNT(*)</li><li draggable="true" data-step="group">GROUP BY status</li><li draggable="true" data-step="from">FROM events</li></ol><button id="check-puzzle">Check my order</button> <button id="shuffle-puzzle">Shuffle</button><div class="answer" id="puzzle-result" aria-live="polite"></div></article>
+      <article class="mode-card"><span class="badge">02 · Gentle hints</span><h2>One clue at a time</h2><p>Find source event IDs that are missing from the target.</p><button id="next-hint">Show a hint</button><div class="answer" id="hint-result" aria-live="polite">Try your own idea first.</div></article>
+      <article class="mode-card"><span class="badge">03 · Story mode</span><h2>See what a JOIN does</h2><p>Two orders each have two product lines. Joining order headers to lines makes two output rows per order.</p><table><thead><tr><th>Order</th><th>Header total</th><th>Line</th></tr></thead><tbody><tr><td>o1</td><td>20</td><td>apple</td></tr><tr><td>o1</td><td>20</td><td>bread</td></tr><tr><td>o2</td><td>30</td><td>tea</td></tr><tr><td>o2</td><td>30</td><td>milk</td></tr></tbody></table><p><strong>Spot the trap.</strong> Summing repeated header totals gives 100, while the actual total is 50. Aggregate line amounts per order first.</p></article>
+      <article class="mode-card"><span class="badge">04 · Debug detective</span><h2>Find the sneaky bug</h2><pre><code>if email not in seen:
+    seen.add(email)
+    clean.append(email.lower())</code></pre><p>Alex@gmail.com arrives, then alex@gmail.com. Why does the code keep both?</p><select id="debug-answer"><option value="">Pick one…</option><option value="normalize">Normalize case before checking membership</option><option value="list">Replace the list with a tuple</option><option value="print">Print the email twice</option></select> <button id="check-debug">Check</button><div class="answer" id="debug-result" aria-live="polite"></div></article>
+      <article class="mode-card"><span class="badge">05 · Interview practice</span><h2>Explain your engineering choice</h2><p>A load fails after writing data but before saving its checkpoint. What should a retry do?</p><select id="interview-answer"><option value="">Pick one…</option><option value="replay">Replay idempotently by stable key, verify, then advance the checkpoint</option><option value="skip">Skip the batch</option><option value="clear">Delete the whole target table</option></select> <button id="check-interview">Check</button><div class="answer" id="interview-result" aria-live="polite"></div></article>
+    </section>
+    <p><a href="index.html">Back to Interview Arena →</a></p>
+  </main><script src="learning-modes.js?v=20261216a"></script>
+</body>
+</html>

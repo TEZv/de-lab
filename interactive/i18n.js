@@ -453,7 +453,7 @@
   }
 
   function getLang() {
-    return norm(localStorage.getItem(LANG_STORAGE_KEY) || 'ua');
+    return norm(localStorage.getItem(LANG_STORAGE_KEY) || 'en');
   }
 
   function setLang(lang) {
