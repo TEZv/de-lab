@@ -1,0 +1,8 @@
+{
+  "name":"kosatiks-relay",
+  "private":true,
+  "type":"module",
+  "scripts":{"build":"node build.mjs","test":"node build.mjs --test","check":"tsc --noEmit"},
+  "dependencies":{"react":"19.2.3","react-dom":"19.2.3","sql.js":"1.13.0","yaml":"2.8.3","prismjs":"1.30.0","@fontsource/manrope":"5.2.6","@fontsource/ibm-plex-mono":"5.2.6","lucide-react":"0.562.0"},
+  "devDependencies":{"esbuild":"0.27.3","typescript":"5.9.3","@types/react":"19.2.8","@types/react-dom":"19.2.3","@types/prismjs":"1.26.5","@types/sql.js":"1.4.9","@types/node":"24.10.1"}
+}

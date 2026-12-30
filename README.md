@@ -1,5 +1,7 @@
 # Data Engineering Lab
 
+**[Play Relay](https://de-lab-interview-gym.web.app/relay/?track=de)** · 50 data missions and 50 cloud missions in English, Ukrainian and French. Switch tracks in the game to keep one local save. See the [simulator guide](relay/README.md) for scoring, persistence, supported syntax and development.
+
 A hands-on learning environment for moving from SQL and Python foundations to designing, building, and operating data systems.
 
 The curriculum follows a capability path rather than targeting one specific job opening:

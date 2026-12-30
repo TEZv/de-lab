@@ -1,5 +1,10 @@
 const STORAGE_KEY = 'de-lab-interactive-v3';
-const BUILD = '20260812j';
+const BUILD = 'relay1';
+const RELAY = './relay/?track=de';
+const RELAY_LEVELS = [1, 6, 16, 21, 26, 36, 46];
+function relayLink(level) {
+  return withLang(RELAY + (level ? '&level=' + level : ''));
+}
 const GYM_URL = 'https://de-lab-interview-gym.web.app';
 const DEVOPS_GYM_URL = 'https://devops-lab-gym.web.app';
 const DE_QUEST_MD = 'https://github.com/TEZv/de-lab/blob/main/CHALLENGES.md';
@@ -448,6 +453,8 @@ function shareCaption(rank, scores) {
 
 function paintChrome() {
   document.title = t('pageTitle');
+  document.getElementById('nav-relay').href = relayLink();
+  document.getElementById('nav-modes').textContent = Lpair({ua:'Розминка', en:'Warm-ups'});
   const h1 = document.getElementById('hdr-title');
   const lede = document.getElementById('hdr-lede');
   if (h1) h1.textContent = t('headerTitle');
@@ -557,11 +564,12 @@ function renderHeroCabin() {
   return `
     <aside class="hero-cabin track-hero" id="hero-cabin">
       <div class="track-hero-copy">
-        <p class="hero-eyebrow">DATA ENGINEERING · FIELD LAB</p>
-        <h2>${Lpair({ ua: 'Навчись будувати дані, яким можна довіряти', en: 'Learn to build data people can trust' })}</h2>
-        <p class="track-hero-lede">${Lpair({ ua: 'Не каталог тем, а експедиція: від grain і SQL до відновлюваних пайплайнів, спостережуваності та захисту системного рішення.', en: 'Not a topic catalog, but an expedition: from grain and SQL to recoverable pipelines, observability, and system defense.' })}</p>
+        <p class="hero-eyebrow">RELAY / DATA ENGINEERING · EN / UA / FR</p>
+        <h2>${Lpair({ua:'Від сирих подій до точного звіту', en:'From raw events to trusted reports'})}</h2>
+        <p class="track-hero-lede">${Lpair({ua:'Збери конвеєр блоками або SQL. Переглянь кожну зміну в таблиці й знайди дублікати до того, як вони потраплять у звіт.', en:'Build a pipeline with blocks or SQL. Inspect each step and catch duplicates before they reach the report.'})}</p>
         <div class="hero-actions">
-          <button type="button" class="nav-pill hub-cta" data-scroll-program>${Lpair({ ua: 'Почати маршрут', en: 'Start the route' })}</button>
+          <a class="nav-pill hub-cta" href="${relayLink()}">${Lpair({ua:'Грати в Relay · 50 місій', en:'Play Relay · 50 missions'})} →</a>
+          <button type="button" class="nav-pill" data-scroll-program>${Lpair({ua:'Програма', en:'Curriculum'})}</button>
           <a class="nav-pill" href="#/interview">${t('btnInterviewHub')}</a>
           <button type="button" class="ghost" id="btn-share">${t('btnShare')}</button>
         </div>
@@ -751,7 +759,13 @@ function renderCourseProgram() {
           <div><span>${Lpair(PROGRAM_COPY.artifact)}</span><strong>${PrepLevelsEngine.escapeHtml(Lpair(stage.artifact))}</strong></div>
           <div><span>${Lpair(PROGRAM_COPY.gate)}</span><strong>${PrepLevelsEngine.escapeHtml(Lpair(stage.gate))}</strong></div>
         </div>
-        <div class="pl-prog-mods">${mods}${arena}</div>
+        <div class="pl-prog-mods">
+          <a class="pl-prog-mod relay-mod" href="${relayLink(RELAY_LEVELS[i])}">
+            <strong>Relay · ${Lpair({ua:'Місія', en:'Mission'})} ${RELAY_LEVELS[i]} →</strong>
+            <span>EN / UA / FR</span>
+          </a>
+          ${mods}${arena}
+        </div>
       </li>`;
   }).join('');
   return `
@@ -791,6 +805,7 @@ function renderBlockContract(blockId) {
         <strong>${PrepLevelsEngine.escapeHtml(Lpair(stage.gate))}</strong>
       </div>
       <a href="${DE_QUEST_MD}" target="_blank" rel="noopener">${Lpair({ ua: 'Повний lab sprint ↗', en: 'Full lab sprint ↗' })}</a>
+      <a href="${relayLink(RELAY_LEVELS[COURSE_PROGRAM.indexOf(stage)])}">Relay →</a>
     </aside>`;
 }
 

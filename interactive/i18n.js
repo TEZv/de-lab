@@ -5,11 +5,11 @@
     ua: {
       pageTitle: 'DE Lab · Mage Gym',
       headerTitle: '🧙 DE Lab · Mage Gym',
-      headerLede: 'Теорія / Практика · орби навичок · місії з SQL ____. Mentorship — двері до квестів SPHERE.',
-      navDeMd: 'DE Quest · MD',
+      headerLede: 'SQL, Python та моделювання даних. Симулятор Relay із 50 місіями DE.',
+      navDeMd: 'Завдання DE',
       navDevOpsGym: 'DevOps Archer',
       navMentorship: 'Mentorship',
-      navRepo: 'Repo',
+      navRepo: 'Репозиторій',
       langLabel: 'Мова',
       heroEyebrow: 'Твій аватар у DE Lab',
       heroTip: 'Після розділів запалюються орби-навички. Забери мага → share-картка.',
@@ -38,7 +38,7 @@
       progStage6: 'Надійність і advanced',
       progStage7: 'Інтервʼю-полірування',
       progStageMeta: (fb, tb, lv) => `блоків з прогресом: ${fb}/${tb} · рівнів ✓: ${lv}`,
-      btnShare: '🪪 Забери героя · share',
+      btnShare: 'Поділитися героєм',
       linkMentorship: 'Mentorship hub',
       homeTitle: 'DE Lab · кабінет мага',
       homeBody: 'Два світи: <strong>Теорія</strong> і <strong>Практика</strong> нижче — це і є <strong>DE Quest</strong> (інтерактив). Повний markdown-квест: <a href="{deQuest}" target="_blank" rel="noopener">CHALLENGES.md</a>. Mentorship — окремий хаб SPHERE; deep practice DE у квесті <strong>T1 · Data</strong>: <a href="{mQuest}" target="_blank" rel="noopener">Quest · Technology</a> · <a href="{mDash}" target="_blank" rel="noopener">Dashboard</a>.',
@@ -72,7 +72,7 @@
       hintShareOk: 'Системний Share відкрито (можна з фото).',
       hintShareAbort: 'Share скасовано.',
       hintShareFail: 'Share недоступний — скористайся кнопками мереж.',
-      ranks: ['Novice Caster', 'Apprentice DE', 'DE Mage', 'Archmage of Data'],
+      ranks: ['Маг-початківець', 'Учень мага', 'Маг даних', 'Архімаг даних'],
       claimTitle: 'DE Lab · Mage Claim',
       skillsLit: 'Skills lit:',
       loading: 'Завантаження…',
@@ -222,7 +222,7 @@
     en: {
       pageTitle: 'DE Lab · Mage Gym',
       headerTitle: '🧙 DE Lab · Mage Gym',
-      headerLede: 'Theory / Practice · skill orbs · SQL ____ missions. Mentorship is the SPHERE quest door.',
+      headerLede: 'Explore the curriculum and practice with 50 Relay missions.',
       navDeMd: 'DE Quest · MD',
       navDevOpsGym: 'DevOps Archer',
       navMentorship: 'Mentorship',
@@ -255,7 +255,7 @@
       progStage6: 'Reliability & advanced',
       progStage7: 'Interview polish',
       progStageMeta: (fb, tb, lv) => `blocks with progress: ${fb}/${tb} · levels ✓: ${lv}`,
-      btnShare: '🪪 Claim hero · share',
+      btnShare: 'Share hero',
       linkMentorship: 'Mentorship hub',
       homeTitle: 'DE Lab · mage cabin',
       homeBody: 'Two worlds: <strong>Theory</strong> and <strong>Practice</strong> below — the interactive <strong>DE Quest</strong>. Full markdown: <a href="{deQuest}" target="_blank" rel="noopener">CHALLENGES.md</a>. Mentorship is separate; deep practice DE lives under <strong>T1 · Data</strong>: <a href="{mQuest}" target="_blank" rel="noopener">Quest · Technology</a> · <a href="{mDash}" target="_blank" rel="noopener">Dashboard</a>.',
@@ -503,6 +503,9 @@
         const btn = e.target.closest('[data-lang]');
         if (!btn) return;
         setLang(btn.dataset.lang);
+        const url = new URL(location.href);
+        url.searchParams.set('lang', getLang());
+        history.replaceState(null, '', url);
         paintToggle(el);
         global.dispatchEvent(new CustomEvent('site:langchange', { detail: { lang: getLang() } }));
       });

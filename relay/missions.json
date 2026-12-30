@@ -1,0 +1,61 @@
+[
+["valid","Drop missing amounts|Вилучи рядки без суми|Retire les montants manquants"],
+["paid","Keep sales, even with missing amounts|Залиш усі продажі, навіть без суми|Garde les ventes, même sans montant"],
+["min","Keep amounts of 50 or more|Залиш суми від 50 включно|Garde les montants de 50 ou plus"],
+["valid paid","Keep sales with a known amount|Залиш продажі з відомою сумою|Garde les ventes au montant connu"],
+["paid total","Sum all sales, including replays|Підсумуй усі продажі разом з повторами|Additionne toutes les ventes, doublons inclus"],
+
+["uniq","Remove identical events|Видали ідентичні події|Supprime les événements identiques"],
+["fill","Replace missing amounts with zero|Заміни пропущені суми нулями|Remplace les montants manquants par zéro"],
+["uniq pos","Keep positive events once each|Залиш додатні суми без повторів|Garde une seule fois les événements positifs"],
+["uniq paid pos","Deliver unique positive sales|Відбери унікальні продажі з додатною сумою|Livre les ventes positives sans doublons"],
+["uniq paid pos count","Count unique positive sales|Порахуй унікальні продажі з додатною сумою|Compte les ventes positives distinctes"],
+
+["recent","Load events from day 3 onward|Завантаж події починаючи з дня 3|Charge les événements dès le jour 3"],
+["early uniq","Replay days 1 and 2 without duplicates|Дозавантаж дні 1 і 2 без дублікатів|Rejoue les jours 1 et 2 sans doublons"],
+["latest","Find each client’s last event|Знайди останню подію кожного клієнта|Trouve le dernier événement de chaque client"],
+["paid first","Find each client’s first sale|Знайди перший продаж кожного клієнта|Trouve la première vente de chaque client"],
+["paid valid latest","Find the latest priced sale per client|Знайди останній продаж з відомою сумою на клієнта|Trouve la dernière vente chiffrée par client"],
+
+["uniq nday","Count distinct events per day|Порахуй унікальні події за днями|Compte les événements distincts par jour"],
+["uniq paid region","Sum sales once per region|Підсумуй продажі за регіонами без повторів|Additionne les ventes dédupliquées par région"],
+["refund maxclient","Largest refund per client|Найбільше повернення на клієнта|Remboursement maximal par client"],
+["paid keys count","Count distinct buyers|Порахуй унікальних покупців|Compte les acheteurs distincts"],
+["uniq paid client big","Buyers above 100 in unique sales|Покупці з сумою унікальних продажів понад 100|Clients à plus de 100 en ventes dédupliquées"],
+
+["uniq net total","Reconcile sales minus refunds once|Звір продажі за мінусом повернень без повторів|Calcule le solde sans doublons"],
+["uniq net day","Net amount by day without replays|Чиста сума за днями без повторів|Solde quotidien sans doublons"],
+["recent uniq net region","Net by region since day 3, no replays|Чиста сума регіону з дня 3 без дублікатів|Solde par région dès le jour 3 sans doublons"],
+["uniq net client big","Net above 100 per client, no duplicates|Чиста сума понад 100 на клієнта без повторів|Solde client supérieur à 100 sans doublons"],
+["paid valid latest region","Sum each client’s latest priced sale by region|Сума останніх продажів з ціною на клієнта за регіонами|Somme des dernières ventes chiffrées par client et par région"],
+
+["paid small","Sales below 50, including repeats|Усі продажі до 50, включно з повторами|Ventes sous 50, doublons inclus"],
+["uniq fill","Deduplicate and fill missing amounts with zero|Прибери копії та заповни порожні суми нулями|Déduplique et complète les montants par zéro"],
+["uniq west paid","Unique sales in the west|Унікальні продажі на заході|Ventes uniques à l’ouest"],
+["east recent pos uniq","Unique positive events in the east since day 3|Унікальні додатні події на сході з дня 3|Événements positifs uniques à l’est dès le jour 3"],
+["uniq paid min day","Daily sales of 50 or more, no replays|Сума продажів від 50 за днями без дублікатів|Somme quotidienne des ventes dès 50 sans doublons"],
+
+["refund keys","List distinct clients with refunds|Список унікальних клієнтів з поверненнями|Liste les clients distincts remboursés"],
+["valid first","First event with amount per client|Перша подія із сумою для кожного клієнта|Premier événement chiffré par client"],
+["latest paid","Clients whose last event was a sale, keep full rows|Останні події клієнтів, лише якщо це продаж|Derniers événements par client si ce sont des ventes"],
+["paid pos latest total","Sum the last positive sale per buyer|Сума останніх додатних продажів на покупця|Somme des dernières ventes positives par client"],
+["uniq paid pos nclient","Count unique positive sales per buyer|Кількість додатних продажів покупця без повторів|Compte les ventes positives distinctes par client"],
+
+["join","Enrich events with matching plans only|Додай тарифи лише для відомих клієнтів|Ajoute les tarifs des clients connus uniquement"],
+["left","Add plans without losing any events|Додай тарифи без втрати подій|Ajoute les tarifs sans perdre d’événements"],
+["left unknown","Isolate events with no matching plan|Відбери події без відповідного тарифу|Isole les événements sans tarif"],
+["uniq join pro","Unique events on the Pro plan|Унікальні події тарифу Pro|Événements distincts de l’offre Pro"],
+["uniq paid left tier","Sales by plan, including unknown plans, no replays|Продажі за тарифами, включно з невідомими, без повторів|Ventes par tarif, inconnus inclus, sans doublons"],
+
+["uniq net client","Net amount per client after deduplication|Чиста сума клієнта після дедуплікації|Solde par client après déduplication"],
+["uniq early net total","Reconcile the first two days once|Звір чисту суму за перші два дні без повторів|Solde des deux premiers jours sans doublons"],
+["uniq refund valid region","Refund totals by region without duplicates or empty amounts|Повернення за регіонами без копій і пропусків|Remboursements par région sans doublons ni montants manquants"],
+["uniq net join tier","Net by known plan, no repeated events|Чиста сума за відомими тарифами без повторів|Solde par tarif connu sans doublons"],
+["uniq net left unknown total","Net for unlisted clients without duplicates|Чистий підсумок незареєстрованих клієнтів без повторів|Solde des clients inconnus sans doublons"],
+
+["recent uniq paid pos kind","Total unique positive sales from day 3, grouped by type|Сума унікальних додатних продажів із дня 3 за типом|Ventes positives uniques dès le jour 3 par type"],
+["paid valid latest join pro","Last priced sale per Pro client|Останній продаж із сумою на клієнта Pro|Dernière vente chiffrée par client Pro"],
+["uniq net join pro day","Daily Pro balance without duplicates|Щоденний баланс Pro без повторних подій|Solde quotidien Pro sans doublons"],
+["recent uniq net client big","Clients netting over 100 since day 3, no replays|Клієнти з чистою сумою понад 100 з дня 3 без копій|Solde client supérieur à 100 dès le jour 3 sans doublons"],
+["recent uniq net left tier","Close from day 3 by plan, net of refunds, keep unknowns, count once|Закрий баланс із дня 3 за тарифом, врахуй повернення й невідомі тарифи, прибери копії|Solde par tarif dès le jour 3, remboursements et inconnus inclus, sans doublons"]
+]
