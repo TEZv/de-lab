@@ -2,7 +2,7 @@ import {strict as assert} from 'node:assert'
 import init from 'sql.js'
 import {mission,parseChain,sql,python,simulate} from './data'
 import {traffic,optimum,manifest,parseConfig,empty,startConfig} from './ops'
-import {blank,merge,restore,emptyDraft} from './storage'
+import {blank,merge,restore,combineTabs,emptyDraft} from './storage'
 import {blocks} from './catalog'
 async function test(){
   const db=await init()
@@ -35,6 +35,9 @@ async function test(){
   assert.throws(()=>restore(JSON.stringify({...p,stars:{'ops-51':3}})))
   assert.throws(()=>restore(JSON.stringify({...p,drafts:{'de-2':{...emptyDraft(),ids:['missing']}}})))
   assert.equal(merge(p,{...p,stars:{'de-1':1}}).stars['de-1'],3)
+  const combined=combineTabs(p,{...p,lang:'fr'}, {...blank(),stars:{'ops-1':3},drafts:{'ops-50':emptyDraft()}})
+  assert.equal(combined.stars['de-1']+combined.stars['ops-1'],6)
+  assert.deepEqual(combined.drafts['ops-50'],emptyDraft())
   console.log('100 missions passed')
 }
 test()

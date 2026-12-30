@@ -9,6 +9,18 @@ export type Progress={
 export const blank=():Progress=>({version:1,lang:'en',stars:{},last:{de:1,ops:1},drafts:{},name:''})
 export const emptyDraft=():Draft=>({ids:[],config:{...empty},mode:'blocks',code:''})
 export const key='kosatiks.relay.v1'
+export function combineTabs(before:Progress,next:Progress,stored:Progress){
+  const result=merge(next,stored)
+  result.name=next.name===before.name?stored.name:next.name
+  result.drafts={...stored.drafts}
+  for(const [k,d] of Object.entries(next.drafts)){
+    if(d!==before.drafts[k]||!stored.drafts[k])result.drafts[k]=d
+  }
+  for(const k of ['de','ops'] as const){
+    if(before.last[k]!==next.last[k])result.last[k]=next.last[k]
+  }
+  return result
+}
 export const validLevel=(n:number)=>Number.isInteger(n)&&n>=1&&n<=50
 export const langOK=(s:any):s is Lang=>['en','ua','fr'].includes(s)
 export function restore(raw:string){

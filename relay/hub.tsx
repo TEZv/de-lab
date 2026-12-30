@@ -4,7 +4,7 @@ import {Layers,Map,Trophy,Play,StepForward,Save,RotateCcw,Undo2,ArrowRight,Chevr
 import {campaigns,tr,blocks,pad,sources,type Track,type Table} from './catalog'
 import {limits,startConfig,objective,parts,settings,scenario,traffic,parseConfig,manifest,optimum,opsMode,type Config,type Wave} from './ops'
 import {sql,python,parseChain,mission,type DataRun} from './data'
-import {blank,key,restore,merge,langOK,validLevel,emptyDraft,type Draft,type Progress} from './storage'
+import {blank,key,restore,merge,combineTabs,langOK,validLevel,emptyDraft,type Draft,type Progress} from './storage'
 import {Journey,Records,Certificate,Stars,Pipeline,Fleet,Editor,Grid,type T} from './panels'
 import {Island} from './Island'
 import './hub.css'
@@ -83,9 +83,34 @@ function App(){
   const link=de?'../':'https://devops-lab-gym.web.app/'
   const legacy=link+'?lang='+(p.lang==='fr'?'en':p.lang)
   function save(next:Progress){
+    try{
+      if(!damaged){
+        const raw=localStorage.getItem(key)
+        if(raw)next=combineTabs(current.current,next,restore(raw))
+        localStorage.setItem(key,JSON.stringify(next))
+        setPersist(true)
+      }
+    }catch{setPersist(false)}
+    current.current=next
     setP(next)
-    try{if(!damaged){localStorage.setItem(key,JSON.stringify(next));setPersist(true)}}catch{setPersist(false)}
   }
+  useEffect(()=>{
+    function sync(e:StorageEvent){
+      if(e.key!==key||!e.newValue)return
+      try{
+        const remote=restore(e.newValue)
+        const next=merge(current.current,remote)
+        next.name=current.current.name
+        next.last={...remote.last,[track]:n}
+        next.drafts={...remote.drafts}
+        if(current.current.drafts[id])next.drafts[id]=current.current.drafts[id]
+        current.current=next
+        setP(next)
+      }catch{setPersist(false)}
+    }
+    window.addEventListener('storage',sync)
+    return ()=>window.removeEventListener('storage',sync)
+  },[id,n,track])
   useEffect(()=>{
     document.documentElement.lang=langCode
     const u=new URL(location.href)
@@ -218,7 +243,7 @@ function App(){
   const next=de&&n===50?'ops':track
   const left=Object.keys(p.stars).length
   const endBlock=plan.at(-1)!
-  const fields=endBlock==='count'?'n':endBlock==='total'?'amount':endBlock==='keys'?'client':
+  const fields=endBlock==='count'?'n':endBlock==='total'?'amount':endBlock==='keys'?'client':endBlock==='big'?'client, amount':
     blocks[endBlock].sql.includes('GROUP BY')?endBlock.replace(/^(n|max)/,'')+', '+(endBlock.startsWith('n')?'n':'amount'):
     [...source.events.columns,...(plan.includes('join')||plan.includes('left')?['tier']:[])].join(', ')
   const suggest=Array.from({length:100},(_,i)=>i).find(i=>!p.stars[(i<50?'de':'ops')+'-'+(i%50+1)])
