@@ -1,5 +1,5 @@
-import {Fragment} from 'react'
-import type {Track} from './catalog'
+import {Fragment,useEffect,useRef,useState} from 'react'
+import {tr,type Lang,type Track} from './catalog'
 
 function Rock({x,y,s=1}:{x:number,y:number,s?:number}){
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
@@ -56,9 +56,47 @@ function Tower({ops}:{ops:boolean}){
   </g>
 }
 export function Island({track,stage,labels,failed,running}:{track:Track,stage:number,labels:string[],failed:boolean,running:boolean}){
+  const [open,setOpen]=useState<number|null>(null)
+  const [preview,setPreview]=useState<number|null>(null)
+  const dialog=useRef<HTMLDialogElement>(null)
   const ops=track==='ops'
   const clr=failed?'#ff8c77':ops?'#ffc473':'#63ffd5'
-  return <svg className={'world '+(running?'animated':'')} viewBox="0 0 720 280" role="img" aria-label={labels.join(' → ')}>
+  const [lang,setLang]=useState<Lang>(()=>{
+    const value=document.documentElement.lang||new URLSearchParams(location.search).get('lang')||'en'
+    return value==='uk'?'ua':value==='fr'?'fr':'en'
+  })
+  const tx=(en:string,ua:string,fr:string)=>tr(lang,`${en}|${ua}|${fr}`)
+  const details=ops?[
+    tx('Client and bot requests arrive in waves. Read the peak load and identify what must be filtered or handled.','Запити клієнтів і ботів надходять хвилями. Оціни пікове навантаження й визнач, що потрібно відфільтрувати або обслужити.','Les requêtes des clients et des robots arrivent par vagues. Repère le pic et ce qui doit être filtré ou traité.'),
+    tx('The load balancer decides where requests go. Caching and routing affect capacity, queue length and loss.','Балансувальник вирішує, куди спрямувати запити. Кешування й маршрутизація впливають на пропускну здатність, чергу та втрати.','Le répartiteur choisit où envoyer les requêtes. Le cache et le routage influencent la capacité, la file et les pertes.'),
+    tx('Replicas process the routed traffic. Choose enough capacity without exceeding the scenario cost and scaling limits.','Репліки обробляють спрямований трафік. Забезпеч достатню потужність, не перевищивши бюджет і межі масштабування.','Les réplicas traitent le trafic routé. Prévois assez de capacité sans dépasser le coût ni les limites de mise à l’échelle.')
+  ]:[
+    tx('Raw events arrive here. Inspect keys, timestamps, missing values and duplicates before transforming them.','Сюди надходять сирі події. Перевір ключі, часові мітки, пропуски й дублікати перед обробкою.','Les événements bruts arrivent ici. Vérifie les clés, les dates, les valeurs manquantes et les doublons avant le traitement.'),
+    tx('Filter, join, rank or aggregate records. The order of operations changes the output and can change its cost.','Фільтруй, об’єднуй, ранжуй або агрегуй записи. Порядок операцій впливає на результат і вартість.','Filtre, joins, classe ou agrège les lignes. L’ordre des opérations change le résultat et peut modifier son coût.'),
+    tx('Check the final schema, row grain and duplicate behavior before writing results. A safe load can be rerun without duplicating data.','Перед записом перевір схему, зерно рядка й обробку дублікатів. Безпечне завантаження можна повторити без дублювання даних.','Vérifie le schéma final, le grain des lignes et les doublons avant l’écriture. Un chargement fiable peut être relancé sans dupliquer les données.')
+  ]
+  const inspectLabel=tx('Details','Деталі','Détails')
+  const chooseHint=tx('Hover or focus a stage for a preview. Select it to open details.','Наведи курсор або фокус на етап, щоб побачити опис. Натисни, щоб відкрити деталі.','Survole ou sélectionne une étape pour voir un aperçu. Clique pour ouvrir les détails.')
+  const closeLabel=tx('Close','Закрити','Fermer')
+  const activeStage=stage===0&&!running?-1:stage
+  useEffect(()=>{
+    const update=()=>{
+      const value=document.documentElement.lang||new URLSearchParams(location.search).get('lang')||'en'
+      setLang(value==='uk'?'ua':value==='fr'?'fr':'en')
+    }
+    const observer=new MutationObserver(update)
+    observer.observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
+    update()
+    return ()=>observer.disconnect()
+  },[])
+  useEffect(()=>{
+    const el=dialog.current
+    if(open!==null&&!el?.open)el?.showModal()
+    else if(open===null&&el?.open)el.close()
+  },[open])
+  function activate(i:number){setPreview(i);setOpen(i)}
+  return <>
+  <svg className={'world '+(running?'animated':'')} viewBox="0 0 720 280" role="group" aria-label={labels.join(' / ')}>
     <defs>
       <linearGradient id="grass" x2="1" y2="1"><stop stopColor="#4ea987"/><stop offset="1" stopColor="#195254"/></linearGradient>
       <radialGradient id="mist"><stop stopColor={clr} stopOpacity=".23"/><stop offset="1" stopColor={clr} stopOpacity="0"/></radialGradient>
@@ -68,7 +106,11 @@ export function Island({track,stage,labels,failed,running}:{track:Track,stage:nu
     {Array.from({length:47},(_,i)=><circle key={i} r={i%5===0?1.6:.85} cx={(i*131+43)%720} cy={(i*i*3+17)%254} fill={i%4?'#a2dfff':'#ffde93'} opacity=".48"/>)}
     <g opacity=".38"><Rock x={259} y={55} s={.32}/><Tree x={254} y={57} s={.53}/><Rock x={481} y={193} s={.25}/><Rock x={50} y={194} s={.19}/></g>
     {[[112,143],[360,117],[608,143]].map(([x,y],i)=><Fragment key={i}>
-      {stage===i&&<ellipse cx={x} cy={y-18} rx="139" ry="116" fill="url(#mist)"/>}
+      {activeStage===i&&<ellipse cx={x} cy={y-18} rx="139" ry="116" fill="url(#mist)"/>}
+      <g className={'map-node '+(activeStage===i?'is-current':'')} role="button" tabIndex={0} aria-label={`${labels[i]}: ${details[i]}`} aria-haspopup="dialog" aria-current={activeStage===i?'step':undefined}
+        onClick={()=>activate(i)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate(i)}}}
+        onMouseEnter={()=>setPreview(i)} onMouseLeave={()=>setPreview(null)} onFocus={()=>setPreview(i)} onBlur={()=>setPreview(null)}>
+      <ellipse className="node-hit" cx={x} cy={y-16} rx="100" ry="133"/>
       <Rock x={x} y={y} s={i===1?1.17:1}/>
       <Tree x={x-43} y={y-5} s={i===0?1:.81}/><Tree x={x+39} y={y-7} s={.62}/>
       <g transform={`translate(${x} ${y})`}>
@@ -80,14 +122,31 @@ export function Island({track,stage,labels,failed,running}:{track:Track,stage:nu
           <path d="M0-9V-39L-29-55M0-39 29-55" fill="none" stroke={clr}/>
           <path d="M-16-48V-19M16-48V-19" stroke={clr} strokeWidth="3"/></g></>}
       </g>
-      <text x={x} y={256} fill={stage===i?clr:'#b2c8da'} textAnchor="middle" fontSize="16" fontWeight="800">{labels[i]}</text>
+      <text className="node-title" x={x} y={256} fill={activeStage===i?'#ffffff':'#b2c8da'} textAnchor="middle" fontSize="16" fontWeight="800">{labels[i]}</text>
+      </g>
     </Fragment>)}
     {['M159 149 Q237 174 300 128','M420 128 Q500 174 562 149'].map((d,i)=><g key={i}>
       <path d={d} stroke="#091925" fill="none" strokeWidth="12"/>
-      <path d={d} stroke={stage>i?clr:'#46899d'} strokeWidth="2.5" strokeDasharray="5 5" fill="none"/>
-      {[0,1,2].map(k=><rect key={k} className="packet" x="-5" y="-5" width="10" height="10" rx="2" fill={[clr,'#ffcc74','#9bbaff'][k]}>
-        <animateMotion path={d} begin={-k*.7+'s'} dur={running?'.85s':'2.1s'} repeatCount="indefinite"/>
+      <path d={d} stroke={activeStage>i?clr:'#46899d'} strokeWidth="2.5" strokeDasharray="5 5" fill="none"/>
+      {running&&[0,1,2].map(k=><rect key={k} className="packet" x="-5" y="-5" width="10" height="10" rx="2" fill={[clr,'#ffcc74','#9bbaff'][k]}>
+        <animateMotion path={d} begin={-k*.7+'s'} dur=".85s" repeatCount="indefinite"/>
       </rect>)}
     </g>)}
   </svg>
+  <div className="stage-picker" aria-label={chooseHint}>
+    {labels.map((label,i)=><button key={label} aria-haspopup="dialog" aria-current={activeStage===i?'step':undefined}
+      onClick={()=>activate(i)} onMouseEnter={()=>setPreview(i)} onMouseLeave={()=>setPreview(null)} onFocus={()=>setPreview(i)} onBlur={()=>setPreview(null)}>
+      <b>{label}</b><small>{inspectLabel}</small>
+    </button>)}
+  </div>
+  <div className="stage-preview" aria-live="polite">
+    {preview===null?<p>{chooseHint}</p>:<><strong>{labels[preview]}</strong><p>{details[preview]}</p></>}
+  </div>
+  <dialog className="stage-dialog" ref={dialog} onCancel={()=>setOpen(null)} onClick={e=>{if(e.target===dialog.current)setOpen(null)}}>
+    {open!==null&&<div className="stage-dialog-content">
+      <button className="stage-dialog-close" aria-label={closeLabel} onClick={()=>setOpen(null)}>×</button>
+      <small>{inspectLabel}</small><h2>{labels[open]}</h2><p>{details[open]}</p>
+    </div>}
+  </dialog>
+  </>
 }
