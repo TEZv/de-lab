@@ -129,11 +129,12 @@ export function Island({track,stage,labels,failed,running}:{track:Track,stage:nu
       <g className={'map-node '+(activeStage===i?'is-current ':'')+(preview===i?'is-preview':'')} role="button" tabIndex={0} aria-label={`${stageNames[i]}: ${previews[i]}. ${technologies[i].join(', ')}`} aria-haspopup="dialog" aria-current={activeStage===i?'step':undefined}
         onClick={()=>activate(i)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate(i)}}}
         onFocus={()=>showPreview(i)} onBlur={hidePreview}>
+      <g className="node-scene" onMouseEnter={()=>showPreview(i)} onMouseLeave={hidePreview}>
       <ellipse className="node-hit" cx={x} cy={y-16} rx="100" ry="133"/>
       <Rock x={x} y={y} s={i===1?1.17:1}/>
       <Tree x={x-43} y={y-5} s={i===0?1:.81}/><Tree x={x+39} y={y-7} s={.62}/>
       <g transform={`translate(${x} ${y})`}>
-        <g className="figure-motion" onMouseEnter={()=>showPreview(i)} onMouseLeave={hidePreview}>
+        <g className="figure-motion">
         {i===0?<Hero ops={ops}/>:i===2?<Tower ops={ops}/>:<>
           <ellipse rx="43" ry="18" fill="#193a4a" stroke={clr} strokeWidth="2"/>
           <ellipse rx="33" ry="13" fill="none" stroke={clr} strokeDasharray="3 4"/>
@@ -142,6 +143,7 @@ export function Island({track,stage,labels,failed,running}:{track:Track,stage:nu
           <path d="M0-9V-39L-29-55M0-39 29-55" fill="none" stroke={clr}/>
           <path d="M-16-48V-19M16-48V-19" stroke={clr} strokeWidth="3"/></g></>}
         </g>
+      </g>
       </g>
       <text className="node-title" x={x} y={256} fill={activeStage===i?'#ffffff':'#b2c8da'} textAnchor="middle" fontSize="16" fontWeight="800">{stageNames[i]}</text>
       <path className="node-accent" d={`M${x-29} 265 Q${x} 270 ${x+29} 265`} fill="none"/>
