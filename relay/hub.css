@@ -65,6 +65,15 @@ small{font-size:12px}
 .map-node .node-hit{fill:transparent;stroke:transparent;pointer-events:all}
 .map-node:hover .node-title,.map-node:focus .node-title,.map-node.is-current .node-title{fill:var(--a);filter:drop-shadow(0 0 7px currentColor)}
 .map-node:hover .node-hit,.map-node:focus .node-hit{stroke:var(--a);stroke-opacity:.5;stroke-dasharray:4 6;stroke-width:2}
+.bridge{cursor:pointer;outline:none}
+.bridge-bed{stroke:#091925;stroke-width:12}
+.bridge-glow{stroke:#b9c5d2;stroke-width:18;opacity:0;transition:opacity .18s,stroke-width .18s}
+.bridge-flow{stroke-width:2.5;stroke-dasharray:5 5;stroke-dashoffset:0;transition:stroke .18s,stroke-width .18s,filter .18s}
+.bridge-hit{stroke:transparent;stroke-width:26;pointer-events:stroke}
+.bridge:hover .bridge-glow,.bridge:focus .bridge-glow{opacity:.3;stroke-width:20}
+.bridge:hover .bridge-flow,.bridge:focus .bridge-flow{stroke:#d5e0eb;stroke-width:3.5;filter:drop-shadow(0 0 5px #b9c5d2);animation:bridge-flow .7s linear infinite}
+.bridge .packet{pointer-events:none}
+@keyframes bridge-flow{to{stroke-dashoffset:-20}}
 .stage-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:min(92%,680px);margin:-2px auto 0;padding-bottom:9px}
 .stage-picker button{display:flex;flex-direction:column;gap:1px;padding:7px 10px;border:1px solid var(--edge);background:#102235;color:var(--ink);text-align:center}
 .stage-picker button small{font:10px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.07em}
@@ -83,7 +92,7 @@ small{font-size:12px}
 .float{animation:none}
 .world.animated .float{animation:bob .75s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-5px)}}
-@media(prefers-reduced-motion:reduce){.packet{display:none}.float{animation:none}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.packet{display:none}.float,.bridge:hover .bridge-flow,.bridge:focus .bridge-flow{animation:none}*{transition:none!important}}
 .stats{border-block:1px solid var(--edge);padding:14px 0;background:#122537}
 .stats>div{display:grid;gap:3px;width:25%;padding:0 3%;border-left:1px solid var(--edge)}
 .stats>div:first-child{border:0}
