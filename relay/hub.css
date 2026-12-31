@@ -63,11 +63,16 @@ small{font-size:12px}
 .world{display:block;width:100%;max-height:290px;margin:auto}
 .map-node{cursor:pointer;outline:none}
 .map-node .node-hit{fill:transparent;stroke:transparent;pointer-events:all}
-.map-node:hover .node-title,.map-node:focus .node-title,.map-node.is-current .node-title{fill:var(--a);filter:drop-shadow(0 0 7px currentColor)}
-.map-node:hover .node-hit,.map-node:focus .node-hit{stroke:var(--a);stroke-opacity:.5;stroke-dasharray:4 6;stroke-width:2}
+.map-node.is-preview .node-title,.map-node:focus .node-title,.map-node.is-current .node-title{fill:var(--a);filter:drop-shadow(0 0 7px currentColor)}
+.map-node:focus .node-hit{stroke:var(--a);stroke-opacity:.5;stroke-dasharray:4 6;stroke-width:2}
+.figure-motion{pointer-events:bounding-box;transform-box:fill-box;transform-origin:center;}
+.map-node.is-preview .figure-motion{animation:figure-lift .72s ease-in-out infinite alternate;filter:drop-shadow(0 5px 9px #55f2d466)}
+@keyframes figure-lift{to{transform:translateY(-5px) scale(1.045)}}
+.node-accent{stroke:var(--a);stroke-width:2;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60;opacity:0;transition:stroke-dashoffset .28s ease,opacity .16s}
+.map-node.is-preview .node-accent,.map-node.is-current .node-accent{stroke-dashoffset:0;opacity:1}
 .world-wrap{position:relative}
-.map-tooltip{position:absolute;z-index:4;top:7px;width:min(245px,34%);padding:12px 14px;border:1px solid #9ba9b8;border-radius:12px;background:linear-gradient(145deg,#263341f5,#111d2bf5);box-shadow:0 12px 30px #03091199;color:var(--ink);animation:tip-in .16s ease-out}
-.map-tooltip.tip-0{left:2%}.map-tooltip.tip-1{left:50%;transform:translateX(-50%)}.map-tooltip.tip-2{right:2%}
+.map-info-slot{display:grid;place-items:center;min-height:132px;padding:10px 12px 14px}
+.map-tooltip{width:min(680px,100%);padding:13px 17px;border:1px solid #91a2b3;border-left:3px solid var(--a);border-radius:12px;background:linear-gradient(115deg,#202e3df5,#111d2bf5);box-shadow:0 10px 26px #03091166;color:var(--ink);animation:tip-in .18s ease-out}
 .map-tooltip-title{display:flex;align-items:center;gap:9px;margin-bottom:7px}
 .map-tooltip-title>span{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#52617155;font-size:18px}
 .map-tooltip-title div{display:grid;gap:0}.map-tooltip-title small,.tooltip-tech>small{font:10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#b5c2d0}
@@ -75,9 +80,7 @@ small{font-size:12px}
 .map-tooltip>p{font-size:12px;line-height:1.45;color:#d1dbe4}
 .tooltip-tech{margin-top:9px}.tech-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
 .tech-tags span{display:inline-flex;align-items:center;padding:3px 7px;border:1px solid #66768688;border-radius:999px;background:#64748724;color:#e4ebf1;font:10px var(--mono);white-space:nowrap}
-@keyframes tip-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-.map-tooltip.tip-1{animation-name:tip-in-center}
-@keyframes tip-in-center{from{opacity:0;transform:translate(-50%,4px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes tip-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 .bridge{cursor:pointer;outline:none}
 .bridge-bed{stroke:#091925;stroke-width:12}
 .bridge-glow{stroke:#b9c5d2;stroke-width:18;opacity:0;transition:opacity .18s,stroke-width .18s}
@@ -108,7 +111,7 @@ small{font-size:12px}
 .float{animation:none}
 .world.animated .float{animation:bob .75s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-5px)}}
-@media(prefers-reduced-motion:reduce){.packet{display:none}.float,.bridge:hover .bridge-flow,.bridge:focus .bridge-flow{animation:none}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.packet{display:none}.float,.figure-motion,.bridge:hover .bridge-flow,.bridge:focus .bridge-flow{animation:none}*{transition:none!important}}
 .stats{border-block:1px solid var(--edge);padding:14px 0;background:#122537}
 .stats>div{display:grid;gap:3px;width:25%;padding:0 3%;border-left:1px solid var(--edge)}
 .stats>div:first-child{border:0}
@@ -198,8 +201,6 @@ input[type=text]{background:#0c1824;border:1px solid var(--edge);border-radius:1
 }
 @media(max-width:800px){
  .wrap,.bar{width:min(94%,660px)}.brand small,.tracks .saved,.map{display:none}
-  .map-tooltip{position:relative;inset:auto;width:calc(100% - 20px);margin:-4px auto 8px;transform:none}
-  .map-tooltip.tip-1{transform:none;animation-name:tip-in}
  .layout{display:flex;flex-direction:column}.card{width:100%}.palette{grid-template-columns:1fr 1fr}
  .strip{display:flex;flex-wrap:wrap;gap:12px;margin-block:15px}
  .steps{gap:6px;justify-content:space-between}.steps button{padding:6px 9px}
