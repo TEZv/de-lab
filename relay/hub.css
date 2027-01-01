@@ -65,8 +65,8 @@ small{font-size:12px}
 .map-node .node-hit{fill:transparent;stroke:transparent;pointer-events:all}
 .map-node.is-preview .node-title,.map-node:focus .node-title,.map-node.is-current .node-title{fill:var(--a);filter:drop-shadow(0 0 7px currentColor)}
 .map-node:focus .node-hit{stroke:var(--a);stroke-opacity:.5;stroke-dasharray:4 6;stroke-width:2}
-.node-scene{filter:grayscale(0);transition:filter .24s ease}
-.map-node.is-preview .node-scene{filter:grayscale(1) saturate(0) sepia(0) brightness(.88)}
+.node-scene{filter:grayscale(0);opacity:1;transition:filter .24s ease,opacity .24s ease}
+.map-node.is-preview .node-scene{filter:grayscale(.58) brightness(1.04);opacity:.76}
 .figure-motion{pointer-events:bounding-box;transform-box:fill-box;transform-origin:center}
 .map-node.is-preview .figure-motion{animation:figure-lift .72s ease-in-out infinite alternate}
 @keyframes figure-lift{to{transform:translateY(-5px) scale(1.045)}}
