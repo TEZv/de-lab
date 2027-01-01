@@ -68,7 +68,15 @@ small{font-size:12px}
 .node-scene{filter:grayscale(0);transition:filter .24s ease}
 .map-node.is-preview .node-scene{filter:grayscale(.58) brightness(1.04)}
 .island-slab{opacity:1;filter:none;transition:opacity .24s ease,filter .24s ease}
-.map-node.is-preview .island-slab{opacity:.14;filter:grayscale(1) brightness(5) contrast(.72)}
+.map-node.is-preview .island-slab{opacity:.14;filter:none}
+.map-node.is-preview .island-slab .rock-shell{fill:#bcc3cb}
+.map-node.is-preview .island-slab .rock-face{fill:#d3d8de}
+.map-node.is-preview .island-slab .rock-facets{fill:#bac2cb}
+.map-node.is-preview .island-slab .rock-shadow{fill:#a5aeb8}
+.map-node.is-preview .island-slab .rock-rim{fill:#c9cfd6}
+.map-node.is-preview .island-slab .rock-top{fill:#e1e5e9;stroke:#edf0f3}
+.map-node.is-preview .island-slab .rock-highlight{fill:#f1f3f5}
+.map-node.is-preview .island-slab .rock-spike{fill:#d2d7dd}
 .figure-motion{pointer-events:bounding-box;transform-box:fill-box;transform-origin:center;opacity:1;transition:opacity .24s ease}
 .map-node.is-preview .figure-motion{animation:figure-lift .72s ease-in-out infinite alternate;opacity:.42}
 @keyframes figure-lift{to{transform:translateY(-5px) scale(1.045)}}

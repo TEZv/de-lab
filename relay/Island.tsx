@@ -4,14 +4,14 @@ import {Target,Wrench,X} from 'lucide-react'
 
 function Rock({x,y,s=1}:{x:number,y:number,s?:number}){
   return <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <path fill="#10243d" d="M-78 0 0-38 78 0 67 39 47 48 32 72 11 64 -5 87 -23 60 -47 59 -53 37 -70 28Z"/>
-    <path fill="#37516d" d="M-78 0 0 32 -5 87 -23 60 -47 59 -53 37 -70 28Z"/>
-    <path fill="#27445c" d="M-78 0 -61 8 -53 37 -70 28ZM-43 16 -22 27 -23 60 -39 49ZM-18 27 -6 36 -5 87Z"/>
-    <path fill="#1b3453" d="M9 31 24 26 19 52 11 64ZM42 21 57 10 47 48 32 72ZM67 5 78 0 67 39 56 42Z"/>
-    <path fill="#1c635c" d="M-78 0 0-38 78 0 75 9 0 45 -76 9Z"/>
-    <path fill="url(#grass)" stroke="#69d0ac" strokeWidth="1.25" d="M-78 0 0-38 78 0 0 37Z"/>
-    <path fill="#54ae92" opacity=".55" d="M-77 0 0 37 -21 18 -31 16 -33 11 -49 11ZM0-37 33-20 16-21Z"/>
-    {[-53,-19,43].map((i,j)=><path key={i} fill="#53ddb0" d={`M${i} ${36-Math.abs(i)*.45}l6 2 -4 ${10+j*3}z`}/>)}
+    <path className="rock-shell" fill="#10243d" d="M-78 0 0-38 78 0 67 39 47 48 32 72 11 64 -5 87 -23 60 -47 59 -53 37 -70 28Z"/>
+    <path className="rock-face" fill="#37516d" d="M-78 0 0 32 -5 87 -23 60 -47 59 -53 37 -70 28Z"/>
+    <path className="rock-facets" fill="#27445c" d="M-78 0 -61 8 -53 37 -70 28ZM-43 16 -22 27 -23 60 -39 49ZM-18 27 -6 36 -5 87Z"/>
+    <path className="rock-shadow" fill="#1b3453" d="M9 31 24 26 19 52 11 64ZM42 21 57 10 47 48 32 72ZM67 5 78 0 67 39 56 42Z"/>
+    <path className="rock-rim" fill="#1c635c" d="M-78 0 0-38 78 0 75 9 0 45 -76 9Z"/>
+    <path className="rock-top" fill="url(#grass)" stroke="#69d0ac" strokeWidth="1.25" d="M-78 0 0-38 78 0 0 37Z"/>
+    <path className="rock-highlight" fill="#54ae92" opacity=".55" d="M-77 0 0 37 -21 18 -31 16 -33 11 -49 11ZM0-37 33-20 16-21Z"/>
+    {[-53,-19,43].map((i,j)=><path className="rock-spike" key={i} fill="#53ddb0" d={`M${i} ${36-Math.abs(i)*.45}l6 2 -4 ${10+j*3}z`}/>)}
   </g>
 }
 function Tree({x,y,s}:{x:number,y:number,s:number}){
