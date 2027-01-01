@@ -68,9 +68,9 @@ small{font-size:12px}
 .node-scene{filter:grayscale(0);transition:filter .24s ease}
 .map-node.is-preview .node-scene{filter:grayscale(.58) brightness(1.04)}
 .island-slab{opacity:1;transition:opacity .24s ease}
-.map-node.is-preview .island-slab{opacity:.58}
+.map-node.is-preview .island-slab{opacity:.42}
 .figure-motion{pointer-events:bounding-box;transform-box:fill-box;transform-origin:center;opacity:1;transition:opacity .24s ease}
-.map-node.is-preview .figure-motion{animation:figure-lift .72s ease-in-out infinite alternate;opacity:.58}
+.map-node.is-preview .figure-motion{animation:figure-lift .72s ease-in-out infinite alternate;opacity:.42}
 @keyframes figure-lift{to{transform:translateY(-5px) scale(1.045)}}
 .node-accent{stroke:var(--a);stroke-width:2;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60;opacity:0;transition:stroke-dashoffset .28s ease,opacity .16s}
 .map-node.is-preview .node-accent,.map-node.is-current .node-accent{stroke-dashoffset:0;opacity:1}
