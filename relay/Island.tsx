@@ -131,7 +131,7 @@ export function Island({track,stage,labels,failed,running}:{track:Track,stage:nu
         onFocus={()=>showPreview(i)} onBlur={hidePreview}>
       <g className="node-scene" onMouseEnter={()=>showPreview(i)} onMouseLeave={hidePreview}>
       <ellipse className="node-hit" cx={x} cy={y-16} rx="100" ry="133"/>
-      <Rock x={x} y={y} s={i===1?1.17:1}/>
+      <g className="island-slab"><Rock x={x} y={y} s={i===1?1.17:1}/></g>
       <Tree x={x-43} y={y-5} s={i===0?1:.81}/><Tree x={x+39} y={y-7} s={.62}/>
       <g transform={`translate(${x} ${y})`}>
         <g className="figure-motion">
